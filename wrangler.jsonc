@@ -18,7 +18,7 @@
     }
   ],
   "vars": {
-    "GOOGLE_CLIENT_ID": "92699591778-hm5og3p8unlm91jad570iaiqf1u7vr4r.apps.googleusercontent.com",
+    "GOOGLE_CLIENT_ID": "92699591778-bv9a5ddup0trinihi3bgaahlv07aol1e.apps.googleusercontent.com",
     "TTS_PROVIDER": "azure",
     "TTS_VOICE": "mk-MK-MarijaNeural",
     "AZURE_SPEECH_REGION": "westeurope",

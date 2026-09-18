@@ -241,7 +241,7 @@ export const module0: Module = {
           title: "One more: Х",
           body:
             "**Х** = h (a soft sound, like clearing your throat gently) - type **h** (or **x**)\n\nThis one doesn't have a Latin lookalike problem - it looks like X, but nothing in Macedonian sounds like 'ks', so it's just a new letter for a familiar sound.",
-          he: "Х sounds like כ in כל. Same gentle throat sound.",
+          he: "Х sounds like the כ in מכשיר - not word-initial, so it can't take a dagesh and harden to k. Same gentle throat sound.",
         },
         {
           type: "choice",

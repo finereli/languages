@@ -106,6 +106,18 @@ export function IconVolume({ size }: { size?: number }) {
   );
 }
 
+export function LogoSun({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 64 64" aria-hidden>
+      <rect width="64" height="64" fill="#D20000" />
+      <g fill="#FFE600">
+        <circle cx="32" cy="32" r="11" />
+        <path d="M32 0h9L36 20h-8zM32 64h-9l5-20h8zM0 32v-9l20 5v8zM64 32v9l-20-5v-8zM5 5l7-5 12 17-6 6zM59 59l-7 5-12-17 6-6zM59 5l5 7-17 12-6-6zM5 59l-5-7 17-12 6 6z" />
+      </g>
+    </svg>
+  );
+}
+
 export function IconGear({ size }: { size?: number }) {
   return (
     <I size={size}>

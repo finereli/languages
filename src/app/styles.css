@@ -119,33 +119,12 @@ h2 {
 .brand-flag,
 .splash-flag,
 .login-flag {
-  display: inline-flex;
-  flex-direction: column;
-  width: 22px;
-  height: 16px;
-  border-radius: 3px;
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
   overflow: hidden;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
-}
-.brand-flag span,
-.splash-flag span,
-.login-flag span {
-  flex: 1;
-}
-.brand-flag span:nth-child(1),
-.splash-flag span:nth-child(1),
-.login-flag span:nth-child(1) {
-  background: #fff;
-}
-.brand-flag span:nth-child(2),
-.splash-flag span:nth-child(2),
-.login-flag span:nth-child(2) {
-  background: var(--green);
-}
-.brand-flag span:nth-child(3),
-.splash-flag span:nth-child(3),
-.login-flag span:nth-child(3) {
-  background: var(--red);
 }
 
 /* --- Topbar --- */
@@ -188,8 +167,8 @@ h2 {
   font-weight: 800;
 }
 .splash-flag {
-  width: 44px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
 }
 .login {
   min-height: 100vh;
@@ -206,9 +185,9 @@ h2 {
   box-shadow: var(--shadow);
 }
 .login-flag {
-  width: 52px;
-  height: 36px;
-  border-radius: 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
   margin-bottom: 14px;
 }
 .login h1 {

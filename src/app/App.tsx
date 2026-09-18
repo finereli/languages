@@ -1,5 +1,5 @@
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
-import { IconGear } from "./components/Icons";
+import { IconGear, LogoSun } from "./components/Icons";
 import { AppProvider, useApp } from "./store";
 import { Login } from "./pages/Login";
 import { Home } from "./pages/Home";
@@ -15,9 +15,7 @@ function Shell() {
   if (loading) {
     return (
       <div className="splash">
-        <div className="splash-flag" aria-hidden>
-          <span /><span /><span />
-        </div>
+        <LogoSun className="splash-flag" />
         <p>Ајде!</p>
       </div>
     );
@@ -30,9 +28,7 @@ function Shell() {
       {!inLesson && (
         <nav className="topbar">
           <Link to="/" className="brand">
-            <span className="brand-flag" aria-hidden>
-              <span /><span /><span />
-            </span>
+            <LogoSun className="brand-flag" />
             Ајде!
           </Link>
           <div className="topbar-links">

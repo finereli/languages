@@ -1,4 +1,5 @@
 import { useApp } from "../store";
+import { LogoSun } from "../components/Icons";
 
 export function Login() {
   const { config } = useApp();
@@ -6,9 +7,7 @@ export function Login() {
   return (
     <div className="login">
       <div className="login-card">
-        <div className="login-flag" aria-hidden>
-          <span /><span /><span />
-        </div>
+        <LogoSun className="login-flag" />
         <h1>
           Ајде!
           <span className="login-sub">Learn Macedonian by thinking, not memorizing</span>

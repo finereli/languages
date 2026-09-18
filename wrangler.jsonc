@@ -21,7 +21,7 @@
     "GOOGLE_CLIENT_ID": "92699591778-bv9a5ddup0trinihi3bgaahlv07aol1e.apps.googleusercontent.com",
     "TTS_PROVIDER": "azure",
     "TTS_VOICE": "mk-MK-MarijaNeural",
-    "AZURE_SPEECH_REGION": "westeurope",
+    "AZURE_SPEECH_REGION": "eastus",
     "TTS_MODEL": "gpt-4o-mini-tts"
   },
   "observability": { "enabled": true }

@@ -8,7 +8,7 @@ Language Transfer-style Macedonian course for reading/writing. React + Vite fron
 - **Backend**: Cloudflare Worker with Hono
 - **Database**: Cloudflare D1 (SQLite) - `ajde-db` (id: `f112c0a8-0079-47f9-ab67-85f342aa503a`)
 - **Auth**: Google OAuth (client ID in wrangler.jsonc, secret via `wrangler secret`)
-- **TTS**: Azure Neural TTS `mk-MK-MarijaNeural` via `TTS_PROVIDER=azure` (default), proxied through worker. OpenAI `gpt-4o-mini-tts` is available as a fallback provider (`TTS_PROVIDER=openai`).
+- **TTS**: Azure Neural TTS `mk-MK-MarijaNeural` via `TTS_PROVIDER=azure` (default), proxied through worker. OpenAI `gpt-4o-mini-tts` is available as a fallback provider (`TTS_PROVIDER=openai`). Azure resource: name `Macedonian-language-transfer`, region `eastus` (matches `AZURE_SPEECH_REGION` in wrangler.jsonc), endpoint `https://eastus.api.cognitive.microsoft.com/` (the TTS REST call itself goes to `https://eastus.tts.speech.microsoft.com/cognitiveservices/v1`, derived from the region var).
 
 ## Commands
 

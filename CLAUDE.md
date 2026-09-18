@@ -41,3 +41,13 @@ Set via `wrangler secret put <NAME>`:
 ## Local dev
 
 `.dev.vars` has all secrets for local dev. `DEV_LOGIN=1` enables a password-less login button at `/api/auth/dev`. Google OAuth also works locally (localhost:8787 is in the allowed redirect URIs).
+
+## Standing order: fix the pattern, not the instance
+
+Most bugs reported against one lesson item are a shared component or a
+content pattern reused across many items, not a one-off. Before calling a
+fix done, check whether it's a component bug (fix once in `src/app/`, it's
+already fixed everywhere that component renders) or a content bug (search
+`src/content/` for the same shape - same wrong field, same phrasing
+pattern, same missing tag - and fix every instance, not just the reported
+one). Don't ship a fix that only covers the exact item the user hit.

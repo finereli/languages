@@ -481,8 +481,15 @@ function ChoiceView({
       </div>
       {settled && (
         <div className={`verdict ${gotIt ? "verdict-correct" : "verdict-wrong"}`}>
-          {gotIt ? "Правилно!" : `Right answer: ${item.options[item.correct]}`}
-          {item.speak && <SpeakButton text={item.speak} />}
+          <div className="verdict-line">
+            {gotIt ? "Правилно!" : `Right answer: ${item.options[item.correct]}`}
+          </div>
+          {item.speak && (
+            <div className="answer-reveal">
+              <span className="answer-bg">{item.speak}</span>
+              <SpeakButton text={item.speak} />
+            </div>
+          )}
         </div>
       )}
       {settled && (

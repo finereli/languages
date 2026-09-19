@@ -29,7 +29,8 @@ export function Method() {
         <ul>
           <li>
             <strong>Guess before you check.</strong> Being almost right and getting corrected
-            beats reading the answer. Wrong answers cost nothing.
+            beats reading the answer. A wrong guess never takes away XP you've already earned —
+            it just earns less than a clean first try.
           </li>
           <li>
             <strong>Work in short sessions.</strong> One lesson at a time. The streak is there to
@@ -41,10 +42,6 @@ export function Method() {
           <li>
             <strong>Replay old lessons</strong> whenever answers stop feeling automatic —
             completed lessons stay open forever.
-          </li>
-          <li>
-            <strong>Use the AI explainer sparingly.</strong> When you don't understand a
-            correction, ask "why?" — but try to work it out first. That effort is the method.
           </li>
         </ul>
         <p className="method-credit">

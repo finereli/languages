@@ -1,4 +1,5 @@
 import { IconCheck, IconLock, IconTrophy } from "../components/Icons";
+import { PageHeader } from "../components/PageHeader";
 import { LEVELS, levelForXp, useApp } from "../store";
 
 export function LevelStats() {
@@ -8,7 +9,7 @@ export function LevelStats() {
 
   return (
     <div className="page stats-page">
-      <h1>Levels</h1>
+      <PageHeader title="Levels" />
       <p className="stats-sub">
         {current.titleBg} · {current.titleEn} — {user.xp} XP
       </p>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { IconFlame } from "../components/Icons";
+import { PageHeader } from "../components/PageHeader";
 import { api, type DailyStat } from "../api";
 import { useApp } from "../store";
 
@@ -66,7 +67,7 @@ export function StreakStats() {
 
   return (
     <div className="page stats-page">
-      <h1>Day streak</h1>
+      <PageHeader title="Day streak" />
 
       <section className="stats-row">
         <div className="stat-chip">

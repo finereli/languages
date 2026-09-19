@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../store";
 import { useTranslitPref } from "../components/BgInput";
+import { PageHeader } from "../components/PageHeader";
 
 export function Settings() {
   const { user, setShowHebrew, setShowRussian, setShowBulgarian, signOut } = useApp();
@@ -10,7 +11,7 @@ export function Settings() {
 
   return (
     <div className="page settings">
-      <h1>Settings</h1>
+      <PageHeader title="Settings" />
 
       <section className="card profile">
         {user.picture ? (

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { IconStar } from "../components/Icons";
+import { PageHeader } from "../components/PageHeader";
 import { api, type DailyStat } from "../api";
 import { useApp } from "../store";
 
@@ -45,7 +46,7 @@ export function XpStats() {
 
   return (
     <div className="page stats-page">
-      <h1>XP growth</h1>
+      <PageHeader title="XP growth" />
 
       <section className="stats-row">
         <div className="stat-chip">

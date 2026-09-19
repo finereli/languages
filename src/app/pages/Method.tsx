@@ -1,7 +1,9 @@
+import { PageHeader } from "../components/PageHeader";
+
 export function Method() {
   return (
     <div className="page method">
-      <h1>About the method</h1>
+      <PageHeader title="About the method" />
       <section className="card prose">
         <p>
           This course is inspired by <strong>Language Transfer</strong>, the free audio courses

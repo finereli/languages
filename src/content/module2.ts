@@ -1023,6 +1023,7 @@ export const module2: Module = {
           options: ["I want that I-speak", "I want to speaking", "I want the speech"],
           correct: 0,
           after: "Literally 'I want that I-speak'. The second verb is always conjugated, never frozen.",
+          speak: "Сакам да зборувам",
           reviews: ["да-subjunctive"],
         },
         {

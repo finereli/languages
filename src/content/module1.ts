@@ -905,6 +905,7 @@ export const module1: Module = {
             "She is not a doctor.",
           ],
           correct: 0,
+          speak: "Таа е докторка, нели?",
           reviews: ["нели-tag", "feminine-ка"],
         },
         {

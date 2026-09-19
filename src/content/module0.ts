@@ -158,6 +158,7 @@ export const module0: Module = {
           options: ["b", "v", "w"],
           correct: 1,
           after: "В = v. It looks like B but it's V. This is the biggest imposter.",
+          speak: "в",
           reviews: ["cyrillic-reading"],
         },
         {
@@ -183,6 +184,7 @@ export const module0: Module = {
           options: ["h", "n", "m"],
           correct: 1,
           after: "Н = n. It looks like H but it's N.",
+          speak: "н",
           reviews: ["cyrillic-reading"],
         },
         {
@@ -200,6 +202,7 @@ export const module0: Module = {
           options: ["p", "r", "d"],
           correct: 1,
           after: "Р = r. Looks like P, sounds like R.",
+          speak: "р",
           reviews: ["cyrillic-reading"],
         },
         {

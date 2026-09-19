@@ -433,7 +433,7 @@ export const module0: Module = {
           type: "note",
           title: "Ј = y",
           body:
-            "**Ј** is the Latin J, borrowed into the Macedonian alphabet - but it sounds like the 'y' in 'yes', never like the 'j' in 'jam'.\n\nIt also does the job of two letters: **ја** = ya, **ју** = yu, **је** = ye. So 'Yulia' is Јулија and 'yogurt' is јогурт.\n\nЈ = y (as in yes). Type **j** (or **y**) to get it.",
+            "**Ј** is the Latin J, borrowed into the Macedonian alphabet - but it sounds like the 'y' in 'yes', not like the 'j' in 'jam'.\n\nIt also does the job of two letters: **ја** = ya, **ју** = yu, **је** = ye. So 'Yulia' is Јулија and 'yogurt' is јогурт.\n\nЈ = y (as in yes). Type **j** (or **y**) to get it.",
           speak: ["јогурт", "Јулија"],
           introduces: ["ј-letter"],
           he: "Ј is the consonant י, as in יש or יום - never a vowel.",

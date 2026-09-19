@@ -29,8 +29,7 @@ export function Method() {
         <ul>
           <li>
             <strong>Guess before you check.</strong> Being almost right and getting corrected
-            beats reading the answer. A wrong guess never takes away XP you've already earned —
-            it just earns less than a clean first try.
+            beats reading the answer. Wrong answers cost nothing.
           </li>
           <li>
             <strong>Work in short sessions.</strong> One lesson at a time. The streak is there to

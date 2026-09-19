@@ -50,9 +50,21 @@ export function Unlock() {
           once, for good.
         </p>
         <div className="unlock-price">$29 <span>one time, not a subscription</span></div>
-        <button className="btn btn-primary" onClick={buy} disabled={busy}>
-          {busy ? "Redirecting to checkout…" : "Unlock modules 2-7"}
-        </button>
+        {user.isGuest ? (
+          <>
+            <a className="btn btn-primary btn-google" href="/api/auth/login">
+              Sign in with Google to unlock
+            </a>
+            <p className="unlock-fine">
+              Your progress so far carries over - signing in attaches it to your account, it
+              doesn't start you over.
+            </p>
+          </>
+        ) : (
+          <button className="btn btn-primary" onClick={buy} disabled={busy}>
+            {busy ? "Redirecting to checkout…" : "Unlock modules 2-7"}
+          </button>
+        )}
         {error && <p className="unlock-error">{error}</p>}
         <p className="unlock-fine">
           14-day refund, no questions asked, as long as you haven't finished module 3 yet. Email

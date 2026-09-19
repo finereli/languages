@@ -1,10 +1,17 @@
 import { Hono } from "hono";
-import type { AppContext } from "./types";
+import type { AppContext, Env } from "./types";
 import { authRoutes } from "./auth";
 import { SESSION_COOKIE, readCookie, verifySession } from "./session";
 import { synthesize } from "./tts";
 import { createCheckoutSession, verifyStripeSignature, type StripeWebhookEvent } from "./stripe";
 
+function isTesterEmail(env: Env, email: string): boolean {
+  return (env.TESTER_EMAILS ?? "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean)
+    .includes(email.toLowerCase());
+}
 
 const app = new Hono<AppContext>();
 
@@ -89,7 +96,7 @@ app.use("/api/*", async (c, next) => {
 app.get("/api/me", async (c) => {
   const { uid } = c.get("session");
   const user = await c.env.DB.prepare(
-    "SELECT id, email, name, picture, show_hebrew, show_russian, show_bulgarian, xp, streak, best_streak, last_active_day, unlocked FROM users WHERE id = ?1"
+    "SELECT id, email, name, picture, show_hebrew, show_russian, show_bulgarian, xp, streak, best_streak, last_active_day, unlocked, is_guest FROM users WHERE id = ?1"
   )
     .bind(uid)
     .first<{
@@ -105,6 +112,7 @@ app.get("/api/me", async (c) => {
       best_streak: number;
       last_active_day: string | null;
       unlocked: number;
+      is_guest: number;
     }>();
   if (!user) return c.json({ error: "user not found" }, 401);
 
@@ -135,6 +143,8 @@ app.get("/api/me", async (c) => {
       bestStreak: user.best_streak,
       lastActiveDay: user.last_active_day,
       unlocked: user.unlocked === 1,
+      isGuest: user.is_guest === 1,
+      isTester: isTesterEmail(c.env, user.email),
     },
     progress: progress.results.map((p) => ({
       lessonId: p.lesson_id,
@@ -312,6 +322,11 @@ app.post("/api/tts", async (c) => {
 
 app.post("/api/checkout", async (c) => {
   const { uid, email } = c.get("session");
+  const guestRow = await c.env.DB.prepare("SELECT is_guest FROM users WHERE id = ?1")
+    .bind(uid)
+    .first<{ is_guest: number }>();
+  if (guestRow?.is_guest) return c.json({ error: "sign in first" }, 403);
+
   const body = await c.req.json<{
     anonId?: string;
     utmSource?: string;
@@ -340,6 +355,27 @@ app.post("/api/checkout", async (c) => {
   return c.json(result);
 });
 
+// Tester-only: lets a tagged email re-run the paywall flow on the same
+// real account instead of needing a fresh signup for every test.
+app.post("/api/tester/relock", async (c) => {
+  const { uid, email } = c.get("session");
+  if (!isTesterEmail(c.env, email)) return c.json({ error: "not a tester" }, 403);
+  await c.env.DB.prepare("UPDATE users SET unlocked = 0 WHERE id = ?1").bind(uid).run();
+  return c.json({ ok: true });
+});
+
+app.get("/api/tester/funnel", async (c) => {
+  const { email } = c.get("session");
+  if (!isTesterEmail(c.env, email)) return c.json({ error: "not a tester" }, 403);
+  const byType = await c.env.DB.prepare(
+    "SELECT type, COUNT(*) as n FROM funnel_events GROUP BY type ORDER BY n DESC"
+  ).all<{ type: string; n: number }>();
+  const byCampaign = await c.env.DB.prepare(
+    `SELECT COALESCE(utm_campaign, '(none)') as campaign, type, COUNT(*) as n
+     FROM funnel_events GROUP BY campaign, type ORDER BY campaign, n DESC`
+  ).all<{ campaign: string; type: string; n: number }>();
+  return c.json({ byType: byType.results ?? [], byCampaign: byCampaign.results ?? [] });
+});
 
 app.all("/api/*", (c) => c.json({ error: "not found" }, 404));
 

@@ -22,7 +22,10 @@
     "TTS_PROVIDER": "azure",
     "TTS_VOICE": "mk-MK-MarijaNeural",
     "AZURE_SPEECH_REGION": "eastus",
-    "TTS_MODEL": "gpt-4o-mini-tts"
+    "TTS_MODEL": "gpt-4o-mini-tts",
+    // Comma-separated emails that get the Testing panel in Settings
+    // (re-lock own account, see funnel counts). Not a secret - just gates a UI.
+    "TESTER_EMAILS": "eli.finer@gmail.com"
   },
   "observability": { "enabled": true }
 }

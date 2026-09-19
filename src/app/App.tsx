@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import { IconGear, LogoSun } from "./components/Icons";
 import { AppProvider, useApp } from "./store";
@@ -17,7 +17,6 @@ function Shell() {
   const { loading, user } = useApp();
   const location = useLocation();
   const inLesson = location.pathname.startsWith("/lesson/");
-  const trackedSignIn = useRef(false);
 
   useEffect(() => {
     captureUtm();
@@ -25,10 +24,9 @@ function Shell() {
   }, []);
 
   useEffect(() => {
-    if (user && !trackedSignIn.current) {
-      trackedSignIn.current = true;
-      trackOnce("signed_in");
-    }
+    // Guests are created automatically, so "signed in" only means
+    // something once they've actually attached a Google account.
+    if (user && !user.isGuest) trackOnce("signed_in");
   }, [user]);
 
   if (loading) {

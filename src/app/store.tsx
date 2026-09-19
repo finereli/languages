@@ -63,11 +63,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<Map<string, LessonProgress>>(new Map());
 
   const refresh = useCallback(async () => {
-    const [cfg, me] = await Promise.all([
+    const [cfg, meFirst] = await Promise.all([
       api.getConfig().catch(() => ({ googleConfigured: false, devLogin: false })),
       api.getMe().catch(() => null),
     ]);
     setConfig(cfg);
+
+    // No session at all yet - become a guest instead of showing a login
+    // wall. A guest is a real users row, so this only needs one extra
+    // round trip, never a second data model.
+    let me = meFirst;
+    if (!me) {
+      await api.createGuest().catch(() => {});
+      me = await api.getMe().catch(() => null);
+    }
+
     if (me) {
       setUser(me.user);
       setProgress(new Map(me.progress.map((p) => [p.lessonId, p])));

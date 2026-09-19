@@ -16,6 +16,8 @@ export interface Env {
   // Paywall: one-time unlock of modules 2-7 via Stripe Checkout.
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;
+  // Comma-separated emails that get the Testing panel in Settings.
+  TESTER_EMAILS?: string;
 }
 
 export interface SessionPayload {

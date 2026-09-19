@@ -84,6 +84,16 @@ app.get("/api/me", async (c) => {
   });
 });
 
+app.get("/api/stats", async (c) => {
+  const { uid } = c.get("session");
+  const rows = await c.env.DB.prepare(
+    "SELECT day, xp FROM daily_stats WHERE user_id = ?1 ORDER BY day ASC"
+  )
+    .bind(uid)
+    .all<{ day: string; xp: number }>();
+  return c.json({ days: rows.results ?? [] });
+});
+
 function previousDay(isoDay: string): string {
   const d = new Date(`${isoDay}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() - 1);
@@ -138,6 +148,14 @@ app.post("/api/progress", async (c) => {
       ).bind(uid, lessonId, body.item.index, body.item.type, body.item.outcome, body.item.attempts, body.item.hintUsed ? 1 : 0)
     );
   }
+
+  // Same day value that drives the streak below, so the stats calendar/graph can never disagree with it.
+  batch.push(
+    c.env.DB.prepare(
+      `INSERT INTO daily_stats (user_id, day, xp) VALUES (?1, ?2, ?3)
+       ON CONFLICT(user_id, day) DO UPDATE SET xp = daily_stats.xp + excluded.xp`
+    ).bind(uid, day, xpDelta)
+  );
 
   await c.env.DB.batch(batch);
 

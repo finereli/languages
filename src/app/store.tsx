@@ -17,7 +17,7 @@ export interface Level {
   ceil: number | null;
 }
 
-const LEVELS: { titleBg: string; titleEn: string; floor: number }[] = [
+export const LEVELS: { titleBg: string; titleEn: string; floor: number }[] = [
   { titleBg: "Почетник", titleEn: "Newcomer", floor: 0 },
   { titleBg: "Ученик", titleEn: "Student", floor: 300 },
   { titleBg: "Пријател", titleEn: "Friend", floor: 700 },

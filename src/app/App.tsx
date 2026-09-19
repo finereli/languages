@@ -6,6 +6,9 @@ import { Home } from "./pages/Home";
 import { LessonPage } from "./pages/LessonPage";
 import { Settings } from "./pages/Settings";
 import { Method } from "./pages/Method";
+import { StreakStats } from "./pages/StreakStats";
+import { XpStats } from "./pages/XpStats";
+import { LevelStats } from "./pages/LevelStats";
 
 function Shell() {
   const { loading, user } = useApp();
@@ -42,6 +45,9 @@ function Shell() {
         <Route path="/lesson/:id" element={<LessonPage />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/method" element={<Method />} />
+        <Route path="/stats/streak" element={<StreakStats />} />
+        <Route path="/stats/xp" element={<XpStats />} />
+        <Route path="/stats/level" element={<LevelStats />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </>

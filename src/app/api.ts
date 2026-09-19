@@ -26,6 +26,11 @@ export interface AppConfig {
   devLogin: boolean;
 }
 
+export interface DailyStat {
+  day: string;
+  xp: number;
+}
+
 export interface ItemAttempt {
   index: number;
   type: string;
@@ -80,6 +85,8 @@ export const api = {
 
   resetProgress: (lessonId: string) =>
     post("/api/progress/reset", { lessonId }).then((r) => json<{ ok: boolean }>(r)),
+
+  getStats: () => fetch("/api/stats").then((r) => json<{ days: DailyStat[] }>(r)),
 
   setShowHebrew: (showHebrew: boolean) => post("/api/settings", { showHebrew }),
   setShowRussian: (showRussian: boolean) => post("/api/settings", { showRussian }),

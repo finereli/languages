@@ -17,21 +17,21 @@ export function Home() {
   return (
     <div className="page home">
       <section className="stats-row">
-        <div className="stat-chip" title="Day streak">
+        <Link to="/stats/streak" className="stat-chip" title="Day streak">
           <span className="stat-icon"><IconFlame /></span>
           <b>{user.streak}</b>
           <span className="stat-label">day streak</span>
-        </div>
-        <div className="stat-chip" title="Experience points">
+        </Link>
+        <Link to="/stats/xp" className="stat-chip" title="Experience points">
           <span className="stat-icon"><IconStar /></span>
           <b>{user.xp}</b>
           <span className="stat-label">XP</span>
-        </div>
-        <div className="stat-chip" title={`Level ${level.index}: ${level.titleEn}`}>
+        </Link>
+        <Link to="/stats/level" className="stat-chip" title={`Level ${level.index}: ${level.titleEn}`}>
           <span className="stat-icon"><IconTrophy /></span>
           <b>{level.titleBg}</b>
           <span className="stat-label">{level.titleEn}</span>
-        </div>
+        </Link>
       </section>
 
       {level.ceil !== null && (

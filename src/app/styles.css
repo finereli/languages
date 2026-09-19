@@ -240,6 +240,8 @@ h2 {
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  color: inherit;
+  text-decoration: none;
 }
 .stat-chip b {
   font-size: 1.05rem;
@@ -748,4 +750,133 @@ h2 {
 .method-credit {
   font-size: 0.9rem;
   color: var(--muted);
+}
+
+/* --- Stats pages (streak / xp / level) --- */
+.stats-page .stats-row {
+  margin-top: 4px;
+}
+.stats-sub {
+  color: var(--muted);
+  margin: -8px 0 16px;
+}
+.stats-empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 12px 0;
+}
+
+.streak-grid {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+.streak-week {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.streak-month-label {
+  font-size: 0.62rem;
+  color: var(--muted);
+  height: 12px;
+  line-height: 12px;
+}
+.streak-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--border);
+}
+.streak-active {
+  background: var(--green);
+}
+.streak-today {
+  box-shadow: 0 0 0 2px var(--green-dark);
+}
+
+.xp-chart {
+  display: block;
+  width: 100%;
+  height: 140px;
+}
+.xp-line {
+  stroke: var(--green);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.xp-baseline {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.xp-stop-start {
+  stop-color: var(--green);
+  stop-opacity: 0.35;
+}
+.xp-stop-end {
+  stop-color: var(--green);
+  stop-opacity: 0;
+}
+.xp-range {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.level-list {
+  display: flex;
+  flex-direction: column;
+}
+.level-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+}
+.level-row + .level-row {
+  border-top: 1px solid var(--border);
+}
+.level-badge {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green-bg);
+  color: var(--green-dark);
+  margin-top: 2px;
+}
+.level-locked .level-badge {
+  background: var(--bg);
+  color: var(--muted);
+}
+.level-info {
+  flex: 1;
+  min-width: 0;
+}
+.level-title {
+  font-weight: 700;
+}
+.level-title-en {
+  font-weight: 500;
+  color: var(--muted);
+}
+.level-locked .level-title,
+.level-locked .level-title-en {
+  color: var(--muted);
+}
+.level-range {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.level-row .level-bar {
+  margin: 8px 0 0;
 }

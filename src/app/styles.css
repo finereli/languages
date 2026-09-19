@@ -908,3 +908,35 @@ h2 {
 .level-row .level-bar {
   margin: 8px 0 0;
 }
+
+/* --- Unlock / paywall --- */
+.lesson-locked {
+  color: var(--muted);
+}
+.lesson-locked:hover {
+  background: var(--bg);
+}
+.unlock-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.unlock-price {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--green);
+}
+.unlock-price span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.unlock-fine {
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.unlock-error {
+  color: var(--red);
+  font-size: 0.9rem;
+}

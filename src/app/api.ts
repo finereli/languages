@@ -10,6 +10,7 @@ export interface UserInfo {
   streak: number;
   bestStreak: number;
   lastActiveDay: string | null;
+  unlocked: boolean;
 }
 
 export interface LessonProgress {
@@ -91,6 +92,9 @@ export const api = {
   setShowHebrew: (showHebrew: boolean) => post("/api/settings", { showHebrew }),
   setShowRussian: (showRussian: boolean) => post("/api/settings", { showRussian }),
   setShowBulgarian: (showBulgarian: boolean) => post("/api/settings", { showBulgarian }),
+
+  checkout: (body: { anonId: string; utmSource?: string; utmCampaign?: string; utmContent?: string }) =>
+    post("/api/checkout", body).then((r) => json<{ url?: string; error?: string }>(r)),
 
   logout: () => post("/api/auth/logout", {}),
 };

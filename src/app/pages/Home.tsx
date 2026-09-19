@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { allLessons, modules } from "../../content";
-import { IconArrowRight, IconCheck, IconFlame, IconStar, IconTrophy } from "../components/Icons";
+import { allLessons, isFreeLesson, modules } from "../../content";
+import { IconArrowRight, IconCheck, IconFlame, IconLock, IconStar, IconTrophy } from "../components/Icons";
 import { levelForXp, useApp } from "../store";
 
 export function Home() {
@@ -8,9 +8,9 @@ export function Home() {
   if (!user) return null;
   const level = levelForXp(user.xp);
 
-  const firstUnfinished =
-    allLessons.find((l) => !progress.get(l.id)?.completedAt) ?? allLessons[0];
-  const resumeProgress = progress.get(firstUnfinished.id);
+  const reachable = user.unlocked ? allLessons : allLessons.filter((l) => isFreeLesson(l.id));
+  const firstUnfinished = reachable.find((l) => !progress.get(l.id)?.completedAt) ?? null;
+  const resumeProgress = firstUnfinished ? progress.get(firstUnfinished.id) : undefined;
   const started = (resumeProgress?.nextItem ?? 0) > 0 && !resumeProgress?.completedAt;
   const completedCount = allLessons.filter((l) => progress.get(l.id)?.completedAt).length;
 
@@ -43,24 +43,35 @@ export function Home() {
         </div>
       )}
 
-      <Link to={`/lesson/${firstUnfinished.id}`} className="continue-card">
-        <div>
-          <div className="continue-kicker">
-            {completedCount === allLessons.length
-              ? "Course complete — review anything"
-              : started
-                ? "Continue where you left off"
-                : completedCount === 0
-                  ? "Start here"
-                  : "Up next"}
+      {firstUnfinished ? (
+        <Link to={`/lesson/${firstUnfinished.id}`} className="continue-card">
+          <div>
+            <div className="continue-kicker">
+              {completedCount === allLessons.length
+                ? "Course complete — review anything"
+                : started
+                  ? "Continue where you left off"
+                  : completedCount === 0
+                    ? "Start here"
+                    : "Up next"}
+            </div>
+            <div className="continue-title">{firstUnfinished.title}</div>
+            {firstUnfinished.subtitle && (
+              <div className="continue-sub">{firstUnfinished.subtitle}</div>
+            )}
           </div>
-          <div className="continue-title">{firstUnfinished.title}</div>
-          {firstUnfinished.subtitle && (
-            <div className="continue-sub">{firstUnfinished.subtitle}</div>
-          )}
-        </div>
-        <span className="continue-arrow" aria-hidden><IconArrowRight size={24} /></span>
-      </Link>
+          <span className="continue-arrow" aria-hidden><IconArrowRight size={24} /></span>
+        </Link>
+      ) : (
+        <Link to="/unlock" className="continue-card">
+          <div>
+            <div className="continue-kicker">Modules 0-1 complete</div>
+            <div className="continue-title">Unlock the rest of the course</div>
+            <div className="continue-sub">$29 once - wanting, having, people, time, and a full reading passage</div>
+          </div>
+          <span className="continue-arrow" aria-hidden><IconArrowRight size={24} /></span>
+        </Link>
+      )}
 
       {modules.map((mod) => {
         const done = mod.lessons.filter((l) => progress.get(l.id)?.completedAt).length;
@@ -78,13 +89,26 @@ export function Home() {
                 const p = progress.get(lesson.id);
                 const completed = Boolean(p?.completedAt);
                 const inProgress = !completed && (p?.nextItem ?? 0) > 0;
+                const locked = !user.unlocked && !isFreeLesson(lesson.id);
                 return (
-                  <Link key={lesson.id} to={`/lesson/${lesson.id}`} className="lesson-row">
+                  <Link
+                    key={lesson.id}
+                    to={locked ? "/unlock" : `/lesson/${lesson.id}`}
+                    className={`lesson-row${locked ? " lesson-locked" : ""}`}
+                  >
                     <span
                       className={`lesson-status ${completed ? "done" : inProgress ? "part" : ""}`}
                       aria-hidden
                     >
-                      {completed ? <IconCheck size={14} /> : inProgress ? "…" : ""}
+                      {locked ? (
+                        <IconLock size={14} />
+                      ) : completed ? (
+                        <IconCheck size={14} />
+                      ) : inProgress ? (
+                        "…"
+                      ) : (
+                        ""
+                      )}
                     </span>
                     <span className="lesson-titles">
                       <span className="lesson-title">{lesson.title}</span>

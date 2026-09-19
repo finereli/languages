@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import { IconGear, LogoSun } from "./components/Icons";
 import { AppProvider, useApp } from "./store";
@@ -9,11 +10,26 @@ import { Method } from "./pages/Method";
 import { StreakStats } from "./pages/StreakStats";
 import { XpStats } from "./pages/XpStats";
 import { LevelStats } from "./pages/LevelStats";
+import { Unlock, UnlockSuccess } from "./pages/Unlock";
+import { captureUtm, trackOnce } from "./funnel";
 
 function Shell() {
   const { loading, user } = useApp();
   const location = useLocation();
   const inLesson = location.pathname.startsWith("/lesson/");
+  const trackedSignIn = useRef(false);
+
+  useEffect(() => {
+    captureUtm();
+    trackOnce("landing");
+  }, []);
+
+  useEffect(() => {
+    if (user && !trackedSignIn.current) {
+      trackedSignIn.current = true;
+      trackOnce("signed_in");
+    }
+  }, [user]);
 
   if (loading) {
     return (
@@ -48,6 +64,8 @@ function Shell() {
         <Route path="/stats/streak" element={<StreakStats />} />
         <Route path="/stats/xp" element={<XpStats />} />
         <Route path="/stats/level" element={<LevelStats />} />
+        <Route path="/unlock" element={<Unlock />} />
+        <Route path="/unlock/success" element={<UnlockSuccess />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </>

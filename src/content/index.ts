@@ -40,3 +40,9 @@ export function nextLessonAfter(lessonId: string): Lesson | null {
   if (idx === -1 || idx === orderedLessons.length - 1) return null;
   return orderedLessons[idx + 1];
 }
+
+// Modules 0-1 (letters + first grammar) are free; modules 2-7 require the
+// one-time unlock. Mirrors the server-side check in POST /api/progress.
+export function isFreeLesson(lessonId: string): boolean {
+  return /^m[01]l/.test(lessonId);
+}

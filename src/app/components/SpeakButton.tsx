@@ -25,7 +25,9 @@ export function SpeakButton({ text, label }: { text: string; label?: string }) {
       title={`Listen: ${text}`}
       aria-label={`Listen to ${text}`}
     >
-      <span aria-hidden>{state === "loading" ? "…" : state === "error" ? <IconX size={16} /> : <IconVolume size={18} />}</span>
+      <span className="speak-icon" aria-hidden>
+        {state === "loading" ? "…" : state === "error" ? <IconX size={16} /> : <IconVolume size={18} />}
+      </span>
       {label ? <span className="speak-label">{label}</span> : null}
     </button>
   );

@@ -505,6 +505,14 @@ h2 {
   font-size: 0.98rem;
   color: var(--text);
 }
+.speak-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 .speak-label {
   font-weight: 600;
 }

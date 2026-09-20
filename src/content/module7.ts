@@ -68,6 +68,7 @@ export const module7: Module = {
           options: ["Добар ден, како сте?", "Здраво, како си?", "Добро утро, како си?"],
           correct: 0,
           after: "Grandmother = polite. Добар ден + Како сте. Always safe.",
+          speak: "Добар ден, како сте?",
           reviews: ["добар ден", "како-how", "сум-present"],
         },
         {
@@ -358,6 +359,7 @@ export const module7: Module = {
           options: ["I like the coffee.", "My coffee is good.", "The coffee is mine."],
           correct: 0,
           after: "Ми се допаѓа = 'it pleases me' = I like it. The coffee is doing the pleasing - you're just receiving.",
+          speak: "Ми се допаѓа кафето",
           reviews: ["допаѓа-ми", "dative-ми"],
         },
         {
@@ -404,6 +406,7 @@ export const module7: Module = {
           options: ["Канада", "Македонија", "Скопје"],
           correct: 0,
           after: "Сум од Канада - she says it in the second sentence, with the pronoun dropped.",
+          speak: "Канада",
           reviews: ["од-from", "pronoun-drop"],
         },
         {
@@ -412,6 +415,7 @@ export const module7: Module = {
           options: ["мајка ѝ", "татко ѝ", "Марко"],
           correct: 0,
           after: "Ана says мајка ми - my mother. Talking about her, it becomes мајка ѝ - her mother. No article on family words either way.",
+          speak: "мајка ѝ",
           reviews: ["family-article-drop", "dative-му-ѝ", "со-with"],
         },
         {
@@ -437,6 +441,7 @@ export const module7: Module = {
           ],
           correct: 0,
           after: "Затоа што ја сака Македонија - and notice the ја: Macedonia is a definite object, so it gets doubled. That's the sound of real Macedonian.",
+          speak: "Затоа што ја сака Македонија.",
           reviews: ["зошто-why", "clitic-doubling", "сакам"],
         },
         {
@@ -445,6 +450,7 @@ export const module7: Module = {
           options: ["Кафе со млеко", "Чај", "Пиво"],
           correct: 0,
           after: "Едно кафе со млеко, Ве молам. Со = with, млеко = milk - both from module 4.",
+          speak: "Кафе со млеко",
           reviews: ["што-what", "со-with", "млеко"],
         },
         {
@@ -475,6 +481,7 @@ export const module7: Module = {
           options: ["Уште едно кафе", "Уште едно пиво", "Вода"],
           correct: 0,
           after: "Мајка ми сака уште едно кафе - one more coffee. Уште did the 'more'.",
+          speak: "Уште едно кафе",
           reviews: ["уште", "dative-му-ѝ", "family-article-drop", "numbers-1-5"],
         },
         {

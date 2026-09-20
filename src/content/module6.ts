@@ -123,6 +123,7 @@ export const module6: Module = {
           options: ["This city here is beautiful.", "That city over there is beautiful.", "A city is beautiful."],
           correct: 0,
           after: "-ов = this one here. They are talking about the city you are both standing in.",
+          speak: "Градов е убав.",
           reviews: ["article-ов-он", "град", "убав"],
         },
         {
@@ -1106,6 +1107,7 @@ export const module6: Module = {
           options: ["Here you go.", "What would you like?", "How much is it?"],
           correct: 0,
           after: "**Повелете** - you'll hear it dozens of times a day in Macedonia. It always means something generous.",
+          speak: "Повелете.",
           reviews: ["повелете"],
         },
         {

@@ -1,7 +1,7 @@
 import { useRef, useState, useLayoutEffect, type KeyboardEvent, type ChangeEvent } from "react";
 import { translitLive, finalizeTranslit } from "../check";
 
-const HELPER_CHARS = ["ѓ", "ќ", "ѕ", "џ", "љ", "њ", "ј", "ж", "ч", "ш"];
+const HELPER_CHARS = ["ѓ", "ќ", "ѕ", "џ", "љ", "њ", "ј", "ж", "ч", "ш", "ц"];
 
 export function useTranslitPref(): [boolean, (v: boolean) => void] {
   const [on, setOn] = useState(() => localStorage.getItem("ajde-translit") !== "0");

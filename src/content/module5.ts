@@ -720,6 +720,7 @@ export const module5: Module = {
           correct: 0,
           after:
             "**Беше** is past - 'was'. Present would be **е**, future would be **ќе биде**.",
+          speak: "Таа беше тука",
           reviews: ["past-бев", "сум-present", "future-ќе"],
         },
         {
@@ -801,6 +802,7 @@ export const module5: Module = {
           correct: 0,
           after:
             "Вечер is feminine, so the adjective ends in -а. The greeting simply follows the rule you learned with нова кола.",
+          speak: "добра вечер",
           reviews: ["добра вечер", "adj-agreement", "noun-gender"],
         },
         {

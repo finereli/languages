@@ -42,10 +42,6 @@ export function Method() {
             <strong>Replay old lessons</strong> whenever answers stop feeling automatic —
             completed lessons stay open forever.
           </li>
-          <li>
-            <strong>Use the AI explainer sparingly.</strong> When you don't understand a
-            correction, ask "why?" — but try to work it out first. That effort is the method.
-          </li>
         </ul>
         <p className="method-credit">
           If you enjoy this way of learning, check out{" "}

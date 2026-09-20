@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import {
+  firstIncompleteIndex,
+  isFreeLesson,
+  lessonOrder,
   lessonsById,
   nextLessonAfter,
   type ChoiceItem,
@@ -15,6 +18,7 @@ import { BgInput, useTranslitPref } from "../components/BgInput";
 import { Rich } from "../components/Rich";
 import { SpeakButton } from "../components/SpeakButton";
 import { useApp } from "../store";
+import { trackOnce } from "../funnel";
 
 const wordConceptsByLesson = new Map<string, string[]>();
 for (const c of concepts) {
@@ -70,6 +74,20 @@ export function LessonPage() {
     );
   }
 
+  // Mirrors Home.tsx's row logic: a completed lesson (however it was
+  // reached) stays open for replay; anything not yet reached is off
+  // limits regardless of payment, so a bookmarked or typed-in URL can't
+  // skip ahead either. Only the exact next lesson can be payment-locked.
+  const completed = Boolean(progress.get(lesson.id)?.completedAt);
+  const idx = lessonOrder.get(lesson.id) ?? -1;
+  const frontier = firstIncompleteIndex((lid) => Boolean(progress.get(lid)?.completedAt));
+  if (!completed && idx > frontier) {
+    return <Navigate to="/" replace />;
+  }
+  if (idx === frontier && !isFreeLesson(lesson.id) && !user.unlocked) {
+    return <Navigate to="/unlock" replace />;
+  }
+
   const isDev = location.hostname === "localhost";
   const total = lesson.items.length;
   const item = lesson.items[Math.min(index, total - 1)];
@@ -90,6 +108,7 @@ export function LessonPage() {
     const nextIndex = index + 1;
     const isLast = nextIndex >= total;
     const xpDelta = outcome.xp + (isLast ? XP_LESSON_COMPLETE : 0);
+    if (isLast && lesson.id === "m1l5") trackOnce("module1_complete");
     recordProgress({
       lessonId: lesson.id,
       nextItem: nextIndex,
@@ -352,6 +371,7 @@ function ExerciseView({
     const cleaned = finalizeTranslit(value);
     setValue(cleaned);
     if (!cleaned.trim()) return;
+    trackOnce("exercise_first");
     const result = checkAnswer(cleaned, item.answer, item.accept);
     if (result === "wrong") {
       if (!attempted) {

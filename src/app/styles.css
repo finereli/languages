@@ -908,3 +908,72 @@ h2 {
 .level-row .level-bar {
   margin: 8px 0 0;
 }
+
+/* --- Unlock / paywall --- */
+.lesson-locked {
+  color: var(--muted);
+}
+.lesson-locked:hover {
+  background: var(--bg);
+}
+.lesson-disabled {
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: default;
+}
+.continue-done {
+  cursor: default;
+}
+.unlock-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.unlock-price {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--green);
+}
+.unlock-price span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.unlock-fine {
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.unlock-error {
+  color: var(--red);
+  font-size: 0.9rem;
+}
+
+/* --- Testing panel --- */
+.testing-panel {
+  border: 1px dashed var(--amber);
+}
+.funnel-stats {
+  margin-top: 14px;
+}
+.funnel-heading {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 10px 0 4px;
+}
+.funnel-table {
+  width: 100%;
+  font-size: 0.88rem;
+  border-collapse: collapse;
+}
+.funnel-table td {
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.funnel-table td:last-child {
+  text-align: right;
+  font-weight: 700;
+}

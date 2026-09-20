@@ -1,10 +1,12 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../store";
 import { useTranslitPref } from "../components/BgInput";
 import { PageHeader } from "../components/PageHeader";
+import { api, type FunnelStats } from "../api";
 
 export function Settings() {
-  const { user, setShowHebrew, setShowRussian, setShowBulgarian, signOut } = useApp();
+  const { user, setShowHebrew, setShowRussian, setShowBulgarian, signOut, refresh } = useApp();
   const [translit, setTranslit] = useTranslitPref();
   const navigate = useNavigate();
   if (!user) return null;
@@ -14,17 +16,32 @@ export function Settings() {
       <PageHeader title="Settings" />
 
       <section className="card profile">
-        {user.picture ? (
+        {user.isGuest ? (
+          <div className="avatar avatar-fallback">G</div>
+        ) : user.picture ? (
           <img src={user.picture} alt="" className="avatar" referrerPolicy="no-referrer" />
         ) : (
           <div className="avatar avatar-fallback">{user.name.charAt(0)}</div>
         )}
         <div>
-          <div className="profile-name">{user.name}</div>
-          <div className="profile-email">{user.email}</div>
+          <div className="profile-name">{user.isGuest ? "Guest" : user.name}</div>
+          {!user.isGuest && <div className="profile-email">{user.email}</div>}
           <div className="profile-best">Best streak: {user.bestStreak} days</div>
         </div>
       </section>
+
+      {user.isGuest && (
+        <section className="card">
+          <div className="toggle-title">You're browsing as a guest</div>
+          <div className="toggle-desc">
+            Progress is saved to this device. Sign in with Google to keep it if you switch
+            devices or clear your browser - it carries over, you won't start over.
+          </div>
+          <a className="btn btn-primary btn-google" href="/api/auth/login" style={{ marginTop: 12 }}>
+            Sign in with Google
+          </a>
+        </section>
+      )}
 
       <section className="card">
         <label className="toggle-row">
@@ -84,16 +101,81 @@ export function Settings() {
         </label>
       </section>
 
-      <section className="card">
-        <button
-          className="btn btn-ghost"
-          onClick={() => {
-            void signOut().then(() => navigate("/"));
-          }}
-        >
-          Sign out
-        </button>
-      </section>
+      {user.isTester && <TestingPanel unlocked={user.unlocked} onRelock={refresh} />}
+
+      {!user.isGuest && (
+        <section className="card">
+          <button
+            className="btn btn-ghost"
+            onClick={() => {
+              void signOut().then(() => navigate("/"));
+            }}
+          >
+            Sign out
+          </button>
+        </section>
+      )}
     </div>
+  );
+}
+
+function TestingPanel({ unlocked, onRelock }: { unlocked: boolean; onRelock: () => Promise<void> }) {
+  const [stats, setStats] = useState<FunnelStats | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    void api.getFunnelStats().then(setStats).catch(() => setStats(null));
+  }, []);
+
+  const relock = async () => {
+    setBusy(true);
+    await api.relock().catch(() => {});
+    await onRelock();
+    setBusy(false);
+  };
+
+  return (
+    <section className="card testing-panel">
+      <div className="toggle-title">Testing (only you see this)</div>
+      <div className="toggle-desc">
+        Re-lock your own account to run through the paywall again without a new signup. Use
+        Stripe test-mode card 4242 4242 4242 4242 to check out for free.
+      </div>
+      <button className="btn btn-ghost" onClick={relock} disabled={busy || !unlocked} style={{ marginTop: 8 }}>
+        {unlocked ? "Re-lock my account" : "Already locked"}
+      </button>
+
+      {stats && (
+        <div className="funnel-stats">
+          <div className="funnel-heading">Funnel totals</div>
+          <table className="funnel-table">
+            <tbody>
+              {stats.byType.map((row) => (
+                <tr key={row.type}>
+                  <td>{row.type}</td>
+                  <td>{row.n}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {stats.byCampaign.length > 0 && (
+            <>
+              <div className="funnel-heading">By campaign</div>
+              <table className="funnel-table">
+                <tbody>
+                  {stats.byCampaign.map((row, i) => (
+                    <tr key={`${row.campaign}-${row.type}-${i}`}>
+                      <td>{row.campaign}</td>
+                      <td>{row.type}</td>
+                      <td>{row.n}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+        </div>
+      )}
+    </section>
   );
 }

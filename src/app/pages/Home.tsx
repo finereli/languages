@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { allLessons, modules } from "../../content";
-import { IconArrowRight, IconCheck, IconFlame, IconStar, IconTrophy } from "../components/Icons";
+import { allLessons, firstIncompleteIndex, isFreeLesson, lessonOrder, modules } from "../../content";
+import { IconArrowRight, IconCheck, IconFlame, IconLock, IconStar, IconTrophy } from "../components/Icons";
 import { levelForXp, useApp } from "../store";
 
 export function Home() {
@@ -8,9 +8,12 @@ export function Home() {
   if (!user) return null;
   const level = levelForXp(user.xp);
 
-  const firstUnfinished =
-    allLessons.find((l) => !progress.get(l.id)?.completedAt) ?? allLessons[0];
-  const resumeProgress = progress.get(firstUnfinished.id);
+  const isCompleted = (id: string) => Boolean(progress.get(id)?.completedAt);
+  const frontier = firstIncompleteIndex(isCompleted);
+  const courseComplete = frontier >= allLessons.length;
+  const atFrontier = courseComplete ? null : allLessons[frontier];
+  const frontierPaymentLocked = atFrontier ? !user.unlocked && !isFreeLesson(atFrontier.id) : false;
+  const resumeProgress = atFrontier ? progress.get(atFrontier.id) : undefined;
   const started = (resumeProgress?.nextItem ?? 0) > 0 && !resumeProgress?.completedAt;
   const completedCount = allLessons.filter((l) => progress.get(l.id)?.completedAt).length;
 
@@ -43,24 +46,36 @@ export function Home() {
         </div>
       )}
 
-      <Link to={`/lesson/${firstUnfinished.id}`} className="continue-card">
-        <div>
-          <div className="continue-kicker">
-            {completedCount === allLessons.length
-              ? "Course complete — review anything"
-              : started
-                ? "Continue where you left off"
-                : completedCount === 0
-                  ? "Start here"
-                  : "Up next"}
+      {courseComplete ? (
+        <div className="continue-card continue-done">
+          <div>
+            <div className="continue-kicker">Course complete</div>
+            <div className="continue-title">Review anything below - Браво!</div>
           </div>
-          <div className="continue-title">{firstUnfinished.title}</div>
-          {firstUnfinished.subtitle && (
-            <div className="continue-sub">{firstUnfinished.subtitle}</div>
-          )}
         </div>
-        <span className="continue-arrow" aria-hidden><IconArrowRight size={24} /></span>
-      </Link>
+      ) : frontierPaymentLocked ? (
+        <Link to="/unlock" className="continue-card">
+          <div>
+            <div className="continue-kicker">Modules 0-1 complete</div>
+            <div className="continue-title">Unlock the rest of the course</div>
+            <div className="continue-sub">$29 once - wanting, having, people, time, and a full reading passage</div>
+          </div>
+          <span className="continue-arrow" aria-hidden><IconArrowRight size={24} /></span>
+        </Link>
+      ) : (
+        atFrontier && (
+          <Link to={`/lesson/${atFrontier.id}`} className="continue-card">
+            <div>
+              <div className="continue-kicker">
+                {started ? "Continue where you left off" : completedCount === 0 ? "Start here" : "Up next"}
+              </div>
+              <div className="continue-title">{atFrontier.title}</div>
+              {atFrontier.subtitle && <div className="continue-sub">{atFrontier.subtitle}</div>}
+            </div>
+            <span className="continue-arrow" aria-hidden><IconArrowRight size={24} /></span>
+          </Link>
+        )
+      )}
 
       {modules.map((mod) => {
         const done = mod.lessons.filter((l) => progress.get(l.id)?.completedAt).length;
@@ -78,13 +93,45 @@ export function Home() {
                 const p = progress.get(lesson.id);
                 const completed = Boolean(p?.completedAt);
                 const inProgress = !completed && (p?.nextItem ?? 0) > 0;
+                const idx = lessonOrder.get(lesson.id) ?? -1;
+                const isFrontier = idx === frontier;
+                // Not reached yet - stays this way regardless of payment,
+                // so nobody clicks three modules ahead and gets hit with
+                // the paywall out of nowhere.
+                const orderLocked = !completed && idx > frontier;
+                const paymentLocked = isFrontier && frontierPaymentLocked;
+
+                if (orderLocked) {
+                  return (
+                    <div key={lesson.id} className="lesson-row lesson-disabled">
+                      <span className="lesson-status" aria-hidden />
+                      <span className="lesson-titles">
+                        <span className="lesson-title">{lesson.title}</span>
+                        {lesson.subtitle && <span className="lesson-sub">{lesson.subtitle}</span>}
+                      </span>
+                    </div>
+                  );
+                }
+
                 return (
-                  <Link key={lesson.id} to={`/lesson/${lesson.id}`} className="lesson-row">
+                  <Link
+                    key={lesson.id}
+                    to={paymentLocked ? "/unlock" : `/lesson/${lesson.id}`}
+                    className={`lesson-row${paymentLocked ? " lesson-locked" : ""}`}
+                  >
                     <span
                       className={`lesson-status ${completed ? "done" : inProgress ? "part" : ""}`}
                       aria-hidden
                     >
-                      {completed ? <IconCheck size={14} /> : inProgress ? "…" : ""}
+                      {paymentLocked ? (
+                        <IconLock size={14} />
+                      ) : completed ? (
+                        <IconCheck size={14} />
+                      ) : inProgress ? (
+                        "…"
+                      ) : (
+                        ""
+                      )}
                     </span>
                     <span className="lesson-titles">
                       <span className="lesson-title">{lesson.title}</span>

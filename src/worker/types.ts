@@ -13,6 +13,11 @@ export interface Env {
   AZURE_SPEECH_REGION?: string;
   // Set to "1" (e.g. in .dev.vars) to enable password-less local login at /api/auth/dev
   DEV_LOGIN?: string;
+  // Paywall: one-time unlock of modules 2-7 via Stripe Checkout.
+  STRIPE_SECRET_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
+  // Comma-separated emails that get the Testing panel in Settings.
+  TESTER_EMAILS?: string;
 }
 
 export interface SessionPayload {

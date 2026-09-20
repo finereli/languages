@@ -226,22 +226,25 @@ function ItemFooter({
     const he: string[] = [];
     const ru: string[] = [];
     const bg: string[] = [];
+    // Skip a concept's parallel note for a locale the item already has its
+    // own inline note for - otherwise the two nearly always say the same
+    // thing twice (the item's own note is the more specific of the two).
     for (const id of item.introduces || []) {
       const cl = crossLanguage[id];
-      if (cl?.he) he.push(cl.he.note);
-      if (cl?.ru) ru.push(cl.ru.note);
-      if (cl?.bg) bg.push(cl.bg.note);
+      if (cl?.he && !item.he) he.push(cl.he.note);
+      if (cl?.ru && !item.ru) ru.push(cl.ru.note);
+      if (cl?.bg && !item.bg) bg.push(cl.bg.note);
     }
     if (itemIndex === 0) {
       for (const id of wordConceptsByLesson.get(lessonId) || []) {
         const cl = crossLanguage[id];
-        if (cl?.he?.relation === "false-friend") he.push(cl.he.note);
-        if (cl?.ru?.relation === "false-friend") ru.push(cl.ru.note);
-        if (cl?.bg?.relation === "false-friend") bg.push(cl.bg.note);
+        if (cl?.he?.relation === "false-friend" && !item.he) he.push(cl.he.note);
+        if (cl?.ru?.relation === "false-friend" && !item.ru) ru.push(cl.ru.note);
+        if (cl?.bg?.relation === "false-friend" && !item.bg) bg.push(cl.bg.note);
       }
     }
     return { he, ru, bg };
-  }, [item.introduces, lessonId, itemIndex]);
+  }, [item.he, item.ru, item.bg, item.introduces, lessonId, itemIndex]);
   return (
     <>
       {item.after && <Rich text={item.after} className="after-note" />}

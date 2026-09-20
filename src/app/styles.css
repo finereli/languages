@@ -916,6 +916,14 @@ h2 {
 .lesson-locked:hover {
   background: var(--bg);
 }
+.lesson-disabled {
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: default;
+}
+.continue-done {
+  cursor: default;
+}
 .unlock-card {
   display: flex;
   flex-direction: column;

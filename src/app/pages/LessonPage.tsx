@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import {
+  firstIncompleteIndex,
   isFreeLesson,
+  lessonOrder,
   lessonsById,
   nextLessonAfter,
   type ChoiceItem,
@@ -72,7 +74,17 @@ export function LessonPage() {
     );
   }
 
-  if (!isFreeLesson(lesson.id) && !user.unlocked) {
+  // Mirrors Home.tsx's row logic: a completed lesson (however it was
+  // reached) stays open for replay; anything not yet reached is off
+  // limits regardless of payment, so a bookmarked or typed-in URL can't
+  // skip ahead either. Only the exact next lesson can be payment-locked.
+  const completed = Boolean(progress.get(lesson.id)?.completedAt);
+  const idx = lessonOrder.get(lesson.id) ?? -1;
+  const frontier = firstIncompleteIndex((lid) => Boolean(progress.get(lid)?.completedAt));
+  if (!completed && idx > frontier) {
+    return <Navigate to="/" replace />;
+  }
+  if (idx === frontier && !isFreeLesson(lesson.id) && !user.unlocked) {
     return <Navigate to="/unlock" replace />;
   }
 

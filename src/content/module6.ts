@@ -45,9 +45,6 @@ export const module6: Module = {
             "Your first question word: **што** = what.\n\n- **Што сакаш?** - What do you want?\n- **Што е ова?** - What is this?\n\nYou already know **ова** (this) and **тоа** (that) from asking people's names. Now they get a question in front of them. No дали, no ли - the question word does the asking all by itself.",
           speak: ["Што сакаш?", "Што е ова?"],
           introduces: ["што-what"],
-          he: "Like מה - it sits at the front and the sentence follows unchanged.",
-          ru: "Што is exactly how Russian *pronounces* что. Macedonian just spells it the way it sounds.",
-          bg: "Bulgarian asks какво; Macedonian asks што. In Macedonian какво means 'what kind of', so Какво е ова? asks what sort of thing it is, not what it is.",
         },
         {
           type: "exercise",
@@ -80,9 +77,6 @@ export const module6: Module = {
             "**Кој** = who. Like adjectives, it dresses for gender:\n\n- **Кој е тој?** - Who is he?\n- **Која е таа?** - Who is she?\n\nAsking about a man or a masculine noun - кој. About a woman - која. The same -/-а pattern you know from нов/нова.",
           speak: ["Кој е тој?", "Која е таа?"],
           introduces: ["кој-who"],
-          he: "Hebrew מי is one word for everyone. Macedonian кој/која changes with the person you are asking about, the way adjectives do.",
-          ru: "Кој is the cousin of кто and of который - it does both jobs: 'who' and 'which'.",
-          bg: "Bulgarian кой/коя becomes кој/која - the й is written ј, and я is spelled ја.",
         },
         {
           type: "exercise",
@@ -115,7 +109,6 @@ export const module6: Module = {
             "Supporting information - you will see it, you don't have to produce it. Next to the article **-то/-та/-от** (the), Macedonian has two more:\n\n- **-во/-ва/-ов** - this one, right here: **кафево** (this coffee here), **куќава** (this house here), **градов** (this city we're in).\n- **-но/-на/-он** - that one, over there: **кафено**, **куќана**, **градон**.\n\nThey are ова and тоа squeezed into the ending. Скопје speakers use them all the time; for now, just recognize them.",
           speak: ["кафето, кафево, кафено", "градот, градов, градон"],
           introduces: ["article-ов-он"],
-          bg: "Bulgarian has one definite article; Macedonian has three sets. -ов/-он are extra - the plain -от/-та/-то still works everywhere Bulgarian uses -ът/-та/-то.",
         },
         {
           type: "choice",
@@ -179,7 +172,6 @@ export const module6: Module = {
             "**Кога** = when. Same pattern as што - question word up front, a normal sentence after it:\n\n**Кога работиш?** - When do you work?",
           speak: ["Кога работиш?"],
           introduces: ["кога-when"],
-          ru: "Кога = когда minus the -да. The cognate parade continues: што≈что, кој≈кто, кога≈когда.",
         },
         {
           type: "exercise",
@@ -221,9 +213,6 @@ export const module6: Module = {
             "**Зошто** = why. **Затоа што** = because - literally 'for that, what', which is a fine description of an explanation. They share the што, so the question carries its answer inside it:\n\n- **Зошто учиш македонски?** - Why are you learning Macedonian?\n- **Затоа што сакам да патувам.** - Because I want to travel.",
           speak: ["Зошто учиш македонски?", "Затоа што сакам да патувам."],
           introduces: ["зошто-why"],
-          he: "зошто/затоа што works like למה/כי - the question and its answer are a natural pair.",
-          ru: "Зошто is за + што - 'for what', like Russian зачем's cousin за что. Затоа што = 'for that what'.",
-          bg: "Bulgarian защо/защото becomes зошто/затоа што: щ turns into шт, and 'because' is two words.",
         },
         {
           type: "exercise",
@@ -303,9 +292,6 @@ export const module6: Module = {
             "**Дека** = that - the connecting word, not the pointing word. It glues a thought to the verb that thinks it:\n\n**Мислам дека зборуваш добро.** - I think that you speak well.\n\nEnglish drops 'that' half the time. Macedonian keeps **дека** every time. No comma needed before it.",
           speak: ["Мислам дека зборуваш добро."],
           introduces: ["дека-that"],
-          he: "Hebrew ש does this job (אני חושב ש...). Дека is the same glue, standing as its own word.",
-          ru: "Russian uses что here (думаю, что...). Дека is a different word entirely - don't reach for што.",
-          bg: "Bulgarian says че with a comma before it (Мисля, че...); Macedonian says дека, usually without a comma (Мислам дека...).",
         },
         {
           type: "exercise",
@@ -408,7 +394,6 @@ export const module6: Module = {
             "You know **но** ('but'). Macedonian has a softer contrast word: **а** - more like 'whereas' or 'and on the other hand':\n\n**Јас зборувам македонски, а таа зборува англиски.** - I speak Macedonian, and she speaks English.\n\n**Но** is for surprises ('I tried, but it didn't work'). **А** just shows two sides of the same picture.",
           speak: ["Јас зборувам македонски, а таа зборува англиски."],
           introduces: ["а-contrast"],
-          ru: "This is exactly Russian а - same feel, same position, same comma. Free of charge.",
         },
         {
           type: "exercise",
@@ -441,8 +426,6 @@ export const module6: Module = {
             "**Или** = or. Simple, essential:\n\n**Чај или кафе?** - Tea or coffee?",
           speak: ["Чај или кафе?"],
           introduces: ["или-or"],
-          he: "Или is או. Same job, same spot between the two options.",
-          ru: "Identical to Russian или.",
         },
         {
           type: "exercise",
@@ -577,9 +560,6 @@ export const module6: Module = {
             "**Можеби** = maybe. One word, built from можам: 'it can be'. The most Balkan of answers.\n\n**Можеби утре.** - Maybe tomorrow.",
           speak: ["Можеби утре."],
           introduces: ["можеби"],
-          he: "Можеби is אולי - drop it at the front and hedge the whole sentence.",
-          ru: "Можеби is может быть squeezed into one word.",
-          bg: "Bulgarian writes може би as two words; Macedonian writes можеби as one, and stresses it МОжеби.",
         },
         {
           type: "exercise",
@@ -672,8 +652,6 @@ export const module6: Module = {
             "**Колку** = how much / how many. One word does both jobs.\n\nNew verb: **чини** = it costs. You'll mostly hear just this one form.\n\n**Колку чини?** - How much does it cost? The survival question.",
           speak: ["Колку чини?"],
           introduces: ["колку-how-much"],
-          ru: "Колку = сколько, same root. But чини is a false friend: Russian чинить means to repair. Here it means 'costs'.",
-          bg: "Bulgarian колко becomes колку, and 'costs' is чини, not струва. Струва exists in Macedonian but sounds bookish.",
         },
         {
           type: "exercise",
@@ -766,7 +744,6 @@ export const module6: Module = {
             "To order more than one, the noun goes plural. For the neuter drinks:\n\n- кафе → **кафиња** (coffees)\n- пиво → **пива** (beers)\n- вино → **вина** (wines)\n\nNeuter words in -о just swap it for -а. Neuter words in -е grow the ending **-иња**. You'll meet the other genders in a moment.",
           speak: ["кафе, кафиња", "пиво, пива", "вино, вина"],
           introduces: ["noun-plural-basic"],
-          bg: "Bulgarian кафета becomes кафиња - the -иња plural is a Macedonian signature (also мориња, времиња).",
         },
         {
           type: "exercise",
@@ -945,9 +922,6 @@ export const module6: Module = {
             "**За** = for (and sometimes 'about'). After a preposition, a pronoun puts on its long form. First one:\n\n- **мене** - me (the long form of ме)\n\n**За мене кафе, Ве молам.** - Coffee for me, please.\n\nYou met мене briefly with doubling (Мене ме разбираш?). After за it stands alone.",
           speak: ["За мене кафе, Ве молам."],
           introduces: ["за-for", "strong-pronouns"],
-          he: "Hebrew fuses the pronoun into the preposition (בשבילי). Macedonian keeps them apart: за + мене.",
-          ru: "Мене is Russian меня with the vowel shifted - the same long form you'd use after для.",
-          bg: "Bulgarian shortens to мен (за мен); Macedonian keeps the full мене (за мене).",
         },
         {
           type: "exercise",
@@ -1030,7 +1004,6 @@ export const module6: Module = {
             "**До** = next to (also 'until' - but 'next to' comes up first at a table).\n\n**Таа е до мене.** - She is next to me.",
           speak: ["Таа е до мене."],
           introduces: ["до-next-to"],
-          ru: "Russian до is only 'until'. Macedonian до is also 'next to' - the meaning you'll use at a cafe.",
         },
         {
           type: "exercise",

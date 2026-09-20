@@ -17,8 +17,6 @@ export const module7: Module = {
           body:
             "Remember **вие сте** - 'you all are'? It doubles as the polite form for one person. A stranger, a waiter, anyone older - you use the same вие-forms you already know, and write it with a capital: **Вие**.\n\nFrench has *vous*. Macedonian has **Вие**. Same idea, and you've already practiced every verb form you need.",
           speak: ["Вие сте од Скопје?", "Како сте?"],
-          he: "Hebrew has no polite 'you' - everyone is אתה/את regardless of status. Macedonian has two levels: ти for friends, Вие for respect.",
-          ru: "This is exactly Russian вы - same situations, same verb forms. Zero relearning.",
           introduces: ["вие-polite"],
         },
         {
@@ -160,9 +158,6 @@ export const module7: Module = {
             "Macedonian doesn't say 'I like it'. It says 'it pleases me':\n\n**Ми се допаѓа.** - I like it. (literally: to-me it-pleases)\n\nThree pieces in a fixed order: **ми** (to me), then **се**, then the verb **допаѓа**. The little words go first, the verb last - and that ми is the same 'to me' from **Мило ми е**.",
           speak: ["Ми се допаѓа."],
           introduces: ["допаѓа-ми"],
-          he: "Hebrew has the same shape in מוצא חן בעיני - the thing does the pleasing, and you are the one it happens to.",
-          ru: "The logic is мне нравится - dative you, the thing as subject. Russian also puts the dative first (мне, then the verb); the only real difference is that Russian has no се in the middle.",
-          bg: "Bulgarian харесва ми puts the verb first and the ми after; Macedonian ми се допаѓа starts with the clitics, in the order ми, се, verb - even at the start of a sentence.",
         },
         {
           type: "exercise",

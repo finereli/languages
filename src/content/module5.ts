@@ -18,9 +18,6 @@ export const module5: Module = {
             "The Macedonian future is wonderfully simple. Put **ќе** before the present tense verb and you're done:\n\n- **Ќе одам.** - I will go.\n- **Ќе учам македонски.** - I will learn Macedonian.\n- **Ќе имам.** - I will have.\n\n**Ќе** never changes. It doesn't care who's speaking, how many people, anything. One word, one job - and it is perfectly happy to start a sentence.",
           speak: ["Ќе одам.", "Ќе учам македонски.", "Ќе имам."],
           introduces: ["future-ќе"],
-          he: "Hebrew builds the future from scratch with new verb forms - אדבר, תדבר, ידבר. Macedonian just puts ќе in front of the present tense you already know. No new conjugation to learn.",
-          ru: "Russian needs буду + infinitive or a perfective verb for the future. Macedonian has one particle for everything: ќе + the present you already own.",
-          bg: "Bulgarian ще becomes ќе here (щ → ќ, one of the regular correspondences). Same job, same position: ще говоря → ќе зборувам.",
         },
         {
           type: "note",
@@ -90,8 +87,6 @@ export const module5: Module = {
             "'Won't' is **нема да** + present tense verb. Not 'не ќе' - forget that combination exists.\n\n- **Нема да одам.** - I won't go.\n- **Нема да работам утре.** - I won't work tomorrow.\n\n**Нема** already means 'there isn't' and 'doesn't have'. Here it takes a third job: 'won't'. It stays frozen as нема whoever is speaking - the verb after **да** does the changing.",
           speak: ["Нема да одам.", "Нема да работам утре."],
           introduces: ["future-neg"],
-          he: "Think of it as 'there is no (that) I go' - the verb after да still carries the person, exactly like the verb after ש in Hebrew's אין ש.",
-          bg: "Bulgarian няма да is нема да here (я → е). Same construction, same frozen нема.",
         },
         {
           type: "exercise",
@@ -231,9 +226,6 @@ export const module5: Module = {
             "Your first past tense word: јас **бев** - I was.\n\nNew word: **вчера** = yesterday. You'll need it to talk about the past.\n\n**Бев таму вчера.** - I was there yesterday.",
           speak: ["Бев таму вчера."],
           introduces: ["past-бев"],
-          he: "Hebrew הייתי - one word for 'I was', no pronoun needed. Бев works the same way.",
-          ru: "Russian был/была changes for gender; Macedonian бев does not. One form for 'I was', whoever you are.",
-          bg: "Bulgarian бях is бев here: я → е and the past-tense х → в. Keep that х → в in mind - it runs through the whole lesson.",
         },
         {
           type: "exercise",
@@ -311,9 +303,6 @@ export const module5: Module = {
             "Every I-form in the present ends in **-м**: имам, сакам, зборувам. To go into the past, swap that **-м** for **-в**. Your first one: имам → **имав** (I had).\n\n**Имав проблем.** - I had a problem.\n\nHear the **в** at the end? That's the past tense signature. You'll hear it in every past form from now on.",
           speak: ["Имав.", "Имав проблем."],
           introduces: ["past-в"],
-          he: "Like Hebrew, the ending does the work: היה לי is 'I had', with the 'I' baked in. Имав carries 'I' inside the -в.",
-          ru: "Russian marks the past with -л: имел, имела. Macedonian uses -в for 'I': имав. Different ending, same idea - one sound marks the past.",
-          bg: "Bulgarian имах, Macedonian имав. Every Bulgarian -х past ending you know turns into -в here.",
         },
         {
           type: "exercise",
@@ -421,8 +410,6 @@ export const module5: Module = {
             "Verbs whose you-form ends in **-иш** or **-еш** (работиш, учиш, можеш) take an **-е-** before the past endings:\n\n- работам → **работев** - I worked\n- учам → **учев** - I studied\n\nAnd for you / he / she: **работеше**, **учеше**. The -в and -ше are the same as before - only the vowel before them is е.",
           speak: ["Работев.", "Учев.", "Таа работеше тука."],
           introduces: ["past-и-е-group"],
-          ru: "Russian работал keeps the -а- of работать; Macedonian работев switches to е. Watch that vowel.",
-          bg: "Bulgarian работих / учих; Macedonian работев / учев. The и becomes е and the х becomes в.",
         },
         {
           type: "exercise",
@@ -497,7 +484,6 @@ export const module5: Module = {
             "For 'we', the ending is **-вме**: **имавме**, **бевме**, **работевме**. Same в, then the -ме you know from имаме and работиме.\n\n**Бевме во Охрид.** - We were in Ohrid. **Немавме време.** - We didn't have time.",
           speak: ["Бевме во Охрид.", "Немавме време."],
           introduces: ["past-вме"],
-          bg: "Bulgarian -хме is -вме here: имахме → имавме, бяхме → бевме.",
         },
         {
           type: "exercise",

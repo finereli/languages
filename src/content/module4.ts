@@ -47,9 +47,6 @@ export const module4: Module = {
           body: "**Викам** = *I call* - a regular а-group verb, so you already know the endings: викам, викаш, вика...\n\n**Се** = *oneself*. And here is the thing to notice: **се** goes **in front of** the verb.\n\n**Се викам Марко.** = literally 'myself I-call Marko' = *My name is Marko.*\n\nThe little word leads, the verb follows. Even at the very start of a sentence - that's where it lives.",
           speak: ["Се викам Марко."],
           introduces: ["reflexive-се"],
-          he: "**Се** does the job of Hebrew's reflexive hitpa'el - except it's a separate little word that sits in front of the verb rather than a pattern inside it.",
-          ru: "Same idea as Russian -ся (называюсь), but detached and moved to the front: **се викам**. The verb itself is different - Russian звать, Macedonian викам.",
-          bg: "Bulgarian says Казвам се Петър, with се after the verb; Macedonian says Се викам Петар, with се in front - even at the very start of a sentence, a position Bulgarian never allows.",
         },
         {
           type: "exercise",
@@ -75,8 +72,6 @@ export const module4: Module = {
           body: "One new word: **како** = *how*.\n\nPut it in front and you get the question: **Како се викаш?** - literally 'how yourself you-call?' = *What's your name?*\n\nNotice that се didn't go anywhere. Како opens the sentence, and се stays glued to the front of its verb.",
           speak: ["Како се викаш?"],
           introduces: ["како-how"],
-          ru: "Russian как → Macedonian **како**. Same word with an extra syllable.",
-          bg: "Bulgarian как → Macedonian како.",
         },
         {
           type: "exercise",
@@ -150,8 +145,6 @@ export const module4: Module = {
           body: "To introduce someone else, you need *this*: **ова**.\n\n- **Ова е Марко.** - This is Marko.\n- **Ова е Марија.** - This is Marija.\n\nOne form, no matter who you're pointing at. (For *that*, further away, it's **тоа** - but ова does most of the work.)",
           speak: ["Ова е Марко.", "Ова е Марија."],
           introduces: ["ова-this"],
-          he: "Hebrew picks זה or זאת by gender; ова doesn't care - one word for introducing anyone.",
-          bg: "Bulgarian това covers both 'this' and 'that'; Macedonian splits them: ова (this, near) and тоа (that).",
         },
         {
           type: "exercise",
@@ -239,9 +232,6 @@ export const module4: Module = {
           body: "**Во** = *in*. One small word, one job:\n\n- **Живеам во Скопје.** - I live in Skopje.\n- **Живеам во Канада.** - I live in Canada.\n\nIt never changes shape, whatever comes after it.",
           speak: ["Живеам во Скопје.", "Живеам во Канада."],
           introduces: ["во-in"],
-          he: "Hebrew glues ב onto the word (בסקופיה); Macedonian keeps во as a separate word in front.",
-          ru: "Russian в → Macedonian во, always with the о. Russian во is the exception; here it's the only form.",
-          bg: "Bulgarian в (and във before в/ф); Macedonian is always во - no doubled variant to think about.",
         },
         {
           type: "exercise",
@@ -283,9 +273,6 @@ export const module4: Module = {
           body: "You've been hearing the voice for a while now, and one thing may have puzzled you: some words don't end the way they're spelled.\n\nVoiced consonants go quiet at the end of a word. Д sounds like Т, Б like П, Г like К. So **град** (city) sounds like 'grat', and **леб** (bread) like 'lep'. Add a suffix - **градот**, **лебот** - and the real consonant comes back, because it's no longer final.\n\nThe spelling shows the true consonant. Your ear just needs to expect the quiet version at the end. That's all - nothing to practice.",
           speak: ["град", "градот", "леб", "лебот"],
           introduces: ["final-devoicing"],
-          he: "Hebrew doesn't do this. Russian does (друг sounds like друк) - if you know Russian, you already have the instinct.",
-          ru: "Same rule as Russian: друг → друк, хлеб → хлеп. But no vowel reduction here - every Macedonian vowel is said exactly as written, молоко-style drift doesn't exist.",
-          bg: "Bulgarian devoices too, but it also drifts its unstressed vowels (добра said like 'дубра'); Macedonian doesn't - every vowel is pronounced as written.",
           reviews: ["град", "леб"],
         },
         {
@@ -294,8 +281,6 @@ export const module4: Module = {
           body: "**Каде** = *where*. It leads the sentence:\n\n- **Каде живееш?** - Where do you live?\n- **Каде е хотелот?** - Where is the hotel?\n\nYou've had **тука** (here), **таму** (there), and **од** (from). Now you can ask the question that completes the set.",
           speak: ["Каде живееш?", "Каде е хотелот?"],
           introduces: ["каде-where"],
-          ru: "Russian где → Macedonian каде. Different shape, same job.",
-          bg: "Bulgarian къде → Macedonian каде (ъ → а).",
         },
         {
           type: "exercise",
@@ -392,9 +377,6 @@ export const module4: Module = {
           body: "So far you've been the one doing things - *I* want, *you* speak, *she* lives. Now: what about the person on the receiving end?\n\n**Гледам** = *I see / I watch* (а-group, predictable). To say *who* you see, you add a tiny pronoun - and it goes **in front of** the verb, exactly where се went. The first one:\n\n- **ме** - me\n\n**Ме гледаш.** - You see me.\n\nThe little word leads, even at the start of the sentence. You already do this with се; now the same slot gets more tenants.",
           speak: ["Ме гледаш."],
           introduces: ["clitic-proclitic", "object-pronoun-sg"],
-          he: "Hebrew puts אותי after the verb (אתה רואה אותי); Macedonian puts its 'me' in front. Opposite order, same two pieces.",
-          ru: "Russian says видишь меня, full pronoun after the verb; Macedonian uses a short form and puts it before: ме гледаш.",
-          bg: "Bulgarian Виждаш ме puts the pronoun after the verb; Macedonian puts it before (Ме гледаш), even at the start of a sentence. And the verb for 'see' is гледам - which in Bulgarian means only 'watch'.",
         },
         {
           type: "exercise",
@@ -489,8 +471,6 @@ export const module4: Module = {
           body: "You already know **не** goes before the verb. Now there's a pronoun in front of the verb too. Where does не go?\n\nIn front of both. The pronoun stays glued to its verb:\n\n**Не те разбирам.** - I don't understand you.\n**Не го гледам.** - I don't see him.\n\nне, then the pronoun, then the verb. Always that order.",
           speak: ["Не те разбирам.", "Не го гледам."],
           introduces: ["clitic-placement"],
-          he: "Hebrew: לא + verb + אותך. Macedonian: не + you + verb. The не lands in the same place; only the pronoun has crossed over.",
-          bg: "In Bulgarian the pronoun jumps in front only when something like не leads (Разбирам те → Не те разбирам); in Macedonian it was already in front, so не simply goes before the pair. Same result, different logic.",
         },
         {
           type: "exercise",
@@ -635,8 +615,6 @@ export const module4: Module = {
           body: "The plural pronouns work exactly like the singular ones. Same slot, same rules. First:\n\n- **нѐ** - us\n\n**Нѐ гледаш.** - You see us.\n\nThat little accent mark is there for a reason: it tells **нѐ** (us) apart from **не** (not) on paper. In speech, the stress does the job. You can type it without the accent - the checker won't mind.",
           speak: ["Нѐ гледаш."],
           introduces: ["object-pronoun-pl"],
-          he: "אותנו in Hebrew - one word for 'us' as an object, just like нѐ. The difference is only where it sits.",
-          bg: "Bulgarian 'us' is ни; Macedonian is нѐ - and ни here means 'to us', which comes in a later lesson.",
         },
         {
           type: "exercise",
@@ -793,9 +771,6 @@ export const module4: Module = {
           body: "Here's the habit. When the person you're waiting for is *specific* - a name - Macedonian says them twice: the little pronoun **and** the name.\n\n**Го чекам Марко.** - I'm waiting for Marko. (literally: 'him I-wait Marko')\n**Ја сакам Марија.** - I love Marija. ('her I-love Marija')\n\nThe pronoun goes where it always goes - in front of the verb - and the name comes after. Leave the pronoun out and the sentence sounds unfinished to a Macedonian ear.",
           speak: ["Го чекам Марко.", "Ја сакам Марија."],
           introduces: ["clitic-doubling"],
-          he: "Hebrew's את appears only before a definite object (ראיתי את מרקו, but never את ילד). Macedonian's extra pronoun has the same trigger: definite gets the marker, indefinite doesn't.",
-          ru: "Nothing like this in Russian - жду Марко, full stop. The doubled pronoun is a Balkan habit, not a Slavic one.",
-          bg: "Bulgarian doubles only for emphasis or clarity (Чакам Петър is the neutral sentence); Macedonian doubles every definite object (Го чекам Петар) - leaving the pronoun out sounds unfinished.",
         },
         {
           type: "exercise",
@@ -1017,8 +992,6 @@ export const module4: Module = {
           title: "'s and 'of' - both are на",
           body: "When one noun owns another, **на** does all the work:\n\n**колата на Марија** - Marija's car (literally 'the-car of Marija')\n\nNo apostrophe-s, no cases. Just на + the owner. The owned thing wears its article.",
           speak: ["колата на Марија"],
-          he: "Same word order as של: האוטו **של מריה** = колата **на Марија**. Noun first, owner after.",
-          ru: "This replaces the entire Russian genitive: машина Марии → колата на Марија. Preposition + unchanged noun. One less declension to carry.",
           introduces: ["на-possession"],
         },
         {
@@ -1048,8 +1021,6 @@ export const module4: Module = {
           body: "For *your own* stuff, even shorter - a tiny word after the definite noun:\n\n- **ми** - my\n\n**колата ми** - my car (literally 'the-car to-me')\n\nThe same **ми** you've been saying in Мило ми е. It means 'to me', and after a noun that turns into 'my'.",
           speak: ["колата ми"],
           introduces: ["dative-ми"],
-          he: "Hebrew has this too: הבית שלי - noun, then the owner-word after it. Same order, and Macedonian's version is even shorter.",
-          ru: "Russian моя машина puts a possessive adjective in front; Macedonian hangs a tiny 'to me' off the back of the noun. Same job, opposite side.",
         },
         {
           type: "exercise",
@@ -1150,8 +1121,6 @@ export const module4: Module = {
           title: "Family drops the article",
           body: "With close family, the article disappears. One new noun to show this:\n\n**Мајка** = *mother* (feminine).\n\n- **мајка ми** - my mother (not *мајката ми*)\n\nOnly close family words do this - they skip 'the' before the owner-word.",
           speak: ["мајка ми"],
-          ru: "**Мајка** = *mother*. In Russian, майка is an undershirt. Possibly the most important false friend in the language.",
-          bg: "Bulgarian майка → мајка (й → ј); the article drops in both languages.",
           introduces: ["family-article-drop"],
         },
         {
@@ -1213,8 +1182,6 @@ export const module4: Module = {
           body: "**Со** = *with*. Another small word that never changes:\n\n- **кафе со млеко** - coffee with milk\n- **чај со млеко** - tea with milk\n\n**Млеко** = *milk* (neuter, ends in -о).",
           speak: ["кафе со млеко", "чај со млеко"],
           introduces: ["со-with"],
-          ru: "Russian с → Macedonian со, always with the о - like во.",
-          bg: "Bulgarian с (със before с/з); Macedonian is always со. And мляко → млеко (я → е).",
         },
         {
           type: "exercise",

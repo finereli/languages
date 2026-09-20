@@ -16,9 +16,6 @@ export const module2: Module = {
           title: "The I-form ends in -м",
           body:
             "Time for a verb that does something. **Сакам** = I want.\n\nHere is a gift. In Macedonian the I-form of *every* verb ends in **-м**. Сакам, and every verb you will ever meet. You already know one - **сум** - and even that odd little verb keeps the rule.\n\nSo a verb ending in -м means 'I', and you don't need the pronoun: **Сакам кафе.** - I want coffee.",
-          he: "Like Hebrew's past tense, where the ending tells you who (הלכתי = I went), the -м alone tells you it's 'I'.",
-          ru: "Russian хочу and Macedonian сакам share nothing but the job. Don't reach for хоч- here.",
-          bg: "Bulgarian I-forms split between -м (искам) and -я (говоря, уча); Macedonian has only -м: сакам, зборувам, учам. And the verb itself is сакам, not искам.",
           speak: ["сакам", "Сакам кафе."],
           introduces: ["verb-м-first-person"],
         },
@@ -265,8 +262,6 @@ export const module2: Module = {
           title: "'The' lives at the end",
           body:
             "Macedonian has no separate word for 'the'. It hangs 'the' on the end of the noun:\n\nкафе + **-то** = **кафето** (the coffee)\n\n**Кафето е тука.** - The coffee is here.",
-          he: "Hebrew's ה goes on the front (הקפה); Macedonian's goes on the back: кафе**то**. Same idea, other end.",
-          ru: "Russian has no article at all. Here 'the' is real, and it is a suffix.",
           speak: ["кафето", "Кафето е тука."],
           introduces: ["definite-neuter"],
         },
@@ -358,7 +353,6 @@ export const module2: Module = {
           title: "немам: the fused 'don't have'",
           body:
             "'Not have' fused into a verb of its own: **немам** (never 'не имам'). Same endings, just swap им- for нем-: немам, немаш, нема.\n\n**Немам кола.** - I don't have a car.\n**Таа нема кола.** - She doesn't have a car.",
-          bg: "Bulgarian нямам becomes немам by the я→е rule; the fusion itself is the same.",
           speak: ["немам", "Немам кола.", "Таа нема кола."],
           introduces: ["немам-fused"],
         },
@@ -416,8 +410,6 @@ export const module2: Module = {
           title: "There is, there isn't",
           body:
             "Bare **има** also means 'there is'; bare **нема** - 'there isn't':\n\n**Има кафе.** - There's coffee.\n**Има вино.** - There's wine. (**вино** = wine)\n**Нема проблем!** - No problem! You will hear this ten times a day.",
-          he: "Hebrew יש / אין do exactly this job, and they don't change for person either.",
-          ru: "Russian нету as 'there isn't' is the job нема does here; if you know Ukrainian, нема is simply the same word.",
           speak: ["Има кафе.", "Има вино.", "Нема проблем!"],
           introduces: ["има-existential"],
         },
@@ -458,7 +450,6 @@ export const module2: Module = {
           title: "The third tail: -от",
           body:
             "Телефон and хотел take a third tail, **-от**:\n\nтелефон + **-от** = **телефонот** (the phone)\nхотел + **-от** = **хотелот** (the hotel)\n\nOne form, always. That's it - three tails now: кафе**то**, кола**та**, телефон**от**.",
-          bg: "Bulgarian juggles хотелът / хотела depending on the noun's role in the sentence. Macedonian has one masculine article, -от, and never shortens it.",
           speak: ["телефонот", "хотелот", "Телефонот е тука."],
           introduces: ["definite-masc"],
         },
@@ -845,7 +836,6 @@ export const module2: Module = {
           title: "But: но",
           body:
             "**Но** = but. A comma before it:\n\n**Разбирам, но не зборувам.** - I understand, but I don't speak.",
-          ru: "Same но as Russian.",
           speak: ["но", "Разбирам, но не зборувам."],
           introduces: ["но-but"],
         },
@@ -984,9 +974,6 @@ export const module2: Module = {
           title: "There is no 'to'",
           body:
             "Macedonian has no word for 'to' before a verb. Where English says 'I want **to speak**', Macedonian says 'I want **that I-speak**':\n\n**Сакам да зборувам.**\n\n**Да** + a conjugated verb replaces every English 'to ___'. Both verbs agree with the subject - watch them rhyme:\n\n- Сака**м** да зборува**м** (I want to speak)\n- Сака**ш** да зборува**ш** (you want to speak)\n- Сака да зборува (she wants to speak)",
-          he: "Hebrew has an infinitive (לדבר), but it also knows the shape 'I want that you speak' - אני רוצה שתדבר. Macedonian uses that ש-shape for everything, even when the subject stays the same.",
-          ru: "Russian хочу говорить keeps its infinitive. Macedonian, like the rest of the Balkans, threw it away: да + a conjugated verb, always. And yes, да also means 'yes' here - context keeps them apart.",
-          bg: "Identical to Bulgarian искам да говоря; only the verbs are different: сакам да зборувам.",
           speak: ["Сакам да зборувам.", "Сакаш да зборуваш.", "Таа сака да зборува."],
           introduces: ["да-subjunctive"],
         },

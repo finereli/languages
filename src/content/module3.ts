@@ -161,8 +161,6 @@ export const module3: Module = {
           speak: ["можам", "Можам да зборувам."],
           introduces: ["verb-е-group", "можам-conjugation"],
           he: "Hebrew יכול changes with gender (יכול / יכולה); можам changes with person, like every verb here - and the person after да changes with it.",
-          ru: "Same root as Russian могу. Macedonian keeps the ж of the Russian you-form in every form - including the I-form, можам.",
-          bg: "Bulgarian мога swaps г for ж between forms (мога, можеш); Macedonian keeps ж everywhere, and the I-form ends in -м like all the others: можам.",
         },
         {
           type: "exercise",
@@ -333,8 +331,6 @@ export const module3: Module = {
             "**Може ли...?** - literally 'can it?', 'is it possible?' This is your universal polite request:\n\n- **Може ли кафе?** - Could I get a coffee?\n- **Може ли?** - May I? (entering, passing, taking a seat...)\n\nThe answer you'll hear: **Може!** - sure, go ahead.\n\nRemember **Ве молам**? Add it to sound even more polite: **Може ли кафе, Ве молам?**",
           speak: ["Може ли кафе?", "Може!", "Може ли кафе, Ве молам?"],
           introduces: ["може-ли-polite"],
-          he: "The same shortcut as Hebrew אפשר...? - one frozen word, no subject, and the thing you want after it.",
-          bg: "Identical to Bulgarian Може ли; only the 'please' after it is Ве молам, not моля.",
         },
         {
           type: "exercise",
@@ -406,9 +402,6 @@ export const module3: Module = {
             "**Треба да** = *need to / have to / should*. The important part: **треба itself never changes**. The person lives entirely in the verb after да:\n\n- **Треба да работам.** - I have to work.\n- **Треба да работиш.** - You have to work.\n- **Треба да работи.** - She has to work.\n\nSame треба every time. Only the verb after да moves.",
           speak: ["Треба да работам.", "Треба да работиш."],
           introduces: ["треба-да"],
-          he: "Hebrew צריך agrees with the subject (צריך / צריכה); треба never does. Think of it as a frozen 'it is needed that...'.",
-          ru: "Треба behaves like Russian надо / нужно - frozen, impersonal. Ukrainian has the same word: треба. But no dative: not 'мне надо', just треба да + verb.",
-          bg: "Bulgarian трябва да → треба да: я becomes е, as in хляб → леб. Same frozen shape, same да.",
         },
         {
           type: "exercise",
@@ -530,8 +523,6 @@ export const module3: Module = {
           body:
             "You've been doing this all along. The ending tells you everything:\n\n- **Consonant** → masculine → **-от** (хотелот, градот, лебот)\n- **-а** → feminine → **-та** (колата, водата, куќата)\n- **-о / -е** → neuter → **-то** (кафето, виното, морето)\n\nThree genders. Three article endings. And the noun itself announces which one it wants.",
           introduces: ["noun-gender"],
-          he: "Hebrew has the same idea - endings hint at gender, ה- is usually feminine - but Macedonian is more consistent. In Hebrew you still get surprises like עין; here the ending really is the rule.",
-          bg: "The same three-way split as Bulgarian, with one difference: the masculine has a single article, -от, where Bulgarian juggles -ът and -а.",
         },
         {
           type: "note",
@@ -681,8 +672,6 @@ export const module3: Module = {
             "In Macedonian, describing words change shape to match the noun they describe. Let's start with **нов** (new).\n\nWith a masculine noun, the adjective stays bare - no ending: **нов град** (a new city).",
           speak: ["нов", "нов град"],
           introduces: ["adj-agreement"],
-          he: "Hebrew does this too - חדש / חדשה - and the logic is the same: the adjective borrows the noun's gender.",
-          ru: "Macedonian нов looks like the Russian short form (нов, нова, ново) - and here it is the only form there is.",
         },
         {
           type: "exercise",
@@ -792,7 +781,6 @@ export const module3: Module = {
             "When a noun has both an adjective and an article, 'the' rides on the adjective instead:\n\n- кола → **колата** (the car)\n- нова кола → **новата** кола (the new car)\n\nThe article moved from the noun to the adjective. Macedonian marks 'the' once, on the first word of the phrase.",
           speak: ["новата кола"],
           introduces: ["adj-definite"],
-          he: "Hebrew puts ה on both words (הבית החדש); Macedonian marks 'the' once, and on the adjective.",
         },
         {
           type: "exercise",

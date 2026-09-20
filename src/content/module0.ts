@@ -439,9 +439,6 @@ export const module0: Module = {
             "**Ј** is the Latin J, borrowed into the Macedonian alphabet - but it sounds like the 'y' in 'yes', not like the 'j' in 'jam'.\n\nIt also does the job of two letters: **ја** = ya, **ју** = yu, **је** = ye. So 'Yulia' is Јулија and 'yogurt' is јогурт.\n\nЈ = y (as in yes). Type **j** (or **y**) to get it.",
           speak: ["јогурт", "Јулија"],
           introduces: ["ј-letter"],
-          he: "Ј is the consonant י, as in יש or יום - never a vowel.",
-          ru: "Ј replaces Russian's short i, and also the iotated vowel letters: Russian Ya-po-ni-ya is Јапонија here, written with ј + а. There are no yu/ya letters at all.",
-          bg: "Bulgarian's й is ј here, and я/ю are written out as ја/ју: йогурт → јогурт, Юлия → Јулија, България → Бугарија (with no л, too).",
         },
         {
           type: "choice",
@@ -684,8 +681,6 @@ export const module0: Module = {
             "Look at **Љ** and **Њ**: each is Л or Н with a small soft sign glued to its right. That's exactly what they are - a soft L and a soft N.\n\n**Љ** is the 'll' in Spanish or the 'gl' in Italian 'famiglia': say 'l' and 'y' at the same time. **Њ** is the Spanish 'ñ' or the 'ni' in 'onion'.\n\nType **lj** for Љ and **nj** for Њ.",
           speak: ["љубов", "бања"],
           introduces: ["љ-њ-letters"],
-          ru: "Љ and Њ are Russian's l + soft sign and n + soft sign written as one letter each: lyubov → љубов, banya → бања.",
-          bg: "Where Bulgarian softens with ь, ю or я after л/н (Любляна, баня), Macedonian gives the soft consonant its own letter: Љубљана, бања. Even where Bulgarian marks no softening at all, as in кон, Macedonian still writes it: коњ.",
         },
         {
           type: "choice",
@@ -756,8 +751,6 @@ export const module0: Module = {
             "**Ќ** is К with an accent. It's a soft 'k' - the 'ky' at the start of 'cute', said quickly, so it lands somewhere between 'k' and 'ch'.\n\nThe most common word with it is tiny: **ќе**, which means 'will'. You'll meet it constantly.\n\nЌ = ky. Type **kj** to get it.",
           speak: ["ќе", "куќа"],
           introduces: ["ќ-ѓ-letters"],
-          ru: "Ќ has no Russian letter; think of к with a soft sign, halfway to ч.",
-          bg: "Where Bulgarian has щ in a shared word, Macedonian usually has ќ: нощ → ноќ, къща → куќа, свещ → свеќа. And Bulgarian ъ does not exist here at all: къща → куќа, път → пат.",
         },
         {
           type: "choice",
@@ -852,7 +845,6 @@ export const module0: Module = {
             "**Ѕ** looks exactly like a Latin S - but it is not С, and it does not say 's'. It says 'dz', the sound at the end of 'a**dds**' or 'ki**ds**'.\n\nIt lives in only a handful of words, and you'll see it mostly at the start: **ѕвезда** (star), **ѕвоно** (bell), **ѕид** (wall).\n\nЅ = dz. Type **dz** to get it.",
           speak: ["ѕвезда", "ѕвоно"],
           introduces: ["ѕ-џ-letters"],
-          ru: "Russian звезда and звонок start with a plain з; Macedonian starts them with the single letter ѕ, said 'dz'.",
         },
         {
           type: "choice",

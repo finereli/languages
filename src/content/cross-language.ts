@@ -297,7 +297,7 @@ export const crossLanguage: CrossLanguageMap = {
   "clitic-proclitic": {
     ru: { relation: "absent", note: "Russian has no short object pronouns; the Macedonian ones (ме, те, го, ја) are unstressed words that go right before the verb: Те гледам." },
     he: { relation: "divergent", note: "Hebrew puts the object after the verb as a separate word (אני רואה אותך); Macedonian puts the short pronoun before the verb, even at the start: Те гледам." },
-    bg: { relation: "false-friend", note: "The single biggest difference: Bulgarian Виждам те, Обичам те, Чакам го; Macedonian Те гледам, Те сакам, Го чекам. The clitic goes BEFORE the verb and may open the sentence." },
+    bg: { relation: "false-friend", note: "The single biggest difference: Bulgarian Виждам те, Обичам те, Чакам го; Macedonian Те гледам, Те сакам, Го чекам. The clitic goes BEFORE the verb and may open the sentence. Watch гледам itself: in Bulgarian it means only 'watch', not 'see'." },
   },
 
   "object-pronoun-sg": {
@@ -343,7 +343,7 @@ export const crossLanguage: CrossLanguageMap = {
   },
 
   "family-article-drop": {
-    ru: { relation: "absent", note: "No parallel in Russian; Macedonian drops the article on family nouns before possessive clitics (мајка ми, not мајката ми)." },
+    ru: { relation: "absent", note: "No parallel in Russian; Macedonian drops the article on family nouns before possessive clitics (мајка ми, not мајката ми). Watch мајка itself: in Russian, майка is an undershirt - possibly the most important false friend in the language." },
     he: { relation: "shared", note: "Like the Hebrew suffix forms אמי, אבי (my mother, my father), which take no ה-: мајка ми, татко ми." },
     bg: { relation: "shared", note: "Same as Bulgarian майка ми, баща ми → мајка ми, татко ми." },
   },
@@ -469,7 +469,7 @@ export const crossLanguage: CrossLanguageMap = {
   },
 
   "колку-how-much": {
-    ru: { relation: "shared", note: "Same root as Russian сколько minus the с-; колку means 'how much / how many'." },
+    ru: { relation: "shared", note: "Same root as Russian сколько minus the с-; колку means 'how much / how many'. Watch чини though - a false friend: Russian чинить means 'to repair', but here it means 'costs'." },
     he: { relation: "shared", note: "כמה = колку: Колку чини? = ?כמה זה עולה" },
     bg: { relation: "divergent", note: "Bulgarian колко → колку (final у, as in много → многу)." },
   },

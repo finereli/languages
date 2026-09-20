@@ -25,8 +25,6 @@ export const module1: Module = {
             "English words ending in **-tion** usually exist in Macedonian ending in **-ција** (-tsiya):\n\n- information → **информација**\n- situation → **ситуација**\n- organization → **организација**\n\nSay the ending as *tsi-ya* - that ј is the y of 'yes'. One rebel to remember: 'station' is **станица**, not станција. Every other -tion word you try will usually land.",
           speak: ["информација", "ситуација", "организација"],
           introduces: ["cognate-ција"],
-          ru: "Same words as in Russian - the only difference is the ending: Russian spells the final ya-sound with one letter, Macedonian spells it out as -ија.",
-          bg: "Bulgarian -ция is written -ција here (the ј is spelled out), and Bulgarian станция is станица - the one -tion word that went its own way.",
         },
         {
           type: "exercise",
@@ -58,8 +56,6 @@ export const module1: Module = {
             "Here is a gift. In English you have to *learn* where the stress goes in every word (PHO-to, pho-TO-graph-er). Macedonian has a rule: the stress falls on the **third syllable from the end**. In two-syllable words, that means the first.\n\n- ин-фор-**МА**-ци-ја\n- ор-га-ни-**ЗА**-ци-ја\n- Ма-ке-**ДО**-ни-ја\n- **ХО**-тел, **ДОК**-тор, **ТУ**-рист\n\nTap the chips and listen for it. One more gift: every vowel is pronounced exactly as written - there is no mumbling of unstressed syllables. What you see is what you say.",
           speak: ["информација", "организација", "Македонија", "хотел", "доктор", "турист"],
           introduces: ["stress-antepenult"],
-          ru: "Russian stress is unpredictable and swallows unstressed vowels (молоко = 'malako'). Macedonian stress is fixed, and every vowel keeps its full sound - no reduction at all.",
-          bg: "Bulgarian stress can fall anywhere and unstressed vowels get reduced; Macedonian stress is fixed three syllables from the end, and nothing is reduced. So Bulgarian кафЕ, хотЕл become КАфе, ХОтел.",
         },
         {
           type: "choice",
@@ -253,8 +249,6 @@ export const module1: Module = {
             "One letter, and it's a whole word: **и** = and.\n\n**кафе и чај** - *coffee and tea*\n**хотел и ресторан** - *a hotel and a restaurant*\n\nNo word for 'a', by the way. Macedonian just says 'hotel and restaurant'.",
           speak: ["кафе и чај", "хотел и ресторан"],
           introduces: ["и-conjunction"],
-          he: "Hebrew glues 'and' onto the next word (וקפה). Macedonian и stands alone, like English 'and'.",
-          ru: "Same и as Russian.",
         },
         {
           type: "exercise",
@@ -298,9 +292,6 @@ export const module1: Module = {
             "Macedonian, like English, insists on the little verb 'to be':\n\n**Јас сум студент.** - *I am a student.*\n\n- **јас** = I (say 'yas')\n- **сум** = am\n\nPronoun first, then сум, then what you are. That's the natural order whenever the pronoun is there. And still no word for 'a': just 'I am student'.",
           speak: ["Јас сум студент."],
           introduces: ["сум-present", "pronoun-subject", "сум-position"],
-          he: "Hebrew drops 'to be' in the present (אני סטודנט). Macedonian kept it: јас **сум** студент. You'll need to add it back.",
-          ru: "Russian drops 'to be' in the present too (just 'I student'). Macedonian kept it alive: јас **сум** студент. This is the first big habit to change.",
-          bg: "Bulgarian аз съм is Macedonian јас сум: the ъ of съм becomes у, and 'I' grows a ј at the front.",
         },
         {
           type: "exercise",
@@ -327,8 +318,6 @@ export const module1: Module = {
             "Where you're from is the next thing anyone asks. The word is **од** = from:\n\n**Јас сум од Скопје.** - *I am from Skopje.*\n\nCountries and cities are just names: **Македонија**, **Скопје**, **Охрид**, **Израел**, **Германија**, **Англија**, **Америка**.",
           speak: ["Јас сум од Скопје.", "Јас сум од Македонија."],
           introduces: ["од-from"],
-          ru: "Russian от is Macedonian од - and no case endings follow it. Од Македонија, done.",
-          bg: "Bulgarian от is Macedonian од, with a д. Watch the end of the word.",
         },
         {
           type: "exercise",
@@ -431,7 +420,6 @@ export const module1: Module = {
             "When a woman says what she does, the profession word usually adds **-ка** at the end:\n\n- турист → **туристка**\n- студент → **студентка**\n- доктор → **докторка**\n\n**Таа е докторка.** - *She is a doctor.*",
           speak: ["Таа е докторка.", "туристка", "студентка"],
           introduces: ["feminine-ка"],
-          he: "The -ка feminine ending works like Hebrew's ־ית: סטודנט → סטודנטית, студент → студентка.",
         },
         {
           type: "exercise",
@@ -495,7 +483,6 @@ export const module1: Module = {
             "To make a person-word plural, add **-и** at the end:\n\n- турист → **туристи**\n- студент → **студенти**\n\nFull plural story later - for now, **-и** is all you need.",
           speak: ["туристи", "студенти"],
           introduces: ["plural-и"],
-          he: "Hebrew adds ־ים (סטודנטים); Macedonian adds -и (студенти). A plural ending, same job.",
         },
         {
           type: "exercise",
@@ -622,9 +609,6 @@ export const module1: Module = {
           speak: ["Студент сум.", "Туристи сме.", "Од Скопје сум."],
           introduces: ["pronoun-drop"],
           reviews: ["сум-position"],
-          he: "Same idea as Hebrew past tense: הלכתי needs no אני because the ending tells you. Macedonian works the same way.",
-          ru: "Russian drops the verb and keeps the pronoun ('I student'). Macedonian does the opposite: drops the pronoun, keeps the verb (Студент сум).",
-          bg: "Bulgarian has a hard rule that съм can never be the first word. Macedonian has no such rule - description-first (Студент сум) is simply the natural rhythm, and later you'll see се, ќе and object pronouns start sentences freely.",
         },
         {
           type: "exercise",
@@ -697,8 +681,6 @@ export const module1: Module = {
             "Negation is one word, **не**, placed right before the verb:\n\n- **Не сум доктор.** - *I'm not a doctor.*\n- **Тој не е тука.** - *He is not here.*\n\nНе and the verb travel together as a unit. Whatever else is in the sentence, не sits right before the form of 'to be'.",
           speak: ["Не сум доктор.", "Тој не е тука."],
           introduces: ["не-negation"],
-          ru: "Same не as Russian - but Russian says 'I not doctor' with no verb. Macedonian keeps the verb: не **сум** доктор.",
-          he: "Hebrew לא sits before the predicate (אני לא רופא). Macedonian не does the same, but there's a verb to attach to: не сум.",
         },
         {
           type: "exercise",
@@ -789,9 +771,6 @@ export const module1: Module = {
             "The easiest way to ask a yes/no question in Macedonian: put **дали** at the front. Nothing else moves.\n\n- Ти си студент. → **Дали си студент?** - *Are you a student?*\n- Таа е тука. → **Дали е тука?** - *Is she here?*\n\nДали is a signpost: 'question coming'. The sentence behind it stays exactly as it was.",
           speak: ["Дали си студент?", "Дали е тука?"],
           introduces: ["дали-question"],
-          he: "Hebrew opens a yes/no question with האם, in exactly the same spot. Дали is your האם.",
-          ru: "Russian has no such word - it asks with intonation alone. Macedonian gives you a signpost: дали at the front.",
-          bg: "Bulgarian keeps дали for indirect or wondering questions (не знам дали...); in Macedonian it's the everyday, direct way to ask, ahead of ли.",
         },
         {
           type: "exercise",
@@ -849,8 +828,6 @@ export const module1: Module = {
             "The second way to ask: the little word **ли**, placed right *after* the thing you're asking about:\n\n- **Студент ли си?** - *Are you a student?* (asking about 'student')\n- **Тука ли е?** - *Is she here?* (asking about 'here')\n\nЛи is unstressed and glues to the word before it. Use дали when you just want a question; use ли when you want to spotlight one word.",
           speak: ["Студент ли си?", "Тука ли е?"],
           introduces: ["ли-question"],
-          ru: "Russian has ли too, but there it's optional and bookish. In Macedonian it's everyday - just second choice after дали.",
-          bg: "Bulgarian's default question is ли; Macedonian's default is дали, with ли kept for spotlighting one word. Same particle, same slot, different frequency.",
         },
         {
           type: "exercise",
@@ -893,8 +870,6 @@ export const module1: Module = {
             "**Нели** turns a statement into 'right?' / 'isn't it?':\n\n**Ти си од Скопје, нели?** - *You're from Skopje, right?*\n\nJust stick it at the end of any statement.",
           speak: ["Ти си од Скопје, нели?"],
           introduces: ["нели-tag"],
-          he: "Like נכון? at the end of a Hebrew sentence.",
-          bg: "Bulgarian нали is Macedonian нели - the а becomes е.",
         },
         {
           type: "choice",
@@ -932,7 +907,6 @@ export const module1: Module = {
             "To ask a negative question ('Aren't you...?'), combine не with ли. The order: **не** + verb + **ли**:\n\n**Не си ли студент?** - *Aren't you a student?*\n\nNot the pronoun, not the noun: in a negative question, ли follows the verb.",
           speak: ["Не си ли студент?"],
           introduces: ["neg-question"],
-          bg: "Same shape as Bulgarian (Не си ли студент?). Colloquial Macedonian also has зар: Зар не си студент?",
         },
         {
           type: "exercise",

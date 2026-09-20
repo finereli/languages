@@ -44,6 +44,7 @@ await build({
 const { modules } = await import(path.join(outDir, "content.js"));
 const { concepts, conceptsById } = await import(path.join(outDir, "pedagogy.js"));
 const { cognates, cognateForms } = await import(path.join(outDir, "pedagogy.js"));
+const { crossLanguage } = await import(path.join(outDir, "pedagogy.js"));
 
 const errors = [];
 const warnings = [];
@@ -107,6 +108,24 @@ for (const mod of modules) {
         }
       } else {
         errors.push(`${where}: unknown item type ${item.type}`);
+      }
+
+      // Duplicate language-parallel notes: an item's own he/ru/bg field
+      // renders alongside the cross-language note of any concept it
+      // introduces (ItemFooter shows both when both exist). If both are
+      // set for the same locale, that's either the same point said twice,
+      // or the concept's note going unseen because the item's note wins -
+      // either way, one of them needs to move or merge into the other.
+      for (const cid of item.introduces ?? []) {
+        const cl = crossLanguage[cid];
+        if (!cl) continue;
+        for (const locale of ["he", "ru", "bg"]) {
+          if (cl[locale] && item[locale]) {
+            errors.push(
+              `${where}: has its own ${locale} note AND introduces "${cid}", which has a ${locale} cross-language note - one is invisible or redundant. Merge into one.`
+            );
+          }
+        }
       }
     });
   }

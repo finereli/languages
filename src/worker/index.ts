@@ -190,11 +190,11 @@ app.post("/api/progress", async (c) => {
   const lessonId = String(body.lessonId ?? "");
   if (!lessonId) return c.json({ error: "lessonId required" }, 400);
 
-  // Modules 0-1 are free; everything else requires the one-time unlock.
+  // Modules 1-2 are free; everything else requires the one-time unlock.
   // Enforced server-side so bypassing the UI can't save paid-content
   // progress without paying - even though the lesson text itself still
   // ships in the client bundle.
-  if (!/^m[01]l/.test(lessonId)) {
+  if (!/^m[12]l/.test(lessonId)) {
     const row = await c.env.DB.prepare("SELECT unlocked FROM users WHERE id = ?1")
       .bind(uid)
       .first<{ unlocked: number }>();

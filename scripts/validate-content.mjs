@@ -308,7 +308,7 @@ for (const { mod, lesson } of orderedLessons) {
 
     // Vocabulary gating: check Cyrillic words in exercise answers
     // Skip module 0 (reading/typing practice)
-    if (item.type === "exercise" && !lesson.id.startsWith("m0")) {
+    if (item.type === "exercise" && !lesson.id.startsWith("m1")) {
       const fieldsToCheck = [item.answer, ...(item.accept || [])];
       for (const text of fieldsToCheck) {
         if (!text) continue;
@@ -382,7 +382,7 @@ for (const { mod, lesson } of orderedLessons) {
   const wordUsedIdx = new Map();      // concept id -> global item index of first answer usage
 
   for (const { mod, lesson } of orderedLessons) {
-    if (lesson.id.startsWith("m0")) continue;
+    if (lesson.id.startsWith("m1")) continue;
 
     lesson.items.forEach((item, i) => {
       const where = `${lesson.id}[${i}]`;

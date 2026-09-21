@@ -74,7 +74,7 @@ for (const lesson of orderedLessons) {
         conceptAppearances.get(cid).push(lessonIdx);
       }
     }
-    if (item.type === "exercise" && !lesson.id.startsWith("m0")) {
+    if (item.type === "exercise" && !lesson.id.startsWith("m1")) {
       const texts = [item.answer, ...(item.accept || [])];
       const seenThisItem = new Set();
       for (const text of texts) {

@@ -189,7 +189,7 @@ async function analyzeLesson(lesson, available) {
 // Build lesson list with available concepts at each point
 const lessonsToProcess = [];
 for (const lesson of orderedLessons) {
-  if (lesson.id.startsWith("m0")) continue;
+  if (lesson.id.startsWith("m1")) continue;
   const available = conceptsAvailableByLesson(lesson.id);
   lessonsToProcess.push({ lesson, available });
 }

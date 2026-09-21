@@ -108,7 +108,7 @@ export function LessonPage() {
     const nextIndex = index + 1;
     const isLast = nextIndex >= total;
     const xpDelta = outcome.xp + (isLast ? XP_LESSON_COMPLETE : 0);
-    if (isLast && lesson.id === "m1l5") trackOnce("module1_complete");
+    if (isLast && lesson.id === "m2l5") trackOnce("module1_complete");
     recordProgress({
       lessonId: lesson.id,
       nextItem: nextIndex,

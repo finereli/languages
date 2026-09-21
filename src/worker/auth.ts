@@ -170,7 +170,7 @@ authRoutes.get("/callback", async (c) => {
 
   // If this browser already holds a guest session, graduate it into the
   // real account instead of starting a second one, so anything done as a
-  // guest (module 0-1 progress, xp, streak) survives signing in.
+  // guest (module 1-2 progress, xp, streak) survives signing in.
   const guestUid = await currentSessionUid(c.req.header("Cookie"), c.env.SESSION_SECRET);
   const uid = await upsertUser(c.env, sub, email, name, picture, guestUid);
   const cookie = await issueSession(c, uid, email, name, picture);

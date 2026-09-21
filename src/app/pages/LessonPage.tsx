@@ -18,7 +18,13 @@ import { BgInput, useTranslitPref } from "../components/BgInput";
 import { Rich } from "../components/Rich";
 import { SpeakButton } from "../components/SpeakButton";
 import { useApp } from "../store";
-import { trackOnce } from "../funnel";
+import { track, trackOnce } from "../funnel";
+
+// "Instant Macedonian" - first lesson of module 2, easy and gratifying. The
+// spot to nudge a guest toward signing in: early enough that losing this
+// browser's progress would actually sting, well before the m3 paywall.
+const SIGNIN_PROMPT_LESSON_ID = "m2l1";
+const SIGNIN_PROMPT_DISMISSED_KEY = "ajde-signin-prompt-dismissed";
 
 const wordConceptsByLesson = new Map<string, string[]>();
 for (const c of concepts) {
@@ -46,12 +52,19 @@ interface ItemOutcome {
 export function LessonPage() {
   const { id } = useParams<{ id: string }>();
   const lesson = id ? lessonsById.get(id) : undefined;
-  const { user, progress, recordProgress, resetLesson } = useApp();
+  const { user, config, progress, recordProgress, resetLesson } = useApp();
 
   const [index, setIndex] = useState(0);
   const [session, setSession] = useState({ correct: 0, wrong: 0, xp: 0 });
   const [finished, setFinished] = useState(false);
   const [pendingReset, setPendingReset] = useState(false);
+  const [signinDismissed, setSigninDismissed] = useState(() => {
+    try {
+      return localStorage.getItem(SIGNIN_PROMPT_DISMISSED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     if (!lesson) return;
@@ -137,6 +150,21 @@ export function LessonPage() {
 
   if (finished) {
     const next = nextLessonAfter(lesson.id);
+    const showSigninNudge =
+      lesson.id === SIGNIN_PROMPT_LESSON_ID &&
+      user.isGuest &&
+      config?.googleConfigured &&
+      !signinDismissed;
+    if (showSigninNudge) trackOnce("signin_prompt_shown");
+    const dismissNudge = () => {
+      try {
+        localStorage.setItem(SIGNIN_PROMPT_DISMISSED_KEY, "1");
+      } catch {
+        // Best-effort; worst case the nudge shows again on a replay.
+      }
+      track("signin_prompt_dismissed");
+      setSigninDismissed(true);
+    };
     return (
       <div className="page lesson-done">
         <div className="done-card">
@@ -145,6 +173,20 @@ export function LessonPage() {
           <p className="done-stats">
             {session.correct} right · {session.wrong} slips · <b>+{session.xp} XP</b>
           </p>
+          {showSigninNudge && (
+            <div className="signin-nudge">
+              <p>
+                That's your first lesson down. Sign in with Google to keep this progress saved -
+                right now it only lives in this browser.
+              </p>
+              <a className="btn btn-primary btn-google" href="/api/auth/login">
+                Sign in with Google
+              </a>
+              <button className="btn btn-ghost btn-small" onClick={dismissNudge}>
+                Not now
+              </button>
+            </div>
+          )}
           <div className="done-actions">
             {next ? (
               <Link className="btn btn-primary" to={`/lesson/${next.id}`}>

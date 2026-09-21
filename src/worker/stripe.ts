@@ -1,6 +1,6 @@
 import type { Env } from "./types";
 
-// One-time unlock price for modules 2-7. No Stripe Product/Price needs to
+// One-time unlock price for modules 3-8. No Stripe Product/Price needs to
 // exist ahead of time - price_data is sent inline on every checkout call.
 export const UNLOCK_PRICE_USD_CENTS = 2900;
 
@@ -39,7 +39,7 @@ export async function createCheckoutSession(
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": String(UNLOCK_PRICE_USD_CENTS),
-    "line_items[0][price_data][product_data][name]": "Ајде! — unlock modules 2-7",
+    "line_items[0][price_data][product_data][name]": "Ајде! — unlock modules 3-8",
     "metadata[uid]": String(p.uid),
     "metadata[anon_id]": p.anonId,
     "metadata[utm_source]": p.utmSource ?? "",

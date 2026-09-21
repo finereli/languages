@@ -44,7 +44,7 @@ export function Unlock() {
       <PageHeader title="Unlock the full course" />
       <div className="card prose unlock-card">
         <p>
-          Modules 0 and 1 are free - the alphabet, and the first real grammar (сум, questions,
+          Modules 1 and 2 are free - the alphabet, and the first real grammar (сум, questions,
           negation). That's the method working. The rest of the course - wanting and having,
           descriptions, people, time, questions, and a full reading passage at the end - unlocks
           once, for good.
@@ -62,12 +62,12 @@ export function Unlock() {
           </>
         ) : (
           <button className="btn btn-primary" onClick={buy} disabled={busy}>
-            {busy ? "Redirecting to checkout…" : "Unlock modules 2-7"}
+            {busy ? "Redirecting to checkout…" : "Unlock modules 3-8"}
           </button>
         )}
         {error && <p className="unlock-error">{error}</p>}
         <p className="unlock-fine">
-          14-day refund, no questions asked, as long as you haven't finished module 3 yet. Email
+          14-day refund, no questions asked, as long as you haven't finished module 4 yet. Email
           the address on the receipt.
         </p>
       </div>

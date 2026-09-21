@@ -56,7 +56,7 @@ export function Home() {
       ) : frontierPaymentLocked ? (
         <Link to="/unlock" className="continue-card">
           <div>
-            <div className="continue-kicker">Modules 0-1 complete</div>
+            <div className="continue-kicker">Modules 1-2 complete</div>
             <div className="continue-title">Unlock the rest of the course</div>
             <div className="continue-sub">$29 once - wanting, having, people, time, and a full reading passage</div>
           </div>

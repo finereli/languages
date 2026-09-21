@@ -40,6 +40,7 @@ export async function createCheckoutSession(
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": String(UNLOCK_PRICE_USD_CENTS),
     "line_items[0][price_data][product_data][name]": "Ајде! — unlock modules 3-8",
+    allow_promotion_codes: "true",
     "metadata[uid]": String(p.uid),
     "metadata[anon_id]": p.anonId,
     "metadata[utm_source]": p.utmSource ?? "",

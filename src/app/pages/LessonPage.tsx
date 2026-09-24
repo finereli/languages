@@ -176,8 +176,8 @@ export function LessonPage() {
           {showSigninNudge && (
             <div className="signin-nudge">
               <p>
-                That's your first lesson down. Sign in with Google to keep this progress saved -
-                right now it only lives in this browser.
+                Sign in with Google to keep this progress saved - right now it only lives in
+                this browser.
               </p>
               <a className="btn btn-primary btn-google" href="/api/auth/login">
                 Sign in with Google

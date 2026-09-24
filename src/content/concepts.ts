@@ -201,7 +201,7 @@ export const concepts: Concept[] = [
   { id: "убав", kind: "word", name: "убав - nice/beautiful", pos: "adj", lesson: "m4l4", requires: [], frequency: 4, complexity: 1, forms: {"base":["убав"],"adj-agreement":["убава","убаво","убави"],"adj-definite":["убавиот","убавата","убавото","убавите"]} },
   { id: "здраво", kind: "word", name: "здраво - hello", pos: "other", lesson: "m4l4", requires: [], frequency: 4, complexity: 1, forms: {"base":["здраво"]} },
   { id: "добро утро", kind: "word", name: "добро утро - good morning", pos: "other", lesson: "m4l4", requires: [], frequency: 3, complexity: 1, forms: {"base":["добро утро","утро"],"definite-neuter":["утрото"]} },
-  { id: "добар ден", kind: "word", name: "добар ден - good day", pos: "other", lesson: "m4l4", requires: [], frequency: 3, complexity: 1, forms: {"base":["добар ден","ден"],"definite-masc":["денот"]} },
+  { id: "добар ден", kind: "word", name: "добар ден - good day", pos: "other", lesson: "m2l3", requires: [], frequency: 3, complexity: 1, forms: {"base":["добар ден","ден"],"definite-masc":["денот"]} },
   // --- m4l1 ---
   { id: "викам", kind: "word", name: "се викам - my name is (I am called)", pos: "verb", lesson: "m5l1", requires: [], frequency: 5, complexity: 1, forms: {"base":["се викам","се викаш","се вика","се викаме","се викате","се викаат"],"past-в":["се викав","се викаше","се викавме","се викавте","се викаа"]} },
   { id: "мило", kind: "word", name: "мило ми е - nice to meet you", pos: "other", lesson: "m5l1", requires: [], frequency: 3, complexity: 1, forms: {"base":["мило ми е","мило","драго ми е","драго"]} },

@@ -879,7 +879,7 @@ export const module4: Module = {
           type: "note",
           title: "Greetings you can now derive",
           body:
-            "Here's something fun. **Утро** (morning) is neuter. **Ден** (day) is masculine. Add добар in the right shape, and you get the two greetings people say all day.\n\nCan you predict them?",
+            "Here's something fun. You've been saying **Добар ден** since module 2 without knowing why it's добар. Now you can see it: **ден** (day) is masculine, so добар stays bare.\n\n**Утро** (morning) is neuter. Put добар in the right shape and you get the other greeting people say all day.\n\nCan you predict both?",
           speak: ["утро", "ден"],
         },
         {
@@ -896,7 +896,7 @@ export const module4: Module = {
           prompt: "Say **good day**.",
           answer: "Добар ден",
           hint: "ден is masculine - and masculine adjectives stay bare.",
-          after: "Ден is masculine - добар stays whole. Two greetings, zero memorization.",
+          after: "Ден is masculine - добар stays whole. The greeting you took on faith in module 2 just explained itself.",
           speak: "Добар ден!",
           reviews: ["добар", "добар ден", "noun-gender"],
           bg: "Bulgarian добър ден → добар ден. Good evening is different too, but that comes later.",

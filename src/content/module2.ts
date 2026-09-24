@@ -511,7 +511,7 @@ export const module2: Module = {
           type: "note",
           title: "You all are: вие сте",
           body:
-            "Now 'you' for several people:\n\n- **вие** = you (plural)\n- **сте** = are (for 'you all')\n\n**Вие сте од Англија.** - *You (all) are from England.*\n\n**Вие сте** is also the polite 'you' for one person - like French *vous*. More on that much later.",
+            "Now 'you' for several people:\n\n- **вие** = you (plural)\n- **сте** = are (for 'you all')\n\n**Вие сте од Англија.** - *You (all) are from England.*\n\n**Вие сте** is also the polite 'you' for one person - like French *vous*. Hold that thought; you'll use it in a minute.",
           speak: ["Вие сте од Англија."],
         },
         {
@@ -535,6 +535,32 @@ export const module2: Module = {
           answer: "Вие сте од Германија",
           hint: "вие сте + од + Германија.",
           reviews: ["pronoun-subject", "сум-present", "од-from"],
+        },
+        {
+          type: "note",
+          title: "Your first real greeting",
+          body:
+            "Here's the payoff for **сте**. When you meet someone older - your partner's grandmother, say - you don't use the casual 'you'. You use the polite one, and the polite 'you are' is **сте**:\n\n**Добар ден! Како сте?** - *Good day! How are you?*\n\n- **добар ден** = good day. Take it as one piece for now.\n- **како** = how\n- **сте** = are - the one you just learned\n\nWhy it's **сте** and not **си**, and why it's **добар** and not **добра**, you'll work out yourself later in the course. For now, you can walk into the room.",
+          speak: ["Добар ден! Како сте?"],
+          introduces: ["како-how"],
+        },
+        {
+          type: "choice",
+          prompt: "You meet your partner's grandmother for the first time. You say...",
+          options: ["Добар ден! Како сте?", "Добар ден! Како си?", "Добар ден! Како е?"],
+          correct: 0,
+          after: "Сте - the polite 'you'. **Како си?** is fine for a friend; for a grandmother, **сте**. (And **Како е?** asks how *someone else* is.)",
+          speak: "Добар ден! Како сте?",
+          reviews: ["добар ден", "како-how", "сум-present"],
+        },
+        {
+          type: "exercise",
+          prompt: "Greet her properly: **Good day! How are you?**",
+          answer: "Добар ден! Како сте?",
+          hint: "добар ден, then како + the polite 'are' you just learned.",
+          after: "Добар ден! Како сте? You'll find out in the last module why this is exactly right. Today, it just is.",
+          speak: "Добар ден! Како сте?",
+          reviews: ["добар ден", "како-how", "сум-present"],
         },
         {
           type: "note",

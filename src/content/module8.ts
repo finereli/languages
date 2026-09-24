@@ -15,7 +15,7 @@ export const module8: Module = {
           type: "note",
           title: "You already know this form",
           body:
-            "Remember **вие сте** - 'you all are'? It doubles as the polite form for one person. A stranger, a waiter, anyone older - you use the same вие-forms you already know, and write it with a capital: **Вие**.\n\nFrench has *vous*. Macedonian has **Вие**. Same idea, and you've already practiced every verb form you need.",
+            "Remember **Добар ден! Како сте?** from module 2 - the greeting for your partner's grandmother? Here's why it works.\n\n**Вие сте** - 'you all are' - doubles as the polite form for one person. A stranger, a waiter, anyone older - you use the same вие-forms you already know, and write it with a capital: **Вие**.\n\nFrench has *vous*. Macedonian has **Вие**. Same idea, and you've already practiced every verb form you need.",
           speak: ["Вие сте од Скопје?", "Како сте?"],
           introduces: ["вие-polite"],
         },

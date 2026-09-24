@@ -69,9 +69,9 @@ export const module5: Module = {
         {
           type: "note",
           title: "How",
-          body: "One new word: **како** = *how*.\n\nPut it in front and you get the question: **Како се викаш?** - literally 'how yourself you-call?' = *What's your name?*\n\nNotice that се didn't go anywhere. Како opens the sentence, and се stays glued to the front of its verb.",
+          body: "You already know **како** = *how*, from **Како сте?** back in module 2.\n\nPut it in front of **се викаш** and you get a new question: **Како се викаш?** - literally 'how yourself you-call?' = *What's your name?*\n\nNotice that се didn't go anywhere. Како opens the sentence, and се stays glued to the front of its verb.",
           speak: ["Како се викаш?"],
-          introduces: ["како-how"],
+          reviews: ["како-how"],
         },
         {
           type: "exercise",

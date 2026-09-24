@@ -62,7 +62,7 @@ export const module8: Module = {
         },
         {
           type: "choice",
-          prompt: "You meet your friend's grandmother for the first time. You say...",
+          prompt: "You meet your partner's grandmother for the first time. You say...",
           options: ["Добар ден, како сте?", "Здраво, како си?", "Добро утро, како си?"],
           correct: 0,
           after: "Grandmother = polite. Добар ден + Како сте. Always safe.",

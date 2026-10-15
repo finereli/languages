@@ -522,9 +522,8 @@ export const module2: Module = {
           type: "note",
           title: "You speak: зборуваш",
           body:
-            "**Зборуваш** = you speak. The -аш of сакаш, on a longer stem.\n\nOne thing to hear: the stress moves. Зборувам is stressed ZBO-ru-vam, but зборуваме is zbo-RU-va-me - the stress stays three syllables from the end, exactly as the rule from module 1 says.",
-          speak: ["зборуваш", "зборуваме", "Дали зборуваш македонски?"],
-          reviews: ["stress-antepenult"],
+            "**Зборуваш** = you speak. The -аш of сакаш, on a longer stem.",
+          speak: ["зборуваш", "Дали зборуваш македонски?"],
         },
         {
           type: "exercise",
@@ -534,6 +533,23 @@ export const module2: Module = {
           hint: "дали + зборуваш + македонски?",
           after: "The single most useful question for a learner, and you built it from parts you already had.",
           reviews: ["дали-question", "verb-а-group", "македонски", "pronoun-drop"],
+        },
+        {
+          type: "note",
+          title: "Stress: a rule for Macedonian words",
+          body:
+            "Now that you own a few verbs, here's a gift. In English you learn where the stress goes word by word (PHO-to, pho-TO-graph-er). Macedonian's own words follow a rule: the stress falls on the **third syllable from the end**, and on the first in two-syllable words.\n\n- **СА**-кам, **СА**-ка-ме\n- **ЗБО**-ру-вам, збо-**РУ**-ва-ме\n\nWatch the stress move as the word grows: it always stays three from the end. And every vowel is said as written, stressed or not. What you see is what you say.\n\nBorrowed words play by looser rules. International words like телефон, ресторан and студент often keep the stress of the language they came from, so you'll hear телефон both as **ТЕ**-ле-фон and те-ле-**ФОН**. For those, listen to the speaker chip.",
+          speak: ["сакам", "сакаме", "зборувам", "зборуваме", "телефон"],
+          introduces: ["stress-antepenult"],
+        },
+        {
+          type: "choice",
+          prompt: "Where is the stress in **зборуваш**? (Count three syllables back from the end.)",
+          options: ["ЗБО-ру-ваш", "збо-РУ-ваш", "збо-ру-ВАШ"],
+          correct: 0,
+          after: "ЗБО-ру-ваш. Three syllables, so the first - the rule did the work.",
+          speak: "зборуваш",
+          reviews: ["stress-antepenult"],
         },
         {
           type: "exercise",

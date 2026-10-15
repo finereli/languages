@@ -73,7 +73,7 @@ export const crossLanguage: CrossLanguageMap = {
   },
 
   // ============================================================
-  // Module 1: Cognates, stress, сум, negation, questions
+  // Module 1: Cognates, сум, negation, questions (stress-antepenult is introduced in m2l3)
   // ============================================================
 
   "cognate-ција": {
@@ -95,9 +95,9 @@ export const crossLanguage: CrossLanguageMap = {
   },
 
   "stress-antepenult": {
-    ru: { relation: "divergent", note: "Russian stress is free and memorised word by word; Macedonian stress is a rule: third syllable from the end (МакеДОнија, ЗБОрувам), and there is no vowel reduction, so an unstressed о is never said as а." },
-    he: { relation: "divergent", note: "Hebrew stress is mostly on the last syllable; Macedonian stress is fixed on the third syllable from the end (ЗБОрувам, МакеДОнија), so you never have to guess." },
-    bg: { relation: "divergent", note: "Bulgarian stress is free and unstressed vowels reduce (о toward у, а toward ъ); Macedonian stress sits on the third syllable from the end and every vowel is said as written: студЕнт → СТУдент, водА → ВОда, говорЯ → ЗБОрувам." },
+    ru: { relation: "divergent", note: "Russian stress is free and memorised word by word; Macedonian stress in native words is a rule: third syllable from the end (ЗБОрувам, збоРУваме), and there is no vowel reduction, so an unstressed о is never said as а." },
+    he: { relation: "divergent", note: "Hebrew stress is mostly on the last syllable; Macedonian's own words put the stress on the third syllable from the end (ЗБОрувам, збоРУваме), so you can predict it." },
+    bg: { relation: "divergent", note: "Bulgarian stress is free and unstressed vowels reduce (о toward у, а toward ъ); Macedonian stress in native words sits on the third syllable from the end and every vowel is said as written: водА → ВОда, говорЯ → ЗБОрувам." },
   },
 
   "сум-present": {

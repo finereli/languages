@@ -362,16 +362,16 @@ export const module3: Module = {
           type: "note",
           title: "Thank you: благодарам",
           body:
-            "When they bring your order, you need one word: **Благодарам!** - thank you. Look at its ending: -м. It's really a verb, 'I thank'. Stress by the rule, third from the end: бла-го-ДА-рам.\n\nВе молам to ask, благодарам to receive - your full cafe toolkit.",
+            "When they bring your order, you need one word: **Благодарам!** - thank you. Look at its ending: -м. It's really a verb, 'I thank'. Stress by the rule, third from the end: бла-**ГО**-да-рам.\n\nВе молам to ask, благодарам to receive - your full cafe toolkit.",
           speak: ["Благодарам!"],
           ru: "Same verb as the Russian formal thank-you (благодар-) - but here it is the everyday 'thanks'.",
-          bg: "Bulgarian благодаря ends in the 1sg -я with final stress; Macedonian благодарам ends in -м like every I-form, and the stress moves back to ДА.",
+          bg: "Bulgarian благодаря ends in the 1sg -я with final stress; Macedonian благодарам ends in -м like every I-form, and the stress moves back to ГО.",
         },
         {
           type: "exercise",
           prompt: "Say **thank you**.",
           answer: "Благодарам",
-          hint: "бла-го-ДА-рам - it ends like an I-form because it is one.",
+          hint: "бла-ГО-да-рам - it ends like an I-form because it is one.",
           after:
             "Благодарам! Everyone in Skopje also says the short, friendly **фала**. Благодарам is safe anywhere; фала is what you'll hear most.",
           speak: "Благодарам!",

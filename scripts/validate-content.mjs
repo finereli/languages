@@ -46,6 +46,7 @@ const { modules } = await import(path.join(outDir, "content.js"));
 const { concepts, conceptsById } = await import(path.join(outDir, "pedagogy.js"));
 const { cognates, cognateForms } = await import(path.join(outDir, "pedagogy.js"));
 const { crossLanguage } = await import(path.join(outDir, "pedagogy.js"));
+const { langNotes, itemOwnText, cyrillicWords, NOTE_LOCALES } = await import(path.join(outDir, "pedagogy.js"));
 
 const errors = [];
 const warnings = [];
@@ -484,6 +485,44 @@ for (const wc of wordConcepts) {
   });
   if (!used) {
     warnings.push(`word "${wc.id}" (${wc.name}): taught but never appears in any exercise`);
+  }
+}
+
+// === Language parallel notes (what ItemFooter actually shows) ===
+// 1. At most one note per language per item - a stack of three reads as a
+//    wall, and usually means one item introduces concepts that the lesson
+//    teaches later.
+// 2. A note may only quote Macedonian forms the learner has already seen in
+//    the course text. A note on јас сум that lists сме/сте/се skips ahead.
+//    Forms that never appear in course text (Russian он, Bulgarian съм) are
+//    ignored, as are suffixes quoted with a hyphen (-ист), and a few short
+//    Russian/Bulgarian words spelled like later Macedonian ones.
+{
+  const homographs = { he: [], ru: ["он", "от", "то", "ли"], bg: ["те", "то", "са", "от", "ли"] };
+  const courseWords = new Set();
+  for (const { lesson } of orderedLessons) for (const item of lesson.items) cyrillicWords(itemOwnText(item)).forEach((w) => courseWords.add(w));
+  const seen = new Set();
+  for (const { lesson } of orderedLessons) {
+    lesson.items.forEach((item, i) => {
+      const where = `${lesson.id}[${i}]`;
+      cyrillicWords(itemOwnText(item)).forEach((w) => seen.add(w));
+      const notes = langNotes(lesson, i);
+      for (const locale of NOTE_LOCALES) {
+        if (notes[locale].length > 1) {
+          errors.push(`${where}: shows ${notes[locale].length} ${locale} notes (${notes[locale].map((n) => n.source).join(", ")}) - keep one per item`);
+        }
+        if (lesson.id.startsWith("m0")) continue;
+        for (const note of notes[locale]) {
+          const quoted = [...note.text.matchAll(/(?<![-Ѐ-ӿ])[Ѐ-ӿ\u0300]+(?![-Ѐ-ӿ])/g)].flatMap((m) => cyrillicWords(m[0]));
+          const ahead = [...new Set(quoted)].filter(
+            (w) => w.length > 1 && courseWords.has(w) && !seen.has(w) && !homographs[locale].includes(w)
+          );
+          if (ahead.length) {
+            errors.push(`${where}: ${locale} note (${note.source}) quotes forms not taught yet: ${ahead.join(", ")}`);
+          }
+        }
+      }
+    });
   }
 }
 

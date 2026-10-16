@@ -10,8 +10,7 @@ import {
   type ExerciseItem,
   type NoteItem,
 } from "../../content";
-import { crossLanguage } from "../../content/cross-language";
-import { concepts } from "../../content/concepts";
+import { langNotes } from "../../content/lang-notes";
 import { IconArrowRight, IconChevronLeft, IconLightbulb, IconSparkles, IconX } from "../components/Icons";
 import { checkAnswer, containsCyrillic, finalizeTranslit, type CheckResult } from "../check";
 import { BgInput, useTranslitPref } from "../components/BgInput";
@@ -19,15 +18,6 @@ import { Rich } from "../components/Rich";
 import { SpeakButton } from "../components/SpeakButton";
 import { useApp } from "../store";
 import { trackOnce } from "../funnel";
-
-const wordConceptsByLesson = new Map<string, string[]>();
-for (const c of concepts) {
-  if (c.kind === "word" && crossLanguage[c.id]) {
-    const list = wordConceptsByLesson.get(c.lesson) || [];
-    list.push(c.id);
-    wordConceptsByLesson.set(c.lesson, list);
-  }
-}
 
 const XP_FIRST_TRY = 10;
 const XP_ALMOST = 7;
@@ -241,44 +231,16 @@ function ItemFooter({
   continueLabel?: string;
 }) {
   const { user } = useApp();
-  const conceptNotes = useMemo(() => {
-    const he: string[] = [];
-    const ru: string[] = [];
-    const bg: string[] = [];
-    // Skip a concept's parallel note for a locale the item already has its
-    // own inline note for - otherwise the two nearly always say the same
-    // thing twice (the item's own note is the more specific of the two).
-    for (const id of item.introduces || []) {
-      const cl = crossLanguage[id];
-      if (cl?.he && !item.he) he.push(cl.he.note);
-      if (cl?.ru && !item.ru) ru.push(cl.ru.note);
-      if (cl?.bg && !item.bg) bg.push(cl.bg.note);
-    }
-    if (itemIndex === 0) {
-      for (const id of wordConceptsByLesson.get(lessonId) || []) {
-        const cl = crossLanguage[id];
-        if (cl?.he?.relation === "false-friend" && !item.he) he.push(cl.he.note);
-        if (cl?.ru?.relation === "false-friend" && !item.ru) ru.push(cl.ru.note);
-        if (cl?.bg?.relation === "false-friend" && !item.bg) bg.push(cl.bg.note);
-      }
-    }
-    return { he, ru, bg };
-  }, [item.he, item.ru, item.bg, item.introduces, lessonId, itemIndex]);
+  const notes = useMemo(() => {
+    const lesson = lessonsById.get(lessonId);
+    return lesson ? langNotes(lesson, itemIndex) : { he: [], ru: [], bg: [] };
+  }, [lessonId, itemIndex]);
   return (
     <>
       {item.after && <Rich text={item.after} className="after-note" />}
-      {user?.showHebrew && item.he && <LangNote badge="HE" text={item.he} />}
-      {user?.showHebrew && conceptNotes.he.map((note, i) => (
-        <LangNote key={`cl-he-${i}`} badge="HE" text={note} />
-      ))}
-      {user?.showRussian && item.ru && <LangNote badge="RU" text={item.ru} />}
-      {user?.showRussian && conceptNotes.ru.map((note, i) => (
-        <LangNote key={`cl-ru-${i}`} badge="RU" text={note} />
-      ))}
-      {user?.showBulgarian && item.bg && <LangNote badge="BG" text={item.bg} />}
-      {user?.showBulgarian && conceptNotes.bg.map((note, i) => (
-        <LangNote key={`cl-bg-${i}`} badge="BG" text={note} />
-      ))}
+      {user?.showHebrew && notes.he.map((n, i) => <LangNote key={`he-${i}`} badge="HE" text={n.text} />)}
+      {user?.showRussian && notes.ru.map((n, i) => <LangNote key={`ru-${i}`} badge="RU" text={n.text} />)}
+      {user?.showBulgarian && notes.bg.map((n, i) => <LangNote key={`bg-${i}`} badge="BG" text={n.text} />)}
       <button className="btn btn-primary btn-continue" onClick={onContinue}>
         {continueLabel ?? "Continue"}
       </button>

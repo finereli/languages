@@ -159,7 +159,7 @@ export const module3: Module = {
           body:
             "**Можам** = *I can*. It ends in -м, like every I-form you know. When another action follows, да does its usual job: **Можам да зборувам.** - I can speak.\n\nNew verb, same skeleton. You already know how to use it.",
           speak: ["можам", "Можам да зборувам."],
-          introduces: ["verb-е-group", "можам-conjugation"],
+          introduces: ["verb-е-group"],
           he: "Hebrew יכול changes with gender (יכול / יכולה); можам changes with person, like every verb here - and the person after да changes with it.",
         },
         {
@@ -229,6 +229,7 @@ export const module3: Module = {
           body:
             "Drop the ш and you have the he/she form: **може**. Exactly the move you made with сака and учи - the you-form minus its ш.\n\n**Таа може да зборува.** - She can speak. **Тој не може да работи.** - He can't work.",
           speak: ["може", "Таа може да зборува."],
+          introduces: ["можам-conjugation"],
         },
         {
           type: "exercise",

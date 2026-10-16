@@ -83,9 +83,9 @@ export const crossLanguage: CrossLanguageMap = {
   },
 
   "cognate-ист": {
-    ru: { relation: "shared", note: "Same as Russian -ист: турист, журналист, оптимист." },
+    ru: { relation: "shared", note: "Same as Russian -ист: турист, журналист." },
     he: { relation: "shared", note: "Same as Hebrew -יסט: טוריסט = турист, ז׳ורנליסט = журналист." },
-    bg: { relation: "shared", note: "Identical to Bulgarian: турист, журналист; the feminine is -ка in both (туристка)." },
+    bg: { relation: "shared", note: "Identical to Bulgarian: турист, журналист." },
   },
 
   "cognate-ор": {
@@ -101,15 +101,15 @@ export const crossLanguage: CrossLanguageMap = {
   },
 
   "сум-present": {
-    ru: { relation: "divergent", note: "Russian drops the copula in the present (он врач); Macedonian keeps it (тој е доктор) - never skip сум/си/е/сме/сте/се." },
-    he: { relation: "divergent", note: "Hebrew drops 'to be' in the present (הוא רופא); Macedonian keeps it, so you need сум/си/е even where Hebrew has nothing." },
-    bg: { relation: "divergent", note: "Bulgarian съм, си, е, сме, сте, са → сум, си, е, сме, сте, се. Two traps: the I-form is сум (not съм), and the they-form is се, which looks like the reflexive but here means 'are' (Тие се студенти)." },
+    ru: { relation: "divergent", note: "Russian drops the copula in the present (я студент); Macedonian keeps it: Јас сум студент. Never skip сум." },
+    he: { relation: "divergent", note: "Hebrew drops 'to be' in the present (אני סטודנט); Macedonian keeps it: Јас сум студент. You need сум even where Hebrew has nothing." },
+    bg: { relation: "divergent", note: "Bulgarian аз съм → јас сум: the I-form has у where Bulgarian has ъ." },
   },
 
   "pronoun-subject": {
-    ru: { relation: "shared", note: "Nearly identical: я/јас, ты/ти, он/тој, она/таа, оно/тоа, мы/ние, вы/вие, они/тие." },
-    he: { relation: "divergent", note: "Hebrew has separate masculine and feminine 'you' and 'they' (אתה/את, הם/הן); Macedonian ти, вие, тие are genderless - only тој/таа/тоа mark gender." },
-    bg: { relation: "divergent", note: "Bulgarian аз, тя, то, те → јас, таа, тоа, тие. Watch те: in Bulgarian it is 'they', in Macedonian it is only the object clitic 'you' (Те сакам); 'they' is тие." },
+    ru: { relation: "shared", note: "Nearly identical to Russian: я/јас, ты/ти. And си is the form Russian lost - keep saying it." },
+    he: { relation: "divergent", note: "Hebrew has a masculine and a feminine 'you' (אתה/את); Macedonian ти is the same for anyone." },
+    bg: { relation: "divergent", note: "Bulgarian аз → јас; ти си is the same as in Bulgarian." },
   },
 
   "feminine-ка": {
@@ -121,11 +121,11 @@ export const crossLanguage: CrossLanguageMap = {
   "plural-и": {
     ru: { relation: "shared", note: "Same plural marker -и for many nouns, just like Russian студенты becomes студенти." },
     he: { relation: "shared", note: "Like Hebrew -ים, one plural ending you add to the noun: студент → студенти, турист → туристи." },
-    bg: { relation: "shared", note: "Same -и plural as Bulgarian: студенти, туристи, доктори." },
+    bg: { relation: "shared", note: "Same -и plural as Bulgarian: студенти, туристи." },
   },
 
   "pronoun-drop": {
-    ru: { relation: "divergent", note: "Macedonian drops pronouns more freely than Russian; if the verb ending is clear, the pronoun goes: Студент сум, Сакам кафе." },
+    ru: { relation: "divergent", note: "Macedonian drops pronouns more freely than Russian; if the verb ending is clear, the pronoun goes: Студент сум, Туристи сме." },
     he: { relation: "divergent", note: "Hebrew drops pronouns in past and future but keeps them in the present; Macedonian drops them everywhere the verb ending is unambiguous." },
     bg: { relation: "shared", note: "Works exactly as in Bulgarian: Студент съм → Студент сум; the ending carries the person." },
   },
@@ -137,27 +137,27 @@ export const crossLanguage: CrossLanguageMap = {
   },
 
   "neg-question": {
-    ru: { relation: "shared", note: "Like Russian не ... ли: Не си ли студент? is Не студент ли ты? Colloquial зар matches разве." },
+    ru: { relation: "shared", note: "Like Russian не ... ли: Не си ли студент? is Не студент ли ты?" },
     he: { relation: "absent", note: "Hebrew asks a negative question with לא and intonation (?אתה לא סטודנט); Macedonian adds ли after the verb: Не си ли студент?" },
-    bg: { relation: "shared", note: "Same as Bulgarian: Не си ли студент? The colloquial opener зар matches Bulgarian нима." },
+    bg: { relation: "shared", note: "Same as Bulgarian: Не си ли студент?" },
   },
 
   "не-negation": {
     ru: { relation: "shared", note: "Identical: не before the verb, same as Russian." },
-    he: { relation: "shared", note: "Like לא, не goes right before the verb: не сум, не сакам." },
-    bg: { relation: "shared", note: "Identical to Bulgarian: не + verb. Only the fused form is spelled differently: нямам → немам." },
+    he: { relation: "shared", note: "Like לא, не goes right before the verb: не сум." },
+    bg: { relation: "shared", note: "Identical to Bulgarian: не goes right before the verb: не сум." },
   },
 
   "дали-question": {
-    ru: { relation: "absent", note: "Russian has no sentence-opening question word - it relies on intonation or ли. Дали is the Macedonian default: Дали си студент? Дали имаш кафе?" },
+    ru: { relation: "absent", note: "Russian has no sentence-opening question word - it relies on intonation or ли. Дали is the Macedonian default: Дали си студент?" },
     he: { relation: "shared", note: "Works like האם at the start of a question: ?האם אתה סטודנט = Дали си студент?" },
-    bg: { relation: "divergent", note: "Bulgarian uses дали mainly for indirect or wondering questions (Не знам дали...); Macedonian uses it as the plain yes/no opener: Дали имаш кафе? = Имаш ли кафе?" },
+    bg: { relation: "divergent", note: "Bulgarian uses дали mainly for indirect, wondering questions; Macedonian uses it as the plain yes/no opener: Дали си студент?" },
   },
 
   "ли-question": {
-    ru: { relation: "shared", note: "Same as Russian ли: it follows the word being asked about (Студент ли си? Имаш ли кафе?)." },
+    ru: { relation: "shared", note: "Same as Russian ли: it follows the word being asked about (Студент ли си? Тука ли е?)." },
     he: { relation: "absent", note: "No Hebrew particle does this; ли is an alternative to дали that sits right after the word in question: Студент ли си?" },
-    bg: { relation: "divergent", note: "Same particle in the same place (Студент ли си? Имаш ли кафе?), but in Macedonian it is the second choice; the everyday question starts with дали." },
+    bg: { relation: "divergent", note: "Same particle in the same place (Студент ли си? Тука ли е?), but in Macedonian it is the second choice; the everyday question starts with дали." },
   },
 
   "нели-tag": {
@@ -168,12 +168,12 @@ export const crossLanguage: CrossLanguageMap = {
 
   "и-conjunction": {
     ru: { relation: "shared", note: "Identical: и means 'and' in both languages." },
-    he: { relation: "divergent", note: "Hebrew glues ו- to the next word; и is a separate word: кафе и вода." },
+    he: { relation: "divergent", note: "Hebrew glues ו- to the next word; и is a separate word: кафе и чај." },
     bg: { relation: "shared", note: "Identical to Bulgarian и." },
   },
 
   "од-from": {
-    ru: { relation: "shared", note: "Cognate of Russian от with a voiced д; unlike Russian, од covers both из and от: од Скопје, од Марија." },
+    ru: { relation: "shared", note: "Cognate of Russian от with a voiced д; unlike Russian, од covers both из and от: од Скопје." },
     he: { relation: "divergent", note: "Hebrew prefixes מ- to the noun (מסקופיה); од is a separate word: од Скопје." },
     bg: { relation: "false-friend", note: "Bulgarian от → од, and a Bulgarian speaker keeps saying от. The meaning is identical: от София → од Скопје." },
   },
@@ -183,44 +183,44 @@ export const crossLanguage: CrossLanguageMap = {
   // ============================================================
 
   "verb-м-first-person": {
-    ru: { relation: "divergent", note: "Russian I-forms end in -у/-ю (хочу, говорю, могу); every Macedonian I-form ends in -м: сакам, зборувам, можам." },
-    he: { relation: "divergent", note: "Hebrew present forms don't mark person (רוצה is I, you or he); Macedonian -м always means 'I': сакам, имам, учам." },
-    bg: { relation: "divergent", note: "Bulgarian I-forms end in -а, -я or -м (говоря, мога, уча, искам); in Macedonian every one ends in -м: зборувам, можам, учам, сакам." },
+    ru: { relation: "divergent", note: "Russian I-forms end in -у/-ю (хочу, говорю, могу); every Macedonian I-form ends in -м: сум, сакам." },
+    he: { relation: "divergent", note: "Hebrew present forms don't mark person (רוצה is I, you or he); Macedonian -м always means 'I': сум, сакам." },
+    bg: { relation: "divergent", note: "Bulgarian I-forms end in -а, -я or -м (говоря, мога, уча, искам); in Macedonian every one ends in -м: сум, сакам." },
   },
 
   "verb-а-group": {
-    ru: { relation: "divergent", note: "Roughly Russian 1st conjugation (-ать), but the endings differ: сакаш, сака, сакаме, and the they-form сакаат has a double а." },
-    he: { relation: "divergent", note: "Hebrew conjugates by binyan and root pattern; Macedonian by the vowel before -ш: сакам, сакаш, сака, сакаме, сакате, сакаат." },
-    bg: { relation: "divergent", note: "Same as the Bulgarian а-family (искам, искаш, иска, искаме, искате, искат) except the they-form: сакаат with a double а, not сакат." },
+    ru: { relation: "divergent", note: "Roughly Russian 1st conjugation (-ать), with а before the ending: сакаш." },
+    he: { relation: "divergent", note: "Hebrew conjugates by binyan and root pattern; Macedonian by the vowel before -ш: сакам, сакаш." },
+    bg: { relation: "divergent", note: "Same as the Bulgarian а-family (искам, искаш): сакам, сакаш." },
   },
 
   "verb-и-group": {
-    ru: { relation: "divergent", note: "Echoes Russian 2nd conjugation (учишь, учит) but the I-form is учам and the we-form учиме - close enough to mislead you." },
-    bg: { relation: "divergent", note: "Bulgarian уча, учиш, учи, учим, учите, учат → учам, учиш, учи, учиме, учите, учат: the I-form takes -м and the we-form is always -ме (учиме, работиме), never -м." },
+    ru: { relation: "divergent", note: "Echoes Russian 2nd conjugation (учишь, учит) but the I-form is учам - close enough to mislead you." },
+    bg: { relation: "divergent", note: "Bulgarian уча, учиш → учам, учиш: the I-form takes -м, like every Macedonian I-form." },
   },
 
   "definite-neuter": {
     ru: { relation: "absent", note: "Russian has no articles at all - the suffix -то marking 'the' is entirely new (кафе → кафето)." },
     he: { relation: "divergent", note: "Hebrew uses the prefix ה- for 'the'; Macedonian uses the suffix -то on neuter nouns - same concept, opposite side of the word (הקפה = кафето)." },
-    bg: { relation: "shared", note: "Same as Bulgarian: кафе → кафето, вино → виното." },
+    bg: { relation: "shared", note: "Same as Bulgarian: кафе → кафето." },
   },
 
   "definite-fem": {
-    ru: { relation: "absent", note: "Another article Russian doesn't have - feminine nouns get -та for 'the' (вода → водата)." },
-    he: { relation: "divergent", note: "Same ה- prefix in Hebrew vs -та suffix in Macedonian; the definiteness idea is familiar, but it attaches at the end (המים = водата)." },
-    bg: { relation: "shared", note: "Same as Bulgarian: вода → водата, сметка → сметката." },
+    ru: { relation: "absent", note: "Another article Russian doesn't have - feminine nouns get -та for 'the' (сметка → сметката)." },
+    he: { relation: "divergent", note: "Same ה- prefix in Hebrew vs -та suffix in Macedonian; the definiteness idea is familiar, but it attaches at the end (החשבון = сметката)." },
+    bg: { relation: "shared", note: "Same as Bulgarian: сметка → сметката." },
   },
 
   "definite-masc": {
-    ru: { relation: "absent", note: "Articles don't exist in Russian; here every masculine noun gets -от: телефонот, хотелот, градот." },
+    ru: { relation: "absent", note: "Articles don't exist in Russian; here every masculine noun gets -от: телефонот, хотелот." },
     he: { relation: "divergent", note: "Hebrew ה- prefix vs Macedonian -от suffix: הטלפון = телефонот. One form, no exceptions." },
-    bg: { relation: "divergent", note: "Bulgarian has a long and a short masculine article (телефонът / телефона) chosen by sentence role; Macedonian has one form, -от, everywhere: телефонот, градот. Never -ът." },
+    bg: { relation: "divergent", note: "Bulgarian has a long and a short masculine article (телефонът / телефона) chosen by sentence role; Macedonian has one form, -от, everywhere: телефонот. Never -ът." },
   },
 
   "немам-fused": {
     ru: { relation: "absent", note: "Russian separates negation (не имею, у меня нет); Macedonian fuses it into a single verb немам." },
     he: { relation: "shared", note: "Like אין לי, one negative word for 'I don't have': немам кафе = אין לי קפה." },
-    bg: { relation: "shared", note: "Bulgarian нямам → немам (я → е); same fusion, same forms: немаш, нема, немаме, немаат." },
+    bg: { relation: "shared", note: "Bulgarian нямам → немам (я → е); same fusion." },
   },
 
   "има-existential": {
@@ -237,7 +237,7 @@ export const crossLanguage: CrossLanguageMap = {
 
   "но-but": {
     ru: { relation: "shared", note: "Identical: но means 'but' in both languages." },
-    bg: { relation: "shared", note: "Same as Bulgarian: но, with colloquial ама." },
+    bg: { relation: "shared", note: "Same as Bulgarian но." },
   },
 
   // ============================================================
@@ -245,13 +245,13 @@ export const crossLanguage: CrossLanguageMap = {
   // ============================================================
 
   "verb-е-group": {
-    ru: { relation: "divergent", note: "Closest to Russian 1st-conjugation -е- forms (можешь, может = можеш, може), but with -м and -ме in the I- and we-forms: можам, можеме." },
-    bg: { relation: "divergent", note: "Bulgarian мога, можеш, може, можем, можете, могат → можам, можеш, може, можеме, можете, можат; живея → живеам, живееме; знам keeps its shape but the they-form is знаат, not знаят." },
+    ru: { relation: "divergent", note: "The I-form ends in -м like every Macedonian I-form: можам, where Russian says могу." },
+    bg: { relation: "divergent", note: "Bulgarian мога → можам: the I-form takes -м, like every Macedonian I-form." },
   },
 
   "можам-conjugation": {
     ru: { relation: "shared", note: "Same root as Russian мочь/могу - можам/можеш/може will feel familiar." },
-    bg: { relation: "divergent", note: "Bulgarian мога → можам, and the they-form is можат, not могат." },
+    bg: { relation: "divergent", note: "Bulgarian мога → можам; можеш and може are the same as Bulgarian." },
   },
 
   "може-ли-polite": {
@@ -269,19 +269,19 @@ export const crossLanguage: CrossLanguageMap = {
   "noun-gender": {
     ru: { relation: "shared", note: "Three genders assigned by ending the same way: consonant is masculine, -а feminine, -о/-е neuter." },
     he: { relation: "divergent", note: "Hebrew has two genders; Macedonian adds a third (neuter, for -о/-е nouns) that you'll need to learn from scratch." },
-    bg: { relation: "divergent", note: "Same three genders by ending, but a few words switch: вечер is feminine here (добра вечер, not добър вечер), and neuter пиво replaces feminine бира." },
+    bg: { relation: "divergent", note: "Same three genders by ending as in Bulgarian." },
   },
 
   "adj-agreement": {
     ru: { relation: "shared", note: "Same principle: adjectives change endings to match noun gender, like Russian." },
     he: { relation: "shared", note: "Hebrew adjectives also agree in gender and number - same concept, just with three genders instead of two." },
-    bg: { relation: "shared", note: "Same endings as Bulgarian (-/-а/-о/-и); convert the stem: добър → добар, голям → голем, хубав → убав." },
+    bg: { relation: "shared", note: "Same endings as Bulgarian (-/-а/-о/-и), and нов is the same word." },
   },
 
   "adj-definite": {
-    ru: { relation: "absent", note: "The article hops onto the adjective (новиот град, not нов градот) - nothing like this exists in Russian." },
+    ru: { relation: "absent", note: "The article hops onto the adjective (новата кола, not нова колата) - nothing like this exists in Russian." },
     he: { relation: "divergent", note: "Hebrew puts ה- on both noun and adjective (הבית הגדול); Macedonian puts the article only on the first word, usually the adjective: големата куќа." },
-    bg: { relation: "divergent", note: "Bulgarian хубавият / хубавия град → one form, убавиот град, with -иот. Feminine and neuter match Bulgarian: новата, новото." },
+    bg: { relation: "divergent", note: "Bulgarian новата кола is the same in Macedonian. The masculine differs: Bulgarian has two forms (-ият / -ия), Macedonian one (-иот)." },
   },
 
   // ============================================================
@@ -297,19 +297,19 @@ export const crossLanguage: CrossLanguageMap = {
   "clitic-proclitic": {
     ru: { relation: "absent", note: "Russian has no short object pronouns; the Macedonian ones (ме, те, го, ја) are unstressed words that go right before the verb: Те гледам." },
     he: { relation: "divergent", note: "Hebrew puts the object after the verb as a separate word (אני רואה אותך); Macedonian puts the short pronoun before the verb, even at the start: Те гледам." },
-    bg: { relation: "false-friend", note: "The single biggest difference: Bulgarian Виждам те, Обичам те, Чакам го; Macedonian Те гледам, Те сакам, Го чекам. The clitic goes BEFORE the verb and may open the sentence. Watch гледам itself: in Bulgarian it means only 'watch', not 'see'." },
+    bg: { relation: "false-friend", note: "The single biggest difference: Bulgarian Виждам те, Обичам те; Macedonian Те гледам, Те сакам. The clitic goes BEFORE the verb and may open the sentence. Watch гледам itself: in Bulgarian it means only 'watch', not 'see'." },
   },
 
   "object-pronoun-sg": {
     ru: { relation: "divergent", note: "Russian uses full forms (меня, тебя, его, её); Macedonian uses short clitics (ме, те, го, ја) before the verb." },
     he: { relation: "divergent", note: "Hebrew אותי/אותך/אותו/אותה stand after the verb; ме/те/го/ја stand before it." },
-    bg: { relation: "divergent", note: "Same forms as Bulgarian for me/you/him (ме, те, го); 'her' is ја (Bulgarian я), and all of them go before the verb: Чакам я → Ја чекам." },
+    bg: { relation: "divergent", note: "Same forms as Bulgarian for me/you/him (ме, те, го); 'her' is ја (Bulgarian я), and all of them go before the verb: Виждам я → Ја гледам." },
   },
 
   "object-pronoun-pl": {
-    ru: { relation: "divergent", note: "Russian нас/вас/их are full words; here нѐ, ве, ги are clitics before the verb (Нѐ гледаат)." },
-    he: { relation: "divergent", note: "אותנו/אתכם/אותם follow the verb; нѐ/ве/ги precede it: Нѐ чекаат." },
-    bg: { relation: "divergent", note: "Bulgarian ни, ви, ги → нѐ, ве, ги: 'us' and 'you all' get their own direct-object forms, and нѐ carries an accent to keep it apart from не (not)." },
+    ru: { relation: "divergent", note: "Russian puts 'us' after the verb as a full word; Macedonian нѐ is a short word before the verb: Нѐ гледаш." },
+    he: { relation: "divergent", note: "אותנו follows the verb; нѐ precedes it: Нѐ гледаш." },
+    bg: { relation: "divergent", note: "Bulgarian ни → нѐ: 'us' gets its own direct-object form, and нѐ carries an accent to keep it apart from не (not)." },
   },
 
   "clitic-placement": {
@@ -321,13 +321,13 @@ export const crossLanguage: CrossLanguageMap = {
   "clitic-doubling": {
     ru: { relation: "absent", note: "Nothing like it in Russian: Го чекам Марко says 'him' twice by Russian standards, and that is correct Macedonian." },
     he: { relation: "divergent", note: "Hebrew marks a definite direct object with את (ראיתי את מריה); Macedonian marks it by adding the short pronoun: Ја гледам Марија. Same trigger (definiteness), different marker." },
-    bg: { relation: "absent", note: "Bulgarian doubles only for emphasis or topic (Мене ме боли); Macedonian doubles every definite object: Го чекам Марко, Ја сакам Марија, Го сакам кафето. Leaving it out sounds Bulgarian." },
+    bg: { relation: "absent", note: "Bulgarian doubles only for emphasis or topic; Macedonian doubles every definite object: Го чекам Марко, Ја сакам Марија, Го сакам кафето. Leaving it out sounds Bulgarian." },
   },
 
   "dative-ми": {
     ru: { relation: "divergent", note: "Russian мне/тебе are standalone words; ми/ти are clitics that also mark possession after a definite noun (колата ми = my car)." },
     he: { relation: "divergent", note: "לי/לך are the same 'to me / to you'; for possession Hebrew uses שלי or a suffix (ספרי), Macedonian the dative clitic after the definite noun: колата ми." },
-    bg: { relation: "shared", note: "Same as Bulgarian: колата ми, телефонът ти → колата ми, телефонот ти; the clitics ми/ти/му/ѝ/ни/ви/им are identical." },
+    bg: { relation: "shared", note: "Same as Bulgarian: колата ми, телефонът ти → колата ми, телефонот ти; the clitic ми is identical." },
   },
 
   "dative-му-ѝ": {
@@ -344,8 +344,8 @@ export const crossLanguage: CrossLanguageMap = {
 
   "family-article-drop": {
     ru: { relation: "absent", note: "No parallel in Russian; Macedonian drops the article on family nouns before possessive clitics (мајка ми, not мајката ми). Watch мајка itself: in Russian, майка is an undershirt - possibly the most important false friend in the language." },
-    he: { relation: "shared", note: "Like the Hebrew suffix forms אמי, אבי (my mother, my father), which take no ה-: мајка ми, татко ми." },
-    bg: { relation: "shared", note: "Same as Bulgarian майка ми, баща ми → мајка ми, татко ми." },
+    he: { relation: "shared", note: "Like the Hebrew suffix form אמי (my mother), which takes no ה-: мајка ми." },
+    bg: { relation: "shared", note: "Same as Bulgarian майка ми → мајка ми." },
   },
 
   "како-how": {
@@ -395,26 +395,26 @@ export const crossLanguage: CrossLanguageMap = {
   },
 
   "past-бев": {
-    ru: { relation: "divergent", note: "Russian past of 'be' marks gender (был/была/было); Macedonian marks person (бев/беше/бевме)." },
-    he: { relation: "shared", note: "Like הייתי, היית, היינו, the past of 'be' marks person: бев, беше, бевме." },
-    bg: { relation: "divergent", note: "Bulgarian бях, беше, беше, бяхме, бяхте, бяха → бев, беше, беше, бевме, бевте, беа: я → е, and в where Bulgarian has х." },
+    ru: { relation: "divergent", note: "Russian past of 'be' marks gender (был/была); Macedonian marks person instead: бев is 'I was', whoever says it." },
+    he: { relation: "shared", note: "Like הייתי, the past of 'be' has its own I-form: бев." },
+    bg: { relation: "divergent", note: "Bulgarian бях → бев: я → е, and в where Bulgarian has х." },
   },
 
   "past-в": {
     ru: { relation: "divergent", note: "Russian past uses -л/-ла/-ло by gender; Macedonian uses -в/-ше/-вме by person - a different system entirely." },
-    he: { relation: "shared", note: "As in Hebrew (-תי, -ת, -נו), the past ending tells you the person: имав, имаше, имавме." },
-    bg: { relation: "divergent", note: "Bulgarian -х → -в: имах → имав, исках → сакав, говорех → зборував; the he/she-form -ше is the same in both." },
+    he: { relation: "shared", note: "As in Hebrew (-תי), the past ending tells you the person: имав is 'I had'." },
+    bg: { relation: "divergent", note: "Bulgarian -х → -в: имах → имав." },
   },
 
   "past-и-е-group": {
-    ru: { relation: "divergent", note: "Russian учил / работал by gender; Macedonian учев, работев, можев by person, all with -ев." },
-    bg: { relation: "divergent", note: "Bulgarian splits учих / учех and работих / работех (aorist vs imperfect); Macedonian teaches one past: учев, работев, можев, знаев, all with -ев." },
+    ru: { relation: "divergent", note: "Russian учил / работал by gender; Macedonian учев, работев by person, all with -ев." },
+    bg: { relation: "divergent", note: "Bulgarian splits учих / учех and работих / работех (aorist vs imperfect); Macedonian teaches one past: учев, работев, all with -ев." },
   },
 
   "past-вме": {
-    ru: { relation: "divergent", note: "Russian has one plural past (-ли) for all persons; Macedonian separates -вме (we), -вте (you all), -а (they): имавме, имавте, имаа." },
+    ru: { relation: "divergent", note: "Russian has one plural past (-ли) for all persons; Macedonian gives each person its own ending, starting with -вме for 'we': имавме." },
     he: { relation: "shared", note: "Like Hebrew -נו / -תם / -ו: -вме, -вте, -а mark we, you all, they." },
-    bg: { relation: "divergent", note: "Bulgarian -хме, -хте, -ха → -вме, -вте, -а: имахме → имавме, имаха → имаа." },
+    bg: { relation: "divergent", note: "Bulgarian -хме → -вме: имахме → имавме." },
   },
 
   // ============================================================
@@ -429,8 +429,8 @@ export const crossLanguage: CrossLanguageMap = {
 
   "кој-who": {
     ru: { relation: "shared", note: "Same Slavic root as Russian кто; кој/која/кое adds gender agreement that Russian кто lacks." },
-    he: { relation: "divergent", note: "מי has one form; кој/која/кое/кои change with the gender and number of what you ask about." },
-    bg: { relation: "shared", note: "Same as Bulgarian кой/коя/кое/кои with й → ј: кој, која, кое, кои." },
+    he: { relation: "divergent", note: "מי has one form; кој/која/кое change with the gender of what you ask about." },
+    bg: { relation: "shared", note: "Same as Bulgarian кой/коя/кое with й → ј: кој, која, кое." },
   },
 
   "кога-when": {
@@ -440,7 +440,7 @@ export const crossLanguage: CrossLanguageMap = {
   },
 
   "зошто-why": {
-    ru: { relation: "divergent", note: "Russian uses почему; Macedonian зошто is 'за што' (for what), and затоа што is 'for that which' - different construction, easy to learn." },
+    ru: { relation: "divergent", note: "Russian uses почему; Macedonian зошто is literally 'for what' (што = what), and затоа што is 'for that which' - different construction, easy to learn." },
     he: { relation: "shared", note: "למה / כי = зошто / затоа што; 'because' is two words, like בגלל ש." },
     bg: { relation: "divergent", note: "Bulgarian защо / защото → зошто / затоа што: щ → шт, and 'because' becomes two words." },
   },
@@ -475,15 +475,15 @@ export const crossLanguage: CrossLanguageMap = {
   },
 
   "numbers-1-5": {
-    ru: { relation: "shared", note: "Cognate numbers (еден/один, два, три, четири/четыре, пет/пять) with gender on 1 and 2 like Russian." },
+    ru: { relation: "shared", note: "Russian одно → едно: the numbers are cognates, and 'one' changes with gender, as in Russian." },
     he: { relation: "divergent", note: "Hebrew numbers also have gender, but Macedonian gender on numbers follows the noun naturally - no reversed-gender rule." },
-    bg: { relation: "divergent", note: "Bulgarian един → еден; the rest match. But the Bulgarian count form after numbers (пет хотела, двама студенти) is not used here: пет хотели, два студенти." },
+    bg: { relation: "divergent", note: "Same as Bulgarian едно." },
   },
 
   "noun-plural-basic": {
     ru: { relation: "divergent", note: "Russian plurals change with case; Macedonian has one plural per noun: градови (like Russian города), пива, кафиња." },
     he: { relation: "divergent", note: "Hebrew has -ים/-ות; Macedonian has -и, -ови, -а and -иња depending on the noun: студенти, градови, пива, кафиња." },
-    bg: { relation: "divergent", note: "Bulgarian градове → градови, кафета → кафиња, морета → мориња; and after numbers the ordinary plural is used (пет хотели), not the count form (пет хотела)." },
+    bg: { relation: "divergent", note: "Bulgarian градове → градови, кафета → кафиња, морета → мориња." },
   },
 
   "за-for": {
@@ -500,8 +500,8 @@ export const crossLanguage: CrossLanguageMap = {
 
   "strong-pronouns": {
     ru: { relation: "divergent", note: "Russian always uses full pronoun forms; Macedonian separates short clitics (ме) from long forms (мене) used after prepositions and for emphasis." },
-    he: { relation: "divergent", note: "Hebrew fuses preposition and pronoun (בשבילי, איתך); Macedonian keeps them apart: за мене, со тебе." },
-    bg: { relation: "divergent", note: "Bulgarian мен, теб, него, нея, нас, вас, тях → мене, тебе, него, неа, нас, вас, нив: неа and нив are the ones to relearn." },
+    he: { relation: "divergent", note: "Hebrew fuses preposition and pronoun (בשבילי); Macedonian keeps them apart: за мене." },
+    bg: { relation: "divergent", note: "Bulgarian мен → мене." },
   },
 
   "article-ов-он": {
@@ -595,7 +595,7 @@ export const crossLanguage: CrossLanguageMap = {
 
   "многу": {
     ru: { relation: "shared", note: "Russian много with a final у: многу = a lot / very." },
-    bg: { relation: "false-friend", note: "Bulgarian много → многу, always with у: много добре → многу добро." },
+    bg: { relation: "false-friend", note: "Bulgarian много → многу, always with у: много малко → многу малку." },
   },
 
   "добро": {

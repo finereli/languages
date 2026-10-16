@@ -188,7 +188,7 @@ export const module2: Module = {
           title: "They want: сакаат",
           body:
             "**Сакаат** = they want. The 'they' ending is **-ат**, and it goes onto сака-, so you get two а's in a row: сака + ат = **сакаат**. Say both of them: sa-ka-at.\n\n**Тие сакаат кафе.** - They want coffee.",
-          bg: "Bulgarian искат has one а; Macedonian а-verbs double it in the they-form: сакаат, имаат, зборуваат.",
+          bg: "Bulgarian искат has one а; Macedonian а-verbs double it in the they-form: сакаат.",
           speak: ["сакаат", "Тие сакаат кафе."],
         },
         {
@@ -678,7 +678,7 @@ export const module2: Module = {
           title: "A little: малку",
           body:
             "**Малку** = a little. The honest sentence of every language learner:\n\n**Зборувам малку македонски.** - I speak a little Macedonian.",
-          bg: "Bulgarian малко ends in -о; the Macedonian adverb is малку, with -у. Same for многу.",
+          bg: "Bulgarian малко ends in -о; the Macedonian adverb is малку, with -у.",
           speak: ["малку", "Зборувам малку македонски."],
         },
         {
@@ -951,8 +951,8 @@ export const module2: Module = {
           type: "note",
           title: "Today: денес",
           body: "**Денес** = today.\n\n**Работам денес.** - I'm working today.",
-          he: "Like היום, which is 'the day', денес is built on ден, 'day'.",
-          ru: "Not сегодня. Macedonian денес keeps the word for 'day' - ден - in plain sight.",
+          he: "Like היום, which is 'the day', денес is built on the word for 'day'.",
+          ru: "Not сегодня. Macedonian денес keeps the word for 'day' in plain sight.",
           bg: "Bulgarian днес, Macedonian денес - an extra е.",
           speak: ["денес", "Работам денес."],
         },

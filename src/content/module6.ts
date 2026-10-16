@@ -458,7 +458,7 @@ export const module6: Module = {
           body:
             "New verb: **знам** = I know. It's an е-group verb, like можам and живеам: знам, зна**е**ш, зна**е**, зна**е**ме, зна**е**те, знаат.\n\n**Не знам.** - I don't know. Second most useful sentence in any language.",
           speak: ["Не знам."],
-          ru: "Знам = знаю, same root; the you-form знаеш is Russian знаешь without the soft sign.",
+          ru: "Знам = знаю, same root.",
         },
         {
           type: "exercise",
@@ -799,7 +799,7 @@ export const module6: Module = {
           body:
             "For masculine nouns, two is **два**:\n\n**два студенти** - two students\n**два туристи** - two tourists\n\nThe plural is the -и you've known since Module 1. Два for the consonant words, две for everything else.",
           speak: ["два студенти", "два туристи"],
-          bg: "Bulgarian switches to a special counted form after numbers (два града, два студента); Macedonian just uses the ordinary plural: два студенти, пет хотели.",
+          bg: "Bulgarian switches to a special counted form after numbers (два града, два студента); Macedonian just uses the ordinary plural: два студенти.",
         },
         {
           type: "exercise",
@@ -921,7 +921,7 @@ export const module6: Module = {
           body:
             "**За** = for (and sometimes 'about'). After a preposition, a pronoun puts on its long form. First one:\n\n- **мене** - me (the long form of ме)\n\n**За мене кафе, Ве молам.** - Coffee for me, please.\n\nYou met мене briefly with doubling (Мене ме разбираш?). After за it stands alone.",
           speak: ["За мене кафе, Ве молам."],
-          introduces: ["за-for", "strong-pronouns"],
+          introduces: ["за-for"],
         },
         {
           type: "exercise",
@@ -930,7 +930,8 @@ export const module6: Module = {
           accept: ["кафе за мене, ве молам", "за мене кафе, молам"],
           hint: "За мене + кафе, + Ве молам.",
           after: "За мене up front, кафе and Ве молам doing what they always do.",
-          reviews: ["за-for", "strong-pronouns", "ве молам"],
+          introduces: ["strong-pronouns"],
+          reviews: ["за-for", "ве молам"],
         },
         {
           type: "exercise",
@@ -1027,6 +1028,7 @@ export const module6: Module = {
             "The plural long forms:\n\n- **нас** - us\n- **вас** - you all\n- **нив** - them\n\n**Ова е за нас.** - This is for us.\n**Две кафиња за вас.** - Two coffees for you.",
           speak: ["Ова е за нас.", "Две кафиња за вас."],
           ru: "Нас and вас are identical to Russian; нив is Russian них with the final х turned into в.",
+          bg: "Bulgarian нея, тях → неа, нив: these two are the ones to relearn. Нас and вас are the same.",
         },
         {
           type: "exercise",

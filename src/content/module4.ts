@@ -376,7 +376,7 @@ export const module4: Module = {
           title: "The other side of the verb",
           body: "So far you've been the one doing things - *I* want, *you* speak, *she* lives. Now: what about the person on the receiving end?\n\n**Гледам** = *I see / I watch* (а-group, predictable). To say *who* you see, you add a tiny pronoun - and it goes **in front of** the verb, exactly where се went. The first one:\n\n- **ме** - me\n\n**Ме гледаш.** - You see me.\n\nThe little word leads, even at the start of the sentence. You already do this with се; now the same slot gets more tenants.",
           speak: ["Ме гледаш."],
-          introduces: ["clitic-proclitic", "object-pronoun-sg"],
+          introduces: ["clitic-proclitic"],
         },
         {
           type: "exercise",
@@ -385,6 +385,7 @@ export const module4: Module = {
           accept: ["ти ме гледаш"],
           hint: "me = ме, in front. Then you see = гледаш (а-group, ти-form).",
           after: "Pronoun first, verb second. If you reached for the verb first, that's the English habit - it'll fade.",
+          introduces: ["object-pronoun-sg"],
           reviews: ["гледам", "verb-а-group", "pronoun-drop"],
         },
         {

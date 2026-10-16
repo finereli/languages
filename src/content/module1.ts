@@ -262,7 +262,7 @@ export const module1: Module = {
           body:
             "Macedonian, like English, insists on the little verb 'to be':\n\n**Јас сум студент.** - *I am a student.*\n\n- **јас** = I (say 'yas')\n- **сум** = am\n\nPronoun first, then сум, then what you are. That's the natural order whenever the pronoun is there. And still no word for 'a': just 'I am student'.",
           speak: ["Јас сум студент."],
-          introduces: ["сум-present", "pronoun-subject", "сум-position"],
+          introduces: ["сум-present"],
         },
         {
           type: "exercise",
@@ -271,7 +271,7 @@ export const module1: Module = {
           accept: ["јас сум туристка"],
           hint: "јас сум + the word you learned for 'tourist'.",
           after: "**Јас сум турист.** A woman would usually say **туристка** - but more on that soon.",
-          reviews: ["pronoun-subject", "сум-present"],
+          reviews: ["сум-present"],
         },
         {
           type: "exercise",
@@ -280,7 +280,7 @@ export const module1: Module = {
           accept: ["јас сум журналистка"],
           hint: "Same pattern: јас сум + журналист (remember ж = zh).",
           after: "You matched 'I' to јас and 'am' to сум. Everything else is a word you already had.",
-          reviews: ["pronoun-subject", "сум-present", "cognate-ист"],
+          reviews: ["сум-present", "cognate-ист"],
         },
         {
           type: "note",
@@ -295,7 +295,7 @@ export const module1: Module = {
           prompt: "**I am from Macedonia.**",
           answer: "Јас сум од Македонија",
           hint: "јас сум + од + Македонија.",
-          reviews: ["од-from", "сум-present", "pronoun-subject"],
+          reviews: ["од-from", "сум-present"],
         },
         {
           type: "exercise",
@@ -311,7 +311,7 @@ export const module1: Module = {
           body:
             "Now for 'you are' - talking to one person informally:\n\n**Ти си студент.** - *You are a student.*\n\n- **ти** = you\n- **си** = are\n\nNotice that 'to be' changes form: јас **сум**, but ти **си**. Each person gets its own form, like English 'am' vs. 'are'.",
           speak: ["Ти си студент."],
-          ru: "Ти is Russian ты, and си is the form Russian lost. Keep saying it.",
+          introduces: ["pronoun-subject"],
         },
         {
           type: "exercise",
@@ -579,7 +579,6 @@ export const module1: Module = {
             "Since **сум** can only mean 'I am' and **сме** can only mean 'we are', Macedonians usually drop the pronoun. The verb form tells you who.\n\nWhen the pronoun goes, the description naturally comes first and the verb follows it:\n\n- Јас сум студент → **Студент сум.**\n- Ние сме туристи → **Туристи сме.**\n- Јас сум од Скопје → **Од Скопје сум.**\n\nThat's the rhythm people actually use. Not a law - just how it sounds right.",
           speak: ["Студент сум.", "Туристи сме.", "Од Скопје сум."],
           introduces: ["pronoun-drop"],
-          reviews: ["сум-position"],
         },
         {
           type: "exercise",
@@ -587,7 +586,8 @@ export const module1: Module = {
           answer: "Доктор сум",
           accept: ["докторка сум"],
           hint: "Lead with доктор, then сум.",
-          reviews: ["сум-present", "pronoun-drop", "сум-position", "cognate-ор"],
+          introduces: ["сум-position"],
+          reviews: ["сум-present", "pronoun-drop", "cognate-ор"],
         },
         {
           type: "exercise",
@@ -909,7 +909,7 @@ export const module1: Module = {
           type: "note",
           body:
             "You can now state, deny, and ask - three ways. That's a complete conversational toolkit.\n\nNext module: verbs - where Macedonian gets genuinely fun.",
-          ru: "One false friend to bank early: Macedonian **стол** is a *chair*, not a table. A table is маса.",
+          ru: "One false friend to bank early: Macedonian **стол** is a *chair*, not a table.",
         },
       ],
     },

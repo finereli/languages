@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
 import os from "node:os";
+import { stressMarkings, ruleFromEnd } from "./stress.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ajde-content-"));
@@ -485,6 +486,50 @@ for (const wc of wordConcepts) {
     warnings.push(`word "${wc.id}" (${wc.name}): taught but never appears in any exercise`);
   }
 }
+
+// === Stress markings ===
+// Any stress written into the text (бла-ГО-да-рам, ЗБОрувам, телефо́н) must
+// match the antepenult rule or a stress English Wiktionary marks for that
+// word. Refresh the snapshot with `npm run stress:fetch` after adding words.
+
+const stressSnapshot = JSON.parse(fs.readFileSync(path.join(root, "scripts/stress-wiktionary.json"), "utf8"));
+
+function checkStress(text, where) {
+  for (const m of stressMarkings(text)) {
+    const allowed = new Set([ruleFromEnd(m.syllables), ...(stressSnapshot[m.word]?.fromEnd ?? [])]);
+    if (!allowed.has(m.fromEnd)) {
+      errors.push(
+        `${where}: stress "${m.token}" puts it ${m.fromEnd} syllable(s) from the end; the rule and Wiktionary allow ${[...allowed].join(" or ")}`
+      );
+    }
+  }
+}
+
+function strings(value, out = []) {
+  if (typeof value === "string") out.push(value);
+  else if (Array.isArray(value)) value.forEach((v) => strings(v, out));
+  else if (value && typeof value === "object") Object.values(value).forEach((v) => strings(v, out));
+  return out;
+}
+
+for (const mod of modules) {
+  strings([mod.title, mod.blurb]).forEach((t) => checkStress(t, mod.id));
+  for (const lesson of mod.lessons) {
+    strings([lesson.title, lesson.subtitle]).forEach((t) => checkStress(t, lesson.id));
+    lesson.items.forEach((item, i) => {
+      // Wrong choice options are wrong on purpose (Ма-КЕ-до-ни-ја), and
+      // ru/bg notes quote stress in those languages (водА), so skip both.
+      const { options, correct, ru, bg, ...rest } = item;
+      const texts = strings(rest);
+      if (options) texts.push(options[correct]);
+      texts.forEach((t) => checkStress(t, `${lesson.id}[${i}]`));
+    });
+  }
+}
+for (const [cid, langs] of Object.entries(crossLanguage)) {
+  if (langs.he) strings(langs.he).forEach((t) => checkStress(t, `cross-language ${cid}`));
+}
+checkStress(fs.readFileSync(path.join(root, "docs/macedonian-brief.md"), "utf8"), "docs/macedonian-brief.md");
 
 // === Output ===
 

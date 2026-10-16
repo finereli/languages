@@ -15,6 +15,7 @@ Language Transfer-style Macedonian course for reading/writing. React + Vite fron
 - `npm run dev` - local dev server (reads `.dev.vars` for secrets)
 - `npm run check` - TypeScript type check (both client and worker tsconfigs)
 - `npm test` - validate course content (scripts/validate-content.mjs)
+- `npm run stress:fetch` - refresh scripts/stress-wiktionary.json (Wiktionary stress for every course word) after adding vocabulary. `npm test` checks every written stress marking against the antepenult rule or this snapshot.
 - `./deploy.sh` - build and deploy to macedonian.finereli.com
 - `npm run db:migrate` - apply D1 migrations to remote
 - `npm run db:migrate:local` - apply D1 migrations locally

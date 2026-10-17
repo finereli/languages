@@ -420,3 +420,8 @@ Module 0 is exempt from vocabulary gating; its "exercises" are reading
 8. Keep every lesson at 8+ items and under the density threshold. The
    Bulgarian lessons run 15 to 40 items; match the source lesson's size
    within about 20 percent.
+9. Dry humor is welcome where the available vocabulary allows it: Тоа е
+   банка и тоа е проблем, Сакам да разбирам, но не разбирам, Ја сакам
+   сметката. Нема сметка. An odd sentence is remembered better than a
+   bland one. Never force it, and never explain or point at the joke in
+   `after` - let the sentence carry it.

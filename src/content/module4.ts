@@ -159,7 +159,7 @@ export const module4: Module = {
           body:
             "**Можам** = *I can*. It ends in -м, like every I-form you know. When another action follows, да does its usual job: **Можам да зборувам.** - I can speak.\n\nNew verb, same skeleton. You already know how to use it.",
           speak: ["можам", "Можам да зборувам."],
-          introduces: ["verb-е-group", "можам-conjugation"],
+          introduces: ["verb-е-group"],
           he: "Hebrew יכול changes with gender (יכול / יכולה); можам changes with person, like every verb here - and the person after да changes with it.",
         },
         {
@@ -229,6 +229,7 @@ export const module4: Module = {
           body:
             "Drop the ш and you have the he/she form: **може**. Exactly the move you made with сака and учи - the you-form minus its ш.\n\n**Таа може да зборува.** - She can speak. **Тој не може да работи.** - He can't work.",
           speak: ["може", "Таа може да зборува."],
+          introduces: ["можам-conjugation"],
         },
         {
           type: "exercise",
@@ -362,16 +363,16 @@ export const module4: Module = {
           type: "note",
           title: "Thank you: благодарам",
           body:
-            "When they bring your order, you need one word: **Благодарам!** - thank you. Look at its ending: -м. It's really a verb, 'I thank'. Stress by the rule, third from the end: бла-го-ДА-рам.\n\nВе молам to ask, благодарам to receive - your full cafe toolkit.",
+            "When they bring your order, you need one word: **Благодарам!** - thank you. Look at its ending: -м. It's really a verb, 'I thank'. Stress by the rule, third from the end: бла-**ГО**-да-рам.\n\nВе молам to ask, благодарам to receive - your full cafe toolkit.",
           speak: ["Благодарам!"],
           ru: "Same verb as the Russian formal thank-you (благодар-) - but here it is the everyday 'thanks'.",
-          bg: "Bulgarian благодаря ends in the 1sg -я with final stress; Macedonian благодарам ends in -м like every I-form, and the stress moves back to ДА.",
+          bg: "Bulgarian благодаря ends in the 1sg -я with final stress; Macedonian благодарам ends in -м like every I-form, and the stress moves back to ГО.",
         },
         {
           type: "exercise",
           prompt: "Say **thank you**.",
           answer: "Благодарам",
-          hint: "бла-го-ДА-рам - it ends like an I-form because it is one.",
+          hint: "бла-ГО-да-рам - it ends like an I-form because it is one.",
           after:
             "Благодарам! Everyone in Skopje also says the short, friendly **фала**. Благодарам is safe anywhere; фала is what you'll hear most.",
           speak: "Благодарам!",

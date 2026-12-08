@@ -4,12 +4,12 @@ export const module2: Module = {
   id: "m2",
   title: "2. You already speak some Macedonian",
   blurb:
-    "Steal hundreds of words you already own, get the stress rule as a gift, and build your first real sentences with 'to be'.",
+    "Steal hundreds of words you already own and build your first real sentences with 'to be'.",
   lessons: [
     {
       id: "m2l1",
       title: "Instant Macedonian",
-      subtitle: "International words and where the stress goes",
+      subtitle: "International words you already own",
       items: [
         {
           type: "note",
@@ -51,35 +51,9 @@ export const module2: Module = {
         },
         {
           type: "note",
-          title: "Stress: a rule, not a memory item",
-          body:
-            "Here is a gift. In English you have to *learn* where the stress goes in every word (PHO-to, pho-TO-graph-er). Macedonian has a rule: the stress falls on the **third syllable from the end**. In two-syllable words, that means the first.\n\n- ин-фор-**МА**-ци-ја\n- ор-га-ни-**ЗА**-ци-ја\n- Ма-ке-**ДО**-ни-ја\n- **ХО**-тел, **ДОК**-тор, **ТУ**-рист\n\nTap the chips and listen for it. One more gift: every vowel is pronounced exactly as written - there is no mumbling of unstressed syllables. What you see is what you say.",
-          speak: ["информација", "организација", "Македонија", "хотел", "доктор", "турист"],
-          introduces: ["stress-antepenult"],
-        },
-        {
-          type: "choice",
-          prompt: "Where is the stress in **Македонија**? (Count three syllables back from the end.)",
-          options: ["Ма-ке-ДО-ни-ја", "Ма-КЕ-до-ни-ја", "Ма-ке-до-НИ-ја"],
-          correct: 0,
-          after: "Ма-ке-ДО-ни-ја. Third from the end - the rule did the work.",
-          speak: "Македонија",
-          reviews: ["stress-antepenult"],
-        },
-        {
-          type: "choice",
-          prompt: "**Хотел** has only two syllables. Where does the stress go?",
-          options: ["ХО-тел", "хо-ТЕЛ"],
-          correct: 0,
-          after: "ХО-тел, not the English ho-TEL. Two syllables: stress the first.",
-          speak: "хотел",
-          reviews: ["stress-antepenult"],
-        },
-        {
-          type: "note",
           title: "People words: турист and журналист",
           body:
-            "Professions and 'people' words carry over too. Let's start with two:\n\n- tourist → **турист**\n- journalist → **журналист**\n\nNotice ж in журналист - it's the *s* in 'plea**s**ure' (type **zh**). And the stress? ТУ-рист, ЖУР-на-лист - the rule again.",
+            "Professions and 'people' words carry over too. Let's start with two:\n\n- tourist → **турист**\n- journalist → **журналист**\n\nNotice ж in журналист - it's the *s* in 'plea**s**ure' (type **zh**).",
           speak: ["турист", "журналист"],
           introduces: ["cognate-ист"],
         },
@@ -132,14 +106,13 @@ export const module2: Module = {
           prompt: "And **director**?",
           answer: "директор",
           hint: "direct- + -ор.",
-          after: "ДИ-рек-тор. Third syllable from the end, as always.",
-          reviews: ["cyrillic-typing", "cognate-ор", "stress-antepenult"],
+          reviews: ["cyrillic-typing", "cognate-ор"],
         },
         {
           type: "note",
           title: "One more: студент",
           body:
-            "And one more people word:\n\n- student → **студент**\n\nSTU-dent. Two syllables, first one stressed.",
+            "And one more people word:\n\n- student → **студент**",
           speak: ["студент"],
         },
         {
@@ -163,8 +136,8 @@ export const module2: Module = {
           prompt: "Write **restaurant**.",
           answer: "ресторан",
           hint: "р=r, not 'п'. Think 'restoran' - and stop at н.",
-          after: "Ресторан - no т at the end. And the stress? Ре-сто-РАН... no: РЕС-то-ран, three from the end.",
-          reviews: ["cyrillic-typing", "stress-antepenult"],
+          after: "Ресторан - no т at the end.",
+          reviews: ["cyrillic-typing"],
         },
         {
           type: "exercise",
@@ -185,7 +158,6 @@ export const module2: Module = {
           prompt: "Write **telephone**.",
           answer: "телефон",
           hint: "т-е-л-е-ф-о-н.",
-          after: "Те-ЛЕ-фон. This is one of the few recent loanwords that keeps its foreign stress - listen to the chip and don't worry about it.",
           reviews: ["cyrillic-typing"],
         },
         {
@@ -210,8 +182,7 @@ export const module2: Module = {
           prompt: "Write **coffee** (or café).",
           answer: "кафе",
           hint: "к-а-ф-е.",
-          after: "КА-фе - stress on the first syllable. Not the French ca-FE.",
-          reviews: ["cyrillic-typing", "stress-antepenult"],
+          reviews: ["cyrillic-typing"],
         },
         {
           type: "exercise",
@@ -224,7 +195,7 @@ export const module2: Module = {
           type: "note",
           title: "More freebies: проблем and станица",
           body:
-            "Two more:\n\n- problem → **проблем**\n- station → **станица** (bus or train)\n\nПро-БЛЕМ? No - PRO-blem, two syllables, first one stressed. And станица is the rebel from earlier: the -tion word that didn't take -ција.",
+            "Two more:\n\n- problem → **проблем**\n- station → **станица** (bus or train)\n\nСтаница is the rebel from earlier: the -tion word that didn't take -ција.",
           speak: ["проблем", "станица"],
         },
         {
@@ -239,8 +210,8 @@ export const module2: Module = {
           prompt: "Write **station**.",
           answer: "станица",
           hint: "стани- + -ца. No ј in this one.",
-          after: "Станица. СТА-ни-ца, third from the end. The one -tion word that ignores the -ција pattern - now it's yours.",
-          reviews: ["cyrillic-typing", "stress-antepenult"],
+          after: "Станица. The one -tion word that ignores the -ција pattern - now it's yours.",
+          reviews: ["cyrillic-typing"],
         },
         {
           type: "note",
@@ -276,7 +247,7 @@ export const module2: Module = {
           type: "note",
           title: "What just happened",
           body:
-            "In one lesson you collected a few hundred words (every -tion, -ist, -or word you know is now suspect - try it in Macedonian first, you'll usually be right), and you got the stress rule for free: third syllable from the end, first in two-syllable words.\n\nNext: your first real sentences.",
+            "In one lesson you collected a few hundred words (every -tion, -ist, -or word you know is now suspect - try it in Macedonian first, you'll usually be right).\n\nNext: your first real sentences.",
         },
       ],
     },
@@ -291,7 +262,7 @@ export const module2: Module = {
           body:
             "Macedonian, like English, insists on the little verb 'to be':\n\n**Јас сум студент.** - *I am a student.*\n\n- **јас** = I (say 'yas')\n- **сум** = am\n\nPronoun first, then сум, then what you are. That's the natural order whenever the pronoun is there. And still no word for 'a': just 'I am student'.",
           speak: ["Јас сум студент."],
-          introduces: ["сум-present", "pronoun-subject", "сум-position"],
+          introduces: ["сум-present"],
         },
         {
           type: "exercise",
@@ -300,7 +271,7 @@ export const module2: Module = {
           accept: ["јас сум туристка"],
           hint: "јас сум + the word you learned for 'tourist'.",
           after: "**Јас сум турист.** A woman would usually say **туристка** - but more on that soon.",
-          reviews: ["pronoun-subject", "сум-present"],
+          reviews: ["сум-present"],
         },
         {
           type: "exercise",
@@ -309,7 +280,7 @@ export const module2: Module = {
           accept: ["јас сум журналистка"],
           hint: "Same pattern: јас сум + журналист (remember ж = zh).",
           after: "You matched 'I' to јас and 'am' to сум. Everything else is a word you already had.",
-          reviews: ["pronoun-subject", "сум-present", "cognate-ист"],
+          reviews: ["сум-present", "cognate-ист"],
         },
         {
           type: "note",
@@ -324,7 +295,7 @@ export const module2: Module = {
           prompt: "**I am from Macedonia.**",
           answer: "Јас сум од Македонија",
           hint: "јас сум + од + Македонија.",
-          reviews: ["од-from", "сум-present", "pronoun-subject"],
+          reviews: ["од-from", "сум-present"],
         },
         {
           type: "exercise",
@@ -340,7 +311,7 @@ export const module2: Module = {
           body:
             "Now for 'you are' - talking to one person informally:\n\n**Ти си студент.** - *You are a student.*\n\n- **ти** = you\n- **си** = are\n\nNotice that 'to be' changes form: јас **сум**, but ти **си**. Each person gets its own form, like English 'am' vs. 'are'.",
           speak: ["Ти си студент."],
-          ru: "Ти is Russian ты, and си is the form Russian lost. Keep saying it.",
+          introduces: ["pronoun-subject"],
         },
         {
           type: "exercise",
@@ -634,7 +605,6 @@ export const module2: Module = {
             "Since **сум** can only mean 'I am' and **сме** can only mean 'we are', Macedonians usually drop the pronoun. The verb form tells you who.\n\nWhen the pronoun goes, the description naturally comes first and the verb follows it:\n\n- Јас сум студент → **Студент сум.**\n- Ние сме туристи → **Туристи сме.**\n- Јас сум од Скопје → **Од Скопје сум.**\n\nThat's the rhythm people actually use. Not a law - just how it sounds right.",
           speak: ["Студент сум.", "Туристи сме.", "Од Скопје сум."],
           introduces: ["pronoun-drop"],
-          reviews: ["сум-position"],
         },
         {
           type: "exercise",
@@ -642,7 +612,8 @@ export const module2: Module = {
           answer: "Доктор сум",
           accept: ["докторка сум"],
           hint: "Lead with доктор, then сум.",
-          reviews: ["сум-present", "pronoun-drop", "сум-position", "cognate-ор"],
+          introduces: ["сум-position"],
+          reviews: ["сум-present", "pronoun-drop", "cognate-ор"],
         },
         {
           type: "exercise",
@@ -964,7 +935,7 @@ export const module2: Module = {
           type: "note",
           body:
             "You can now state, deny, and ask - three ways. That's a complete conversational toolkit.\n\nNext module: verbs - where Macedonian gets genuinely fun.",
-          ru: "One false friend to bank early: Macedonian **стол** is a *chair*, not a table. A table is маса.",
+          ru: "One false friend to bank early: Macedonian **стол** is a *chair*, not a table.",
         },
       ],
     },

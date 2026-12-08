@@ -188,7 +188,7 @@ export const module3: Module = {
           title: "They want: сакаат",
           body:
             "**Сакаат** = they want. The 'they' ending is **-ат**, and it goes onto сака-, so you get two а's in a row: сака + ат = **сакаат**. Say both of them: sa-ka-at.\n\n**Тие сакаат кафе.** - They want coffee.",
-          bg: "Bulgarian искат has one а; Macedonian а-verbs double it in the they-form: сакаат, имаат, зборуваат.",
+          bg: "Bulgarian искат has one а; Macedonian а-verbs double it in the they-form: сакаат.",
           speak: ["сакаат", "Тие сакаат кафе."],
         },
         {
@@ -522,9 +522,8 @@ export const module3: Module = {
           type: "note",
           title: "You speak: зборуваш",
           body:
-            "**Зборуваш** = you speak. The -аш of сакаш, on a longer stem.\n\nOne thing to hear: the stress moves. Зборувам is stressed ZBO-ru-vam, but зборуваме is zbo-RU-va-me - the stress stays three syllables from the end, exactly as the rule from module 1 says.",
-          speak: ["зборуваш", "зборуваме", "Дали зборуваш македонски?"],
-          reviews: ["stress-antepenult"],
+            "**Зборуваш** = you speak. The -аш of сакаш, on a longer stem.",
+          speak: ["зборуваш", "Дали зборуваш македонски?"],
         },
         {
           type: "exercise",
@@ -534,6 +533,23 @@ export const module3: Module = {
           hint: "дали + зборуваш + македонски?",
           after: "The single most useful question for a learner, and you built it from parts you already had.",
           reviews: ["дали-question", "verb-а-group", "македонски", "pronoun-drop"],
+        },
+        {
+          type: "note",
+          title: "Stress: a rule for Macedonian words",
+          body:
+            "Now that you own a few verbs, here's a gift. In English you learn where the stress goes word by word (PHO-to, pho-TO-graph-er). Macedonian's own words follow a rule: the stress falls on the **third syllable from the end**, and on the first in two-syllable words.\n\n- **СА**-кам, **СА**-ка-ме\n- **ЗБО**-ру-вам, збо-**РУ**-ва-ме\n\nWatch the stress move as the word grows: it always stays three from the end. And every vowel is said as written, stressed or not. What you see is what you say.\n\nBorrowed words play by looser rules. International words like телефон, ресторан and студент often keep the stress of the language they came from, so you'll hear телефон both as **ТЕ**-ле-фон and те-ле-**ФОН**. For those, listen to the speaker chip.",
+          speak: ["сакам", "сакаме", "зборувам", "зборуваме", "телефон"],
+          introduces: ["stress-antepenult"],
+        },
+        {
+          type: "choice",
+          prompt: "Where is the stress in **зборуваш**? (Count three syllables back from the end.)",
+          options: ["ЗБО-ру-ваш", "збо-РУ-ваш", "збо-ру-ВАШ"],
+          correct: 0,
+          after: "ЗБО-ру-ваш. Three syllables, so the first - the rule did the work.",
+          speak: "зборуваш",
+          reviews: ["stress-antepenult"],
         },
         {
           type: "exercise",
@@ -662,7 +678,7 @@ export const module3: Module = {
           title: "A little: малку",
           body:
             "**Малку** = a little. The honest sentence of every language learner:\n\n**Зборувам малку македонски.** - I speak a little Macedonian.",
-          bg: "Bulgarian малко ends in -о; the Macedonian adverb is малку, with -у. Same for многу.",
+          bg: "Bulgarian малко ends in -о; the Macedonian adverb is малку, with -у.",
           speak: ["малку", "Зборувам малку македонски."],
         },
         {
@@ -935,8 +951,8 @@ export const module3: Module = {
           type: "note",
           title: "Today: денес",
           body: "**Денес** = today.\n\n**Работам денес.** - I'm working today.",
-          he: "Like היום, which is 'the day', денес is built on ден, 'day'.",
-          ru: "Not сегодня. Macedonian денес keeps the word for 'day' - ден - in plain sight.",
+          he: "Like היום, which is 'the day', денес is built on the word for 'day'.",
+          ru: "Not сегодня. Macedonian денес keeps the word for 'day' in plain sight.",
           bg: "Bulgarian днес, Macedonian денес - an extra е.",
           speak: ["денес", "Работам денес."],
         },

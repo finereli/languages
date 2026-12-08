@@ -38,7 +38,7 @@ export const concepts: Concept[] = [
   { id: "ќ-ѓ-letters", kind: "pattern", name: "The soft letters ќ and ѓ", requires: ["cyrillic-reading"], frequency: 4, complexity: 2 },
   { id: "ѕ-џ-letters", kind: "pattern", name: "The letters ѕ (dz) and џ (j)", requires: ["cyrillic-reading"], frequency: 3, complexity: 1 },
 
-  // === Module 1: Cognates, stress, to-be, negation, questions ===
+  // === Module 1: Cognates, to-be, negation, questions (stress-antepenult is introduced in m3l3) ===
   { id: "cognate-ција", kind: "pattern", name: "-tion → -ција cognate pattern", requires: ["cyrillic-typing"], frequency: 4, complexity: 1 },
   { id: "cognate-ист", kind: "pattern", name: "-ist → -ист cognate pattern", requires: ["cyrillic-typing"], frequency: 3, complexity: 1 },
   { id: "cognate-ор", kind: "pattern", name: "-or → -ор cognate pattern", requires: ["cyrillic-typing"], frequency: 3, complexity: 1 },

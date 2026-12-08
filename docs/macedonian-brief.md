@@ -37,16 +37,24 @@ Gone from Bulgarian: ъ щ ь ю я й. New: ѓ ќ ѕ џ љ њ ј.
 Module 0 therefore needs one more lesson than the Bulgarian course: the
 four truly Macedonian letters ќ ѓ ѕ џ get their own lesson (m0l5).
 
-### Stress: a rule, not a per-word memory item
+### Stress: a rule for native words, looser for loanwords
 
-Macedonian stress falls on the third syllable from the end (the
-antepenult); in two-syllable words on the first. МАма, ТАКси, СТУдент,
-ТУрист, ХОтел, ДОКтор, инфорМАција, ситуАција, оргаНИзација, МакеДОнија,
-СКОпје, зБОрувам → збоРУвам? No: збо-ру-вам, three syllables, so ЗБОрувам.
-Multi-syllable verbs follow the rule too: РАЗбирам, зборУваме → збо-ру-ва-ме
-→ збоРУваме. Some recent loanwords keep foreign stress (литераТУра is
-fine by rule, but канДИдат, теЛЕфон are penultimate). Teach the rule in
-m1l1 as a gift: unlike English, you can predict it. Don't drill exceptions.
+Macedonian stress in native words falls on the third syllable from the
+end (the antepenult); in two-syllable words on the first. СА-кам,
+СА-ка-ме, ЗБО-ру-вам, збо-РУ-ва-ме, бла-ГО-да-рам, ВРЕ-ме, СКОП-је.
+The stress moves as the word grows, always staying three from the end.
+
+International loanwords are the big exception class, and many keep
+their source stress: English Wiktionary (which has native-speaker audio
+for many entries) gives телефо́н, рестора́н, студе́нт, тури́ст,
+журнали́ст, дире́ктор, профе́сор, компју́тер, универзите́т,
+температу́ра, литерату́ра, with both хо́тел and хоте́л. In practice both
+the rule form and the foreign form are heard (Azure TTS says ТЕлефон,
+speakers in Skopje say телеФОН). So never use cognates to demonstrate
+the rule, and never assert a specific stress on a loanword. The rule is
+introduced in m2l3, once the learner owns native verbs (сакам,
+зборувам), with one paragraph saying loanwords play by looser rules and
+pointing at the speaker chip. Don't drill exceptions.
 
 There is no vowel reduction. Every vowel is pronounced as written. The
 Bulgarian concepts `stress` (free) and `vowel-reduction` are replaced by
@@ -291,7 +299,8 @@ Module 0 is exempt from vocabulary gating; its "exercises" are reading
 ### Module 1: You already speak some Macedonian (5 lessons)
 
 - **m1l1 Instant Macedonian**: cognates -ција, -ист, -ор; direct
-  transfers; the stress rule (`stress-antepenult`). Words introduced:
+  transfers. No stress teaching here (loanwords are the exception
+  class; the rule waits for m2l3). Words introduced:
   чај, банка, кафе, турист, журналист, доктор, студент, телефон,
   ресторан, хотел, проблем. Function: и (and).
 - **m1l2 I am: јас сум**: сум; ти си; тој е / таа е / тоа е one at a
@@ -411,3 +420,8 @@ Module 0 is exempt from vocabulary gating; its "exercises" are reading
 8. Keep every lesson at 8+ items and under the density threshold. The
    Bulgarian lessons run 15 to 40 items; match the source lesson's size
    within about 20 percent.
+9. Dry humor is welcome where the available vocabulary allows it: Тоа е
+   банка и тоа е проблем, Сакам да разбирам, но не разбирам, Ја сакам
+   сметката. Нема сметка. An odd sentence is remembered better than a
+   bland one. Never force it, and never explain or point at the joke in
+   `after` - let the sentence carry it.

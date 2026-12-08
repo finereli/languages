@@ -3,3 +3,4 @@ export type { Concept, WordConcept, FunctionWordConcept, GrammarConcept } from "
 export { cognates, cognateForms } from "./cognates";
 export { crossLanguage } from "./cross-language";
 export type { Relation, LangParallel, CrossLanguageMap } from "./cross-language";
+export { langNotes, itemOwnText, cyrillicWords, NOTE_LOCALES } from "./lang-notes";

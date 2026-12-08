@@ -22,8 +22,9 @@ Language Transfer-style Macedonian course for reading/writing. React + Vite fron
 
 ## Project structure
 
-- `src/app/` - React frontend (pages, components, store, API client)
-- `src/worker/` - Hono worker (auth, TTS proxy, progress API)
+- `../../kit/src/app/` - React frontend (shared kit)
+- `../../kit/src/worker/` - Hono worker (shared kit)
+- `src/language.ts`, `src/course.tsx` - language rules and branding for the kit
 - `src/content/` - course content (8 modules, 36 lessons)
 - `migrations/` - D1 SQL migrations
 - `public/` - PWA manifest, icons, service worker
@@ -47,8 +48,16 @@ Set via `wrangler secret put <NAME>`:
 
 Most bugs reported against one lesson item are a shared component or a
 content pattern reused across many items, not a one-off. Before calling a
-fix done, check whether it's a component bug (fix once in `src/app/`, it's
+fix done, check whether it's a component bug (fix once in `../../kit/src/app/`, it's
 already fixed everywhere that component renders) or a content bug (search
 `src/content/` for the same shape - same wrong field, same phrasing
 pattern, same missing tag - and fix every instance, not just the reported
 one). Don't ship a fix that only covers the exact item the user hit.
+
+## Monorepo
+
+This course now lives in the languages monorepo. The React app, the worker
+and the validator are in `../../kit`; this directory holds content,
+`src/language.ts`, `src/course.tsx`, wrangler config and migrations. The
+paid features (Stripe, paywall, unlock page) are gone. Kit changes affect
+every course: run `npm run check` and `npm test` from the repo root.

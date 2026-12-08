@@ -438,7 +438,7 @@ function ExerciseView({
       {phase.kind === "solved" && (
         <div className={`verdict ${phase.result === "correct" ? "verdict-correct" : "verdict-almost"}`}>
           <div className="verdict-line">
-            {phase.result === "correct" ? `${course.phrases.correct} Correct.` : "Almost — compare:"}
+            {phase.result === "correct" ? `${course.phrases.correct} Correct.` : "Almost. Compare:"}
           </div>
           <div className="answer-reveal">
             <span className="answer-target">{item.answer}</span>

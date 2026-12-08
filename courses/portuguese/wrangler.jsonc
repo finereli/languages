@@ -1,0 +1,34 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "bora-portuguese",
+  "main": "../../kit/src/worker/index.ts",
+  "compatibility_date": "2025-05-05",
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bora-db",
+      // Not created yet: `npx wrangler d1 create bora-db`, then paste its id here.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Not created yet: a Google OAuth client for portuguese.finereli.com.
+    "GOOGLE_CLIENT_ID": "",
+    "APP_ID": "bora",
+    "TTS_PROVIDER": "azure",
+    "TTS_VOICE": "pt-PT-RaquelNeural",
+    "TTS_LOCALE": "pt-PT",
+    "AZURE_SPEECH_REGION": "eastus",
+    // Fallback provider (TTS_PROVIDER=openai) settings.
+    "TTS_MODEL": "gpt-4o-mini-tts",
+    "TTS_INSTRUCTIONS": "Speak in clear, natural European Portuguese, as spoken in Portugal, never Brazilian Portuguese. Speak slightly slower than normal, enunciating clearly for a language learner, but keep the natural reduced vowels."
+  },
+  "observability": { "enabled": true }
+}

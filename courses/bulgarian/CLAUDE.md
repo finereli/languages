@@ -21,8 +21,9 @@ Language Transfer-style Bulgarian course for reading/writing. React + Vite front
 
 ## Project structure
 
-- `src/app/` - React frontend (pages, components, store, API client)
-- `src/worker/` - Hono worker (auth, TTS proxy, progress API)
+- `../../kit/src/app/` - React frontend (shared kit)
+- `../../kit/src/worker/` - Hono worker (shared kit)
+- `src/language.ts`, `src/course.tsx` - language rules and branding for the kit
 - `src/content/` - course content (8 modules, 34 lessons, 555 items)
 - `migrations/` - D1 SQL migrations
 - `public/` - PWA manifest, icons, service worker
@@ -39,3 +40,11 @@ Set via `wrangler secret put <NAME>`:
 ## Local dev
 
 `.dev.vars` has all secrets for local dev. `DEV_LOGIN=1` enables a password-less login button at `/api/auth/dev`. Google OAuth also works locally (localhost:8787 is in the allowed redirect URIs).
+
+## Monorepo
+
+This course now lives in the languages monorepo. The React app, the worker
+and the validator are in `../../kit`; this directory holds content,
+`src/language.ts`, `src/course.tsx`, wrangler config and migrations. The
+paid features (Stripe, paywall, unlock page) are gone. Kit changes affect
+every course: run `npm run check` and `npm test` from the repo root.

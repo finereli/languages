@@ -33,8 +33,8 @@ Every field is documented in `src/course.ts` and `src/content/types.ts`.
 3. Write `src/content/concepts.ts` from the brief, then `language.ts` and
    `course.tsx`.
 4. Set `APP_ID`, the TTS voice and the domain in `wrangler.jsonc` and
-   `deploy.sh`, create a D1 database and a Google OAuth client, and set the
-   secrets (see a course's CLAUDE.md).
+   `deploy.sh`, create a D1 database, and set the secrets (see a course's
+   CLAUDE.md). Sign-in needs no setup: it goes through login.finereli.com.
 5. Write module 1, run `npm test` and `npm run dev`, and try it before
    writing the rest.
 

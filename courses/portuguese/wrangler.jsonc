@@ -18,8 +18,6 @@
     }
   ],
   "vars": {
-    // Not created yet: a Google OAuth client for portuguese.finereli.com.
-    "GOOGLE_CLIENT_ID": "",
     "APP_ID": "bora",
     "TTS_PROVIDER": "azure",
     "TTS_VOICE": "pt-PT-RaquelNeural",

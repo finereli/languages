@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import type { AppContext, Env } from "./types";
+import { verifyLoginToken } from "./finereli-login";
 import {
   SESSION_TTL_SECONDS,
   sessionCookieName,
@@ -9,19 +10,12 @@ import {
   verifySession,
 } from "./session";
 
-const stateCookie = (env: Env) => `${env.APP_ID}_oauth_state`;
+const stateCookie = (env: Env) => `${env.APP_ID}_login_state`;
 
 function randomHex(bytes: number): string {
   const buf = new Uint8Array(bytes);
   crypto.getRandomValues(buf);
   return [...buf].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-function decodeJwtPayload(jwt: string): Record<string, unknown> {
-  const body = jwt.split(".")[1];
-  const padded = body.replace(/-/g, "+").replace(/_/g, "/");
-  const json = atob(padded + "=".repeat((4 - (padded.length % 4)) % 4));
-  return JSON.parse(json);
 }
 
 // Three cases, in order:
@@ -107,63 +101,56 @@ async function issueSession(
 
 export const authRoutes = new Hono<AppContext>();
 
+// Sign-in goes through login.finereli.com, the shared Google sign-in for
+// every finereli app, so a course needs no Google client of its own. Its
+// token's sub is the Google account id, the same value google_sub has always
+// held, so accounts made with a course's own Google client carry over.
+//
+// /login sends the browser there with a one-time nonce in the return URL
+// (and in a cookie), so a forged callback with someone else's code fails.
+// /callback redeems the code server to server, checks the token against the
+// service's public keys and this course's origin, then issues the course's
+// own session cookie exactly as before.
+const loginOrigin = (env: Env) => env.LOGIN_ORIGIN || "https://login.finereli.com";
+
 authRoutes.get("/login", (c) => {
-  if (!c.env.GOOGLE_CLIENT_ID) {
-    return c.text("Google OAuth is not configured (GOOGLE_CLIENT_ID is empty).", 500);
-  }
   const origin = new URL(c.req.url).origin;
-  const state = randomHex(16);
-  const params = new URLSearchParams({
-    client_id: c.env.GOOGLE_CLIENT_ID,
-    redirect_uri: `${origin}/api/auth/callback`,
-    response_type: "code",
-    scope: "openid email profile",
-    state,
-    prompt: "select_account",
-  });
+  const nonce = randomHex(16);
+  const start = new URL("/start", loginOrigin(c.env));
+  start.searchParams.set("return", `${origin}/api/auth/callback?s=${nonce}`);
+  start.searchParams.set("prompt", "select_account");
   c.header(
     "Set-Cookie",
-    `${stateCookie(c.env)}=${state}; Path=/api/auth; HttpOnly; SameSite=Lax; Max-Age=600${
+    `${stateCookie(c.env)}=${nonce}; Path=/api/auth; HttpOnly; SameSite=Lax; Max-Age=600${
       origin.startsWith("https") ? "; Secure" : ""
     }`
   );
-  return c.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`);
+  return c.redirect(start.toString());
 });
 
 authRoutes.get("/callback", async (c) => {
   const url = new URL(c.req.url);
-  const code = url.searchParams.get("code");
-  const state = url.searchParams.get("state");
-  const expectedState = readCookie(c.req.header("Cookie"), stateCookie(c.env));
-  if (!code || !state || !expectedState || state !== expectedState) {
-    return c.text("OAuth state mismatch. Please try signing in again.", 400);
+  const code = url.searchParams.get("finereli_code");
+  const nonce = url.searchParams.get("s");
+  const expected = readCookie(c.req.header("Cookie"), stateCookie(c.env));
+  if (!nonce || !expected || nonce !== expected) {
+    return c.text("Sign-in expired. Please try again.", 400);
   }
+  if (!code) return c.redirect("/"); // cancelled at the login service
 
-  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+  const res = await fetch(`${loginOrigin(c.env)}/exchange`, {
     method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      code,
-      client_id: c.env.GOOGLE_CLIENT_ID,
-      client_secret: c.env.GOOGLE_CLIENT_SECRET,
-      redirect_uri: `${url.origin}/api/auth/callback`,
-      grant_type: "authorization_code",
-    }),
-  });
-  if (!tokenRes.ok) {
-    return c.text(`Failed to exchange OAuth code (${tokenRes.status}).`, 502);
-  }
-  const tokenData = (await tokenRes.json()) as { id_token?: string };
-  if (!tokenData.id_token) return c.text("Google did not return an id_token.", 502);
-
-  // The id_token comes directly from Google over TLS in a server-to-server
-  // exchange, so decoding without signature verification is safe here.
-  const claims = decodeJwtPayload(tokenData.id_token);
-  const sub = String(claims.sub ?? "");
-  const email = String(claims.email ?? "");
-  if (!sub || !email) return c.text("Google token missing sub/email.", 502);
-  const name = String(claims.name ?? email);
-  const picture = String(claims.picture ?? "");
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code }),
+  }).catch(() => null);
+  const body = res?.ok ? ((await res.json()) as { token?: string }) : null;
+  const claims = body?.token
+    ? await verifyLoginToken(body.token, { audience: url.origin, issuer: loginOrigin(c.env) })
+    : null;
+  if (!claims?.sub) return c.text("Sign-in was not accepted. Please try again.", 502);
+  const { sub, email = "" } = claims;
+  const name = claims.name || email;
+  const picture = claims.picture || "";
 
   // If this browser already holds a guest session, graduate it into the
   // real account instead of starting a second one, so anything done as a
@@ -172,11 +159,7 @@ authRoutes.get("/callback", async (c) => {
   const uid = await upsertUser(c.env, sub, email, name, picture, guestUid);
   const cookie = await issueSession(c, uid, email, name, picture);
   c.header("Set-Cookie", cookie, { append: true });
-  c.header(
-    "Set-Cookie",
-    `${stateCookie(c.env)}=; Path=/api/auth; HttpOnly; Max-Age=0`,
-    { append: true }
-  );
+  c.header("Set-Cookie", `${stateCookie(c.env)}=; Path=/api/auth; HttpOnly; Max-Age=0`, { append: true });
   return c.redirect("/");
 });
 

@@ -18,7 +18,6 @@
     }
   ],
   "vars": {
-    "GOOGLE_CLIENT_ID": "92699591778-bv9a5ddup0trinihi3bgaahlv07aol1e.apps.googleusercontent.com",
     "APP_ID": "ajde",
     "TTS_PROVIDER": "azure",
     "TTS_VOICE": "mk-MK-MarijaNeural",

@@ -19,7 +19,7 @@ app.route("/api/auth", authRoutes);
 
 app.get("/api/config", (c) =>
   c.json({
-    googleConfigured: Boolean(c.env.GOOGLE_CLIENT_ID),
+    googleConfigured: true, // login.finereli.com needs no per-course setup
     devLogin: c.env.DEV_LOGIN === "1",
   })
 );

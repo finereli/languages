@@ -25,13 +25,12 @@ those missing modules.
 - `./deploy.sh` - build and deploy to portuguese.finereli.com
 - `npm run db:migrate` / `npm run db:migrate:local` - D1 migrations
 
-## Before the first deploy
+## Setup
 
-- `npx wrangler d1 create bora-db` and put its id in `wrangler.jsonc`.
-- Create a Google OAuth client for portuguese.finereli.com and put its
-  client ID in `wrangler.jsonc`.
-- `wrangler secret put` for `SESSION_SECRET`, `GOOGLE_CLIENT_SECRET` and
-  `AZURE_SPEECH_KEY` (TTS voice pt-PT-RaquelNeural, region eastus).
+Live at portuguese.finereli.com: worker bora-portuguese, D1 bora-db.
+Sign-in goes through login.finereli.com, so there is no Google client.
+Secrets: `SESSION_SECRET` (set) and `AZURE_SPEECH_KEY` (TTS voice
+pt-PT-RaquelNeural, region eastus; needed for audio).
 
 ## Standing order: fix the pattern, not the instance
 

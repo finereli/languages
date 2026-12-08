@@ -1,8 +1,9 @@
 export interface Env {
   DB: D1Database;
   ASSETS: Fetcher;
-  GOOGLE_CLIENT_ID: string;
-  GOOGLE_CLIENT_SECRET: string;
+  // Shared sign-in service; defaults to https://login.finereli.com. A test
+  // stand-in is the only reason to change it.
+  LOGIN_ORIGIN?: string;
   OPENAI_API_KEY?: string;
   SESSION_SECRET: string;
   // Short stable id for the course ("hayde", "ajde", "bora"): prefixes the
@@ -22,11 +23,6 @@ export interface Env {
   AZURE_SPEECH_REGION?: string;
   // Set to "1" (e.g. in .dev.vars) to enable password-less local login at /api/auth/dev
   DEV_LOGIN?: string;
-  // Paywall: one-time unlock of modules 3-8 via Stripe Checkout.
-  STRIPE_SECRET_KEY?: string;
-  STRIPE_WEBHOOK_SECRET?: string;
-  // Comma-separated emails that get the Testing panel in Settings.
-  TESTER_EMAILS?: string;
 }
 
 export interface SessionPayload {

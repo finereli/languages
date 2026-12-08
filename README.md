@@ -26,8 +26,8 @@ course. It's also audio only, and I needed to read signs, menus and
 messages from the landlord.
 
 So on our first week in Bulgaria I built one. I read Mihalis Eleftheriou's
-guidebook to the thinking method, turned its principles into rules for
-writing lessons, and wrote a course with Claude Code. It runs on Cloudflare
+[guidebook to the Thinking Method](https://www.languagetransfer.org/guidebook),
+turned its principles into rules for writing lessons, and wrote a course with Claude Code. It runs on Cloudflare
 and costs almost nothing to host.
 
 The first version went wrong in an instructive way. After three modules I
@@ -55,6 +55,26 @@ this repository, with a shared kit for building the next one.
 
 I don't speak any of these languages well yet. That's the point. I learn
 from the course, and when a lesson doesn't work for me, I fix the course.
+
+## Credit
+
+The way these courses teach comes from Mihalis Eleftheriou, who created
+[Language Transfer](https://www.languagetransfer.org/) and the Thinking
+Method. His courses are free, and so is
+[The Thinking Method Guidebook](https://www.languagetransfer.org/guidebook),
+his book for people who want to write courses of their own. If you like how
+these apps teach, his audio courses are where it comes from.
+
+The core idea is his: you learn a language by working each sentence out
+from a few rules you understand, not by memorizing phrases, and the course
+does its job by never asking you to hold more than one new thought at a
+time. Two parts are mine. One is the adaptation to reading and writing:
+teaching notes in place of a teacher's voice, typed answers graded
+generously, Latin-to-Cyrillic typing, and the hear-it-type-it exercises.
+The other is the concept graph: every lesson declares what it introduces
+and what it depends on, and a checker enforces that order, so a model can
+write a course and the checker catches it when the course gets ahead of the
+learner.
 
 ## How the courses teach
 

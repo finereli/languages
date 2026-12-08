@@ -1,7 +1,7 @@
 # Course Writing Principles
 
 Extracted from the Language Transfer Thinking Method Guidebook by
-Mihalis Eleftheriou (`docs/thinking-method-guidebook.pdf`), adapted for
+Mihalis Eleftheriou (free at https://www.languagetransfer.org/guidebook), adapted for
 this text-based Macedonian course. Use these when writing or reviewing
 any lesson content.
 

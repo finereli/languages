@@ -33,8 +33,8 @@ Installable as a PWA with offline support for already-heard audio.
 
 The course follows the Language Transfer approach: guide the student to
 *think through* the language rather than memorize phrases. See
-[docs/thinking-method-guidebook.pdf](docs/thinking-method-guidebook.pdf)
-for the full methodology (free guidebook by Mihalis Eleftheriou).
+[the Thinking Method Guidebook](https://www.languagetransfer.org/guidebook)
+by Mihalis Eleftheriou for the full methodology. It's free.
 
 ## Editing the course
 

@@ -1,29 +1,96 @@
 # Languages
 
-Language Transfer-style courses for reading, writing and listening, each one a
-separate PWA on its own domain, all built from one shared kit.
+Three language courses, built one country at a time.
 
-| Course | App | Domain | Status |
+| Course | App | Where I built it | Live at |
 | --- | --- | --- | --- |
-| Bulgarian | Хайде! | bulgarian.finereli.com | live, 8 modules |
-| Macedonian | Ајде! | macedonian.finereli.com | live, 8 modules |
-| European Portuguese | Bora! | portuguese.finereli.com | module 1 pilot, not deployed |
+| Bulgarian | Хайде! | Bansko, Bulgaria, summer 2026 | [bulgarian.finereli.com](https://bulgarian.finereli.com) |
+| Macedonian | Ајде! | Ohrid, North Macedonia, autumn 2026 | [macedonian.finereli.com](https://macedonian.finereli.com) |
+| European Portuguese | Bora! | Tábua, Portugal, winter 2026 | [portuguese.finereli.com](https://portuguese.finereli.com) |
 
-## Layout
+Each one is a free web app you can install on your phone. You don't need an
+account: your progress saves in the browser until you sign in.
 
-- `kit/` - everything the courses share: the React app, the Cloudflare
-  Worker, the content validator and report scripts, the base D1 schema.
-  See `kit/README.md`.
-- `courses/<language>/` - one course: its content, language rules,
-  branding, wrangler config, D1 migrations and design brief. A course has
-  no app or worker code of its own.
+## Why these exist
 
-## Commands
+In 2025 my wife Yael, our two kids and I left Canada with everything we
+owned in carry-on bags. Since then we've lived in Greece, got stuck in
+Israel when a war closed the airspace, tried Corfu, and then spent the
+summer of 2026 in Bulgaria.
 
-From the root, `npm install` once, then:
+I wanted to learn Bulgarian, and I wanted to learn it the way Language
+Transfer teaches: you don't memorize phrases, you work out each sentence
+from a few rules you understand, and the teacher keeps asking you to say
+something new before you feel ready. Language Transfer has no Bulgarian
+course. It's also audio only, and I needed to read signs, menus and
+messages from the landlord.
 
-- `npm run check` - typecheck the worker and every course
-- `npm test` - validate every course's content
+So on our first week in Bulgaria I built one. I read Mihalis Eleftheriou's
+guidebook to the thinking method, turned its principles into rules for
+writing lessons, and wrote a course with Claude Code. It runs on Cloudflare
+and costs almost nothing to host.
 
-From a course directory: `npm run dev`, `npm test`, `npm run check`,
-`./deploy.sh`, `npm run db:migrate`.
+The first version went wrong in an instructive way. After three modules I
+noticed new words kept turning up before the course had taught them. A
+human teacher would notice the blank face; an app doesn't. So I made every
+lesson declare what it introduces and what it relies on, and wrote a
+checker that refuses any exercise using a word or a rule the learner hasn't
+met yet. That concept graph is what makes the courses cheap to build. Once
+the graph exists, a model can write lessons against it and the checker
+catches most of the mistakes.
+
+In September we moved to Ohrid, in North Macedonia. Macedonian is close
+enough to Bulgarian that I could fork the app, and far enough that the
+course had to be rewritten from scratch: different letters, different
+stress, different articles. I wrote a design brief of everything that
+differs, rebuilt the concept graph, and had eight agents write the eight
+modules in parallel from it. That took a day. Reviewing them took longer.
+
+In December we landed in Portugal, in a village near Coimbra. Portuguese is
+the first language in the series whose spelling doesn't tell you how it
+sounds, at least not in Portugal, where people swallow half their vowels.
+So Bora! adds a new kind of exercise: the app says a phrase and you type
+what you heard. It's also the point where I merged the three courses into
+this repository, with a shared kit for building the next one.
+
+I don't speak any of these languages well yet. That's the point. I learn
+from the course, and when a lesson doesn't work for me, I fix the course.
+
+## How the courses teach
+
+- **One thought at a time.** Each item adds a single new idea, and you use
+  it right away in a sentence you build yourself.
+- **You type every answer.** For Bulgarian and Macedonian you can type in
+  Latin letters and they turn into Cyrillic as you go.
+- **Every phrase has audio.** Tap any Bulgarian, Macedonian or Portuguese
+  phrase to hear it.
+- **Mistakes are graded kindly.** A missing accent or a small typo counts as
+  "almost", and the app shows you the right spelling.
+- **Notes for what you already know.** The Slavic courses have optional
+  notes connecting the grammar to Hebrew and Russian, and Macedonian has
+  notes for people who studied Bulgarian first.
+
+## How it's built
+
+- `kit/` - what every course shares: a React app, a Cloudflare Worker
+  (Hono) with a D1 database for progress, Google sign-in, text-to-speech
+  through Azure or OpenAI, and the content checker. See
+  [kit/README.md](kit/README.md) for how a course plugs in and how to start
+  a new one.
+- `courses/<language>/` - one course: its lessons, its concept graph, its
+  language rules and branding, and a design brief explaining what makes the
+  language hard for an English speaker and how the syllabus answers that.
+
+```
+npm install
+npm run check   # typecheck the worker and every course
+npm test        # run the content checker on every course
+cd courses/portuguese && npm run dev
+```
+
+Each course deploys as its own Cloudflare Worker with `./deploy.sh`.
+
+## Status
+
+Хайде! and Ајде! are complete: 8 modules each. Bora! has its first module,
+on sounds, and I'm writing the rest as I learn.

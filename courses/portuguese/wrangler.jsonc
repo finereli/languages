@@ -13,8 +13,7 @@
     {
       "binding": "DB",
       "database_name": "bora-db",
-      // Not created yet: `npx wrangler d1 create bora-db`, then paste its id here.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "975bdffd-655c-4660-b35b-2b0ac7a91d19",
       "migrations_dir": "migrations"
     }
   ],

@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hayde-bulgarian",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2025-05-05",
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hayde-db",
+      "database_id": "bd98ff79-9514-48cb-be1a-7fbe95b4f7a4",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "GOOGLE_CLIENT_ID": "92699591778-hm5og3p8unlm91jad570iaiqf1u7vr4r.apps.googleusercontent.com",
+    "TTS_MODEL": "gpt-4o-mini-tts",
+    "TTS_VOICE": "marin"
+  },
+  "observability": { "enabled": true }
+}

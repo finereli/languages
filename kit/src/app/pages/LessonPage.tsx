@@ -1,29 +1,26 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
+import { course } from "@course/course";
 import {
   firstIncompleteIndex,
-  isFreeLesson,
   lessonOrder,
   lessonsById,
   nextLessonAfter,
   type ChoiceItem,
   type ExerciseItem,
+  type ListenItem,
   type NoteItem,
 } from "../../content";
-import { langNotes } from "../../content/lang-notes";
-import { IconArrowRight, IconChevronLeft, IconLightbulb, IconSparkles, IconX } from "../components/Icons";
-import { checkAnswer, containsCyrillic, finalizeTranslit, type CheckResult } from "../check";
-import { BgInput, useTranslitPref } from "../components/BgInput";
+import { emptyNotes, langNotes, NOTE_LOCALES } from "../../content/lang-notes";
+import { IconArrowRight, IconChevronLeft, IconLightbulb, IconSparkles, IconVolume, IconX } from "../components/Icons";
+import { checkAnswer, exerciseSpeakText, finalizeTranslit, type CheckResult } from "../check";
+import { AnswerInput, useTranslitPref } from "../components/AnswerInput";
 import { Rich } from "../components/Rich";
 import { SpeakButton } from "../components/SpeakButton";
+import { playTTS } from "../audio";
 import { useApp } from "../store";
-import { track, trackOnce } from "../funnel";
 
-// "Instant Macedonian" - first lesson of module 2, easy and gratifying. The
-// spot to nudge a guest toward signing in: early enough that losing this
-// browser's progress would actually sting, well before the m3 paywall.
-const SIGNIN_PROMPT_LESSON_ID = "m2l1";
-const SIGNIN_PROMPT_DISMISSED_KEY = "ajde-signin-prompt-dismissed";
+const SIGNIN_PROMPT_DISMISSED_KEY = `${course.storageKey}-signin-prompt-dismissed`;
 
 const XP_FIRST_TRY = 10;
 const XP_ALMOST = 7;
@@ -79,16 +76,12 @@ export function LessonPage() {
 
   // Mirrors Home.tsx's row logic: a completed lesson (however it was
   // reached) stays open for replay; anything not yet reached is off
-  // limits regardless of payment, so a bookmarked or typed-in URL can't
-  // skip ahead either. Only the exact next lesson can be payment-locked.
+  // limits, so a bookmarked or typed-in URL can't skip ahead either.
   const completed = Boolean(progress.get(lesson.id)?.completedAt);
   const idx = lessonOrder.get(lesson.id) ?? -1;
   const frontier = firstIncompleteIndex((lid) => Boolean(progress.get(lid)?.completedAt));
   if (!completed && idx > frontier) {
     return <Navigate to="/" replace />;
-  }
-  if (idx === frontier && !isFreeLesson(lesson.id) && !user.unlocked) {
-    return <Navigate to="/unlock" replace />;
   }
 
   const isDev = location.hostname === "localhost";
@@ -111,7 +104,6 @@ export function LessonPage() {
     const nextIndex = index + 1;
     const isLast = nextIndex >= total;
     const xpDelta = outcome.xp + (isLast ? XP_LESSON_COMPLETE : 0);
-    if (isLast && lesson.id === "m2l5") trackOnce("module1_complete");
     recordProgress({
       lessonId: lesson.id,
       nextItem: nextIndex,
@@ -141,25 +133,23 @@ export function LessonPage() {
   if (finished) {
     const next = nextLessonAfter(lesson.id);
     const showSigninNudge =
-      lesson.id === SIGNIN_PROMPT_LESSON_ID &&
+      lesson.id === course.signinNudgeLesson &&
       user.isGuest &&
       config?.googleConfigured &&
       !signinDismissed;
-    if (showSigninNudge) trackOnce("signin_prompt_shown");
     const dismissNudge = () => {
       try {
         localStorage.setItem(SIGNIN_PROMPT_DISMISSED_KEY, "1");
       } catch {
         // Best-effort; worst case the nudge shows again on a replay.
       }
-      track("signin_prompt_dismissed");
       setSigninDismissed(true);
     };
     return (
       <div className="page lesson-done">
         <div className="done-card">
           <div className="done-icon" aria-hidden><IconSparkles size={48} /></div>
-          <h1>Браво! Lesson complete</h1>
+          <h1>{course.phrases.bravo} Lesson complete</h1>
           <p className="done-stats">
             {session.correct} right · {session.wrong} slips · <b>+{session.xp} XP</b>
           </p>
@@ -183,7 +173,7 @@ export function LessonPage() {
                 Next: {next.title} <IconArrowRight size={16} />
               </Link>
             ) : (
-              <p>You've reached the end of the course. Неверојатно!</p>
+              <p>You've reached the end of the course. {course.phrases.courseEnd}</p>
             )}
             <Link className="btn btn-ghost" to="/">
               Back home
@@ -235,7 +225,7 @@ export function LessonPage() {
           continueLabel={isPracticeAgain ? "Practice again" : undefined}
         />
       )}
-      {item.type === "exercise" && (
+      {(item.type === "exercise" || item.type === "listen") && (
         <ExerciseView
           key={`${lesson.id}-${index}`}
           item={item}
@@ -266,23 +256,23 @@ function ItemFooter({
   onContinue,
   continueLabel,
 }: {
-  item: { after?: string; he?: string; ru?: string; bg?: string; introduces?: string[] };
+  item: { type: string; after?: string };
   lessonId: string;
   itemIndex: number;
   onContinue: () => void;
   continueLabel?: string;
 }) {
-  const { user } = useApp();
+  const { parallelOn } = useApp();
   const notes = useMemo(() => {
     const lesson = lessonsById.get(lessonId);
-    return lesson ? langNotes(lesson, itemIndex) : { he: [], ru: [], bg: [] };
+    return lesson ? langNotes(lesson, itemIndex) : emptyNotes();
   }, [lessonId, itemIndex]);
   return (
     <>
       {item.after && <Rich text={item.after} className="after-note" />}
-      {user?.showHebrew && notes.he.map((n, i) => <LangNote key={`he-${i}`} badge="HE" text={n.text} />)}
-      {user?.showRussian && notes.ru.map((n, i) => <LangNote key={`ru-${i}`} badge="RU" text={n.text} />)}
-      {user?.showBulgarian && notes.bg.map((n, i) => <LangNote key={`bg-${i}`} badge="BG" text={n.text} />)}
+      {NOTE_LOCALES.filter(parallelOn).map((code) =>
+        notes[code].map((n, i) => <LangNote key={`${code}-${i}`} badge={code.toUpperCase()} text={n.text} />)
+      )}
       <button className="btn btn-primary btn-continue" onClick={onContinue}>
         {continueLabel ?? "Continue"}
       </button>
@@ -347,6 +337,9 @@ type ExercisePhase =
   | { kind: "solved"; result: CheckResult; attempted: boolean }
   | { kind: "revealed" };
 
+// Exercises and listen items share everything but the prompt: a listen
+// item plays its answer instead of showing a prompt, and speaks it again
+// on the reveal.
 function ExerciseView({
   item,
   lessonId,
@@ -354,7 +347,7 @@ function ExerciseView({
   onComplete,
   continueLabel,
 }: {
-  item: ExerciseItem;
+  item: ExerciseItem | ListenItem;
   lessonId: string;
   itemIndex: number;
   onComplete: (outcome: ItemOutcome) => void;
@@ -365,7 +358,8 @@ function ExerciseView({
   const [phase, setPhase] = useState<ExercisePhase>({ kind: "answering", attempted: false });
   const [showHint, setShowHint] = useState(false);
 
-  const speakText = item.speak ?? (containsCyrillic(item.answer) ? item.answer : undefined);
+  const isListen = item.type === "listen";
+  const speakText = item.type === "listen" ? item.answer : exerciseSpeakText(item);
   const settled = phase.kind === "solved" ? phase.result === "correct" : phase.kind === "revealed";
 
   const attempted = phase.kind !== "revealed" && phase.attempted;
@@ -375,7 +369,6 @@ function ExerciseView({
     const cleaned = finalizeTranslit(value);
     setValue(cleaned);
     if (!cleaned.trim()) return;
-    trackOnce("exercise_first");
     const result = checkAnswer(cleaned, item.answer, item.accept);
     if (result === "wrong") {
       if (!attempted) {
@@ -403,9 +396,13 @@ function ExerciseView({
 
   return (
     <div className="card item-card">
-      <Rich text={item.prompt} className="exercise-prompt" />
+      {isListen ? (
+        <ListenPrompt text={item.answer} prompt={item.prompt} />
+      ) : (
+        <Rich text={item.prompt} className="exercise-prompt" />
+      )}
 
-      <BgInput
+      <AnswerInput
         value={value}
         onChange={(v) => setValue(v)}
         onSubmit={settled ? () => onComplete(outcome()) : check}
@@ -441,10 +438,10 @@ function ExerciseView({
       {phase.kind === "solved" && (
         <div className={`verdict ${phase.result === "correct" ? "verdict-correct" : "verdict-almost"}`}>
           <div className="verdict-line">
-            {phase.result === "correct" ? "Правилно! Correct." : "Almost — compare:"}
+            {phase.result === "correct" ? `${course.phrases.correct} Correct.` : "Almost — compare:"}
           </div>
           <div className="answer-reveal">
-            <span className="answer-bg">{item.answer}</span>
+            <span className="answer-target">{item.answer}</span>
             {speakText && <SpeakButton text={speakText} />}
           </div>
         </div>
@@ -454,7 +451,7 @@ function ExerciseView({
         <div className="verdict verdict-wrong">
           <div className="verdict-line">The answer is:</div>
           <div className="answer-reveal">
-            <span className="answer-bg">{item.answer}</span>
+            <span className="answer-target">{item.answer}</span>
             {speakText && <SpeakButton text={speakText} />}
           </div>
         </div>
@@ -509,11 +506,11 @@ function ChoiceView({
       {settled && (
         <div className={`verdict ${gotIt ? "verdict-correct" : "verdict-wrong"}`}>
           <div className="verdict-line">
-            {gotIt ? "Правилно!" : `Right answer: ${item.options[item.correct]}`}
+            {gotIt ? course.phrases.correct : `Right answer: ${item.options[item.correct]}`}
           </div>
           {item.speak && (
             <div className="answer-reveal">
-              <span className="answer-bg">{item.speak}</span>
+              <span className="answer-target">{item.speak}</span>
               <SpeakButton text={item.speak} />
             </div>
           )}
@@ -528,6 +525,43 @@ function ChoiceView({
           continueLabel={continueLabel}
         />
       )}
+    </div>
+  );
+}
+
+// Plays the phrase once on arrival (when the browser allows it), with
+// buttons to replay at normal and slow speed. Deliberately no text and no
+// title attribute: the point is to hear it, not read it.
+function ListenPrompt({ text, prompt }: { text: string; prompt?: string }) {
+  const [state, setState] = useState<"idle" | "loading" | "error">("idle");
+
+  const play = async (rate: number) => {
+    setState("loading");
+    try {
+      await playTTS(text, rate);
+      setState("idle");
+    } catch {
+      setState("error");
+    }
+  };
+
+  useEffect(() => {
+    // Autoplay can be refused before the first tap; the buttons cover that.
+    playTTS(text).catch(() => {});
+  }, [text]);
+
+  return (
+    <div className="listen-prompt">
+      <Rich text={prompt ?? "Type what you hear."} className="exercise-prompt" />
+      <div className="listen-buttons">
+        <button type="button" className="btn btn-primary listen-play" onClick={() => void play(1)} aria-label="Play again">
+          <IconVolume size={22} /> {state === "loading" ? "…" : "Play"}
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={() => void play(0.7)} aria-label="Play slowly">
+          Slow
+        </button>
+      </div>
+      {state === "error" && <div className="hint-box">Couldn't play the audio. Check your connection and try again.</div>}
     </div>
   );
 }

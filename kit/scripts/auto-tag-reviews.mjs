@@ -1,53 +1,16 @@
 // Auto-tag exercises with `reviews` arrays by analyzing which concepts
 // each exercise reinforces. Uses claude -p to do the analysis per-module.
 // Outputs a JSON file of tags, then a second invocation applies them.
-import { build } from "vite";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
 import os from "node:os";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { loadCourse } from "./load-course.mjs";
 
 const execFileP = promisify(execFile);
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ajde-tag-"));
-
-await build({
-  root,
-  logLevel: "error",
-  configFile: false,
-  build: {
-    lib: {
-      entry: path.join(root, "src/content/index.ts"),
-      formats: ["es"],
-      fileName: "content",
-    },
-    outDir,
-    emptyOutDir: true,
-    minify: false,
-  },
-});
-
-await build({
-  root,
-  logLevel: "error",
-  configFile: false,
-  build: {
-    lib: {
-      entry: path.join(root, "src/content/pedagogy-bundle.ts"),
-      formats: ["es"],
-      fileName: "pedagogy",
-    },
-    outDir,
-    emptyOutDir: false,
-    minify: false,
-  },
-});
-
-const { modules } = await import(path.join(outDir, "content.js"));
-const { concepts } = await import(path.join(outDir, "pedagogy.js"));
+const { root, language, validation, concepts, modules } = await loadCourse();
 
 // Build concept introduction order
 const grammarConcepts = concepts.filter((c) => c.kind !== "word");
@@ -103,7 +66,7 @@ function conceptsAvailableByLesson(lessonId) {
   return available;
 }
 
-const PROMPT = `You are analyzing exercises from a Macedonian language course to determine which grammar/vocabulary concepts each exercise REINFORCES (reviews).
+const PROMPT = `You are analyzing exercises from a ${language.name} language course to determine which grammar/vocabulary concepts each exercise REINFORCES (reviews).
 
 An exercise "reviews" a concept when it requires the learner to USE that concept to construct the answer, even though the exercise isn't explicitly teaching it. For example:
 - An exercise asking "I want water" reviews verb-а-family (because искам is а-family) and reviews the word "вода"
@@ -161,7 +124,7 @@ async function analyzeLesson(lesson, available) {
     .replace("CONCEPTS_LIST", conceptLines.join("\n"))
     .replace("EXERCISES_LIST", exerciseLines.join("\n"));
 
-  const promptFile = path.join(os.tmpdir(), `ajde-tag-${lesson.id}-${Date.now()}.txt`);
+  const promptFile = path.join(os.tmpdir(), `${language.code}-tag-${lesson.id}-${Date.now()}.txt`);
   fs.writeFileSync(promptFile, prompt);
 
   try {
@@ -189,7 +152,7 @@ async function analyzeLesson(lesson, available) {
 // Build lesson list with available concepts at each point
 const lessonsToProcess = [];
 for (const lesson of orderedLessons) {
-  if (lesson.id.startsWith("m1")) continue;
+  if (validation.exemptLessons?.test(lesson.id)) continue;
   const available = conceptsAvailableByLesson(lesson.id);
   lessonsToProcess.push({ lesson, available });
 }
@@ -238,4 +201,3 @@ for (const reviews of Object.values(allTags)) totalTags += reviews.length;
 console.log(`Generated ${Object.keys(allTags).length} exercise annotations with ${totalTags} total review tags`);
 console.log(`Written to ${outputPath}`);
 
-fs.rmSync(outDir, { recursive: true });

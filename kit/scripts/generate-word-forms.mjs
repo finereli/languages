@@ -2,43 +2,22 @@
 // Reads vocab.ts entries, sends each to claude -p for form generation,
 // outputs TypeScript ready to paste into concepts.ts.
 
-import { build } from "vite";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
 import os from "node:os";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { loadCourse } from "./load-course.mjs";
 
 const execFileP = promisify(execFile);
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ajde-gen-"));
-
-await build({
-  root,
-  logLevel: "error",
-  configFile: false,
-  build: {
-    lib: {
-      entry: path.join(root, "src/content/pedagogy-bundle.ts"),
-      formats: ["es"],
-      fileName: "pedagogy",
-    },
-    outDir,
-    emptyOutDir: true,
-    minify: false,
-  },
-});
-
-const { vocab } = await import(path.join(outDir, "pedagogy.js"));
-const { concepts } = await import(path.join(outDir, "pedagogy.js"));
+const { root, language, concepts, vocab } = await loadCourse();
 
 const grammarConcepts = concepts
   .filter((c) => c.kind === "grammar" || c.kind === "pattern")
   .map((c) => c.id);
 
-const PROMPT_TEMPLATE = `You are a Macedonian language expert. Given a Macedonian word, generate ALL its surface forms grouped by the grammar concept that unlocks them.
+const PROMPT_TEMPLATE = `You are a ${language.name} language expert. Given a ${language.name} word, generate ALL its surface forms grouped by the grammar concept that unlocks them.
 
 The grammar concepts in our system are:
 GRAMMAR_CONCEPTS
@@ -66,7 +45,7 @@ For adjectives:
 For adverbs and "other" (greetings etc):
 - "base" = just the word itself (and any alternate spellings)
 
-IMPORTANT: Only include forms that are REAL Macedonian words. Don't fabricate forms.
+IMPORTANT: Only include forms that are REAL ${language.name} words. Don't fabricate forms.
 Return ONLY valid JSON, no explanation.
 
 Word: WORD
@@ -82,7 +61,7 @@ async function generateForms(entry) {
     .replace("POS", entry.pos)
     .replace("GENDER", entry.gender || "n/a");
 
-  const promptFile = path.join(os.tmpdir(), `ajde-prompt-${process.pid}-${Date.now()}.txt`);
+  const promptFile = path.join(os.tmpdir(), `${language.code}-prompt-${process.pid}-${Date.now()}.txt`);
   fs.writeFileSync(promptFile, prompt);
 
   try {
@@ -159,4 +138,3 @@ for (const [lesson, items] of byLesson) {
 console.log(lines.join("\n"));
 
 // Clean up
-fs.rmSync(outDir, { recursive: true });

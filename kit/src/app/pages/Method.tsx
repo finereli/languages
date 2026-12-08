@@ -1,3 +1,4 @@
+import { course } from "@course/course";
 import { PageHeader } from "../components/PageHeader";
 
 export function Method() {
@@ -13,18 +14,7 @@ export function Method() {
           you to <em>build</em> something with it. The small effort of working out each answer is
           what writes it into long-term memory.
         </p>
-        <p>
-          Language Transfer has no Macedonian course either, and it's audio-first. This app adapts
-          the approach to <strong>reading and writing</strong>: teaching notes play the teacher's
-          role, and instead of speaking your answer aloud, you type it. Every Macedonian phrase
-          still has audio (tap the speaker), so your ear develops alongside your hands.
-        </p>
-        <p>
-          The course draws parallels from <strong>English</strong> and <strong>Hebrew</strong> —
-          and optionally <strong>Russian</strong> and <strong>Bulgarian</strong> (toggle them in
-          Settings), which share much of Macedonian's vocabulary while differing in surprising,
-          useful ways.
-        </p>
+        {course.methodNotes}
         <h2>How to use it</h2>
         <ul>
           <li>

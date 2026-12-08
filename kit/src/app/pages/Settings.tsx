@@ -1,12 +1,11 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { language, parallels } from "@course/language";
 import { useApp } from "../store";
-import { useTranslitPref } from "../components/BgInput";
+import { useTranslitPref } from "../components/AnswerInput";
 import { PageHeader } from "../components/PageHeader";
-import { api, type FunnelStats } from "../api";
 
 export function Settings() {
-  const { user, setShowHebrew, setShowRussian, setShowBulgarian, signOut, refresh } = useApp();
+  const { user, parallelOn, setParallel, signOut } = useApp();
   const [translit, setTranslit] = useTranslitPref();
   const navigate = useNavigate();
   if (!user) return null;
@@ -43,65 +42,36 @@ export function Settings() {
         </section>
       )}
 
-      <section className="card">
-        <label className="toggle-row">
-          <div>
-            <div className="toggle-title">Hebrew parallels</div>
-            <div className="toggle-desc">
-              Show notes connecting Macedonian grammar to Hebrew concepts you already know.
-            </div>
-          </div>
-          <input
-            type="checkbox"
-            checked={user.showHebrew}
-            onChange={(e) => setShowHebrew(e.target.checked)}
-          />
-        </label>
-        <label className="toggle-row">
-          <div>
-            <div className="toggle-title">Russian parallels</div>
-            <div className="toggle-desc">
-              Show extra notes comparing Macedonian with Russian (false friends, shared grammar).
-              Leave off if you don't know Russian.
-            </div>
-          </div>
-          <input
-            type="checkbox"
-            checked={user.showRussian}
-            onChange={(e) => setShowRussian(e.target.checked)}
-          />
-        </label>
-        <label className="toggle-row">
-          <div>
-            <div className="toggle-title">Bulgarian parallels</div>
-            <div className="toggle-desc">
-              Show notes contrasting Macedonian with Bulgarian - what carries over and what
-              doesn't. Leave off if you don't know Bulgarian.
-            </div>
-          </div>
-          <input
-            type="checkbox"
-            checked={user.showBulgarian}
-            onChange={(e) => setShowBulgarian(e.target.checked)}
-          />
-        </label>
-        <label className="toggle-row">
-          <div>
-            <div className="toggle-title">Latin → Cyrillic typing</div>
-            <div className="toggle-desc">
-              Convert Latin letters to Cyrillic as you type in exercises (gj→ѓ, kj→ќ, dzh→џ,
-              j→ј…). Turn off if you use a Macedonian keyboard.
-            </div>
-          </div>
-          <input
-            type="checkbox"
-            checked={translit}
-            onChange={(e) => setTranslit(e.target.checked)}
-          />
-        </label>
-      </section>
-
-      {user.isTester && <TestingPanel unlocked={user.unlocked} onRelock={refresh} />}
+      {(parallels.length > 0 || language.translit) && (
+        <section className="card">
+          {parallels.map((p) => (
+            <label className="toggle-row" key={p.code}>
+              <div>
+                <div className="toggle-title">{p.label} parallels</div>
+                <div className="toggle-desc">{p.description}</div>
+              </div>
+              <input
+                type="checkbox"
+                checked={parallelOn(p.code)}
+                onChange={(e) => setParallel(p.code, e.target.checked)}
+              />
+            </label>
+          ))}
+          {language.translit && (
+            <label className="toggle-row">
+              <div>
+                <div className="toggle-title">{language.translit.label}</div>
+                <div className="toggle-desc">{language.translit.description}</div>
+              </div>
+              <input
+                type="checkbox"
+                checked={translit}
+                onChange={(e) => setTranslit(e.target.checked)}
+              />
+            </label>
+          )}
+        </section>
+      )}
 
       {!user.isGuest && (
         <section className="card">
@@ -116,66 +86,5 @@ export function Settings() {
         </section>
       )}
     </div>
-  );
-}
-
-function TestingPanel({ unlocked, onRelock }: { unlocked: boolean; onRelock: () => Promise<void> }) {
-  const [stats, setStats] = useState<FunnelStats | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    void api.getFunnelStats().then(setStats).catch(() => setStats(null));
-  }, []);
-
-  const relock = async () => {
-    setBusy(true);
-    await api.relock().catch(() => {});
-    await onRelock();
-    setBusy(false);
-  };
-
-  return (
-    <section className="card testing-panel">
-      <div className="toggle-title">Testing (only you see this)</div>
-      <div className="toggle-desc">
-        Re-lock your own account to run through the paywall again without a new signup. Use
-        Stripe test-mode card 4242 4242 4242 4242 to check out for free.
-      </div>
-      <button className="btn btn-ghost" onClick={relock} disabled={busy || !unlocked} style={{ marginTop: 8 }}>
-        {unlocked ? "Re-lock my account" : "Already locked"}
-      </button>
-
-      {stats && (
-        <div className="funnel-stats">
-          <div className="funnel-heading">Funnel totals</div>
-          <table className="funnel-table">
-            <tbody>
-              {stats.byType.map((row) => (
-                <tr key={row.type}>
-                  <td>{row.type}</td>
-                  <td>{row.n}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {stats.byCampaign.length > 0 && (
-            <>
-              <div className="funnel-heading">By campaign</div>
-              <table className="funnel-table">
-                <tbody>
-                  {stats.byCampaign.map((row, i) => (
-                    <tr key={`${row.campaign}-${row.type}-${i}`}>
-                      <td>{row.campaign}</td>
-                      <td>{row.type}</td>
-                      <td>{row.n}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
-          )}
-        </div>
-      )}
-    </section>
   );
 }

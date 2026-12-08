@@ -3,21 +3,13 @@ export interface UserInfo {
   email: string;
   name: string;
   picture: string;
-  showHebrew: boolean;
-  showRussian: boolean;
-  showBulgarian: boolean;
+  /** Parallel-note choices the learner has made: {"he": true}. Absent = course default. */
+  parallels: Record<string, boolean>;
   xp: number;
   streak: number;
   bestStreak: number;
   lastActiveDay: string | null;
-  unlocked: boolean;
   isGuest: boolean;
-  isTester: boolean;
-}
-
-export interface FunnelStats {
-  byType: { type: string; n: number }[];
-  byCampaign: { campaign: string; type: string; n: number }[];
 }
 
 export interface LessonProgress {
@@ -96,18 +88,10 @@ export const api = {
 
   getStats: () => fetch("/api/stats").then((r) => json<{ days: DailyStat[] }>(r)),
 
-  setShowHebrew: (showHebrew: boolean) => post("/api/settings", { showHebrew }),
-  setShowRussian: (showRussian: boolean) => post("/api/settings", { showRussian }),
-  setShowBulgarian: (showBulgarian: boolean) => post("/api/settings", { showBulgarian }),
-
-  checkout: (body: { anonId: string; utmSource?: string; utmCampaign?: string; utmContent?: string }) =>
-    post("/api/checkout", body).then((r) => json<{ url?: string; error?: string }>(r)),
+  setParallel: (code: string, on: boolean) => post("/api/settings", { parallels: { [code]: on } }),
 
   createGuest: () => post("/api/auth/guest", {}),
 
-  relock: () => post("/api/tester/relock", {}).then((r) => json<{ ok: boolean }>(r)),
-
-  getFunnelStats: () => fetch("/api/tester/funnel").then((r) => json<FunnelStats>(r)),
 
   logout: () => post("/api/auth/logout", {}),
 };

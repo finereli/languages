@@ -3,9 +3,9 @@
 // and adds or merges the reviews array.
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+// Run from the course directory (the review JSON and module files live there).
+const root = process.cwd();
 const tagsPath = path.join(root, "scripts", "review-tags.json");
 
 if (!fs.existsSync(tagsPath)) {

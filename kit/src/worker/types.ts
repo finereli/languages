@@ -5,6 +5,15 @@ export interface Env {
   GOOGLE_CLIENT_SECRET: string;
   OPENAI_API_KEY?: string;
   SESSION_SECRET: string;
+  // Short stable id for the course ("hayde", "ajde", "bora"): prefixes the
+  // session and OAuth cookies and names the TTS client. Never change it on
+  // a deployed course - it would sign everyone out.
+  APP_ID: string;
+  // BCP 47 locale for Azure SSML, e.g. "mk-MK", "pt-PT".
+  TTS_LOCALE?: string;
+  // Instruction for the OpenAI provider, e.g. "Speak in clear, natural
+  // European Portuguese...". Azure voices are locale-specific and need none.
+  TTS_INSTRUCTIONS?: string;
   // "azure" (default) or "openai" - which TTS backend synthesize() calls.
   TTS_PROVIDER?: string;
   TTS_MODEL?: string;

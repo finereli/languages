@@ -1,7 +1,7 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "hayde-bulgarian",
-  "main": "src/worker/index.ts",
+  "main": "../../kit/src/worker/index.ts",
   "compatibility_date": "2025-05-05",
   "assets": {
     "directory": "./dist/client",
@@ -19,8 +19,11 @@
   ],
   "vars": {
     "GOOGLE_CLIENT_ID": "92699591778-hm5og3p8unlm91jad570iaiqf1u7vr4r.apps.googleusercontent.com",
+    "APP_ID": "hayde",
+    "TTS_PROVIDER": "openai",
     "TTS_MODEL": "gpt-4o-mini-tts",
-    "TTS_VOICE": "marin"
+    "TTS_VOICE": "marin",
+    "TTS_INSTRUCTIONS": "Speak in clear, natural Bulgarian with standard pronunciation. Speak slightly slower than normal, enunciating clearly for a language learner."
   },
   "observability": { "enabled": true }
 }

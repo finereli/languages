@@ -1,49 +1,12 @@
 // Weaving analysis: find concepts that go cold (long gaps between uses)
 // and words that appear in too few exercises. Outputs a prioritized
 // list of where masked-repetition exercises would help most.
-import { build } from "vite";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
 import os from "node:os";
+import { loadCourse } from "./load-course.mjs";
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ajde-weave-"));
-
-await build({
-  root,
-  logLevel: "error",
-  configFile: false,
-  build: {
-    lib: {
-      entry: path.join(root, "src/content/index.ts"),
-      formats: ["es"],
-      fileName: "content",
-    },
-    outDir,
-    emptyOutDir: true,
-    minify: false,
-  },
-});
-
-await build({
-  root,
-  logLevel: "error",
-  configFile: false,
-  build: {
-    lib: {
-      entry: path.join(root, "src/content/pedagogy-bundle.ts"),
-      formats: ["es"],
-      fileName: "pedagogy",
-    },
-    outDir,
-    emptyOutDir: false,
-    minify: false,
-  },
-});
-
-const { modules } = await import(path.join(outDir, "content.js"));
-const { concepts, conceptsById } = await import(path.join(outDir, "pedagogy.js"));
+const { root, language, validation, concepts, conceptsById, modules } = await loadCourse();
 
 const cyrillicWord = /[Ѐ-ӿа-яА-ЯёЁ]+/g;
 
@@ -102,7 +65,7 @@ for (const { mod, lesson } of orderedLessons) {
     }
 
     // Track word usage in exercises (implicit review)
-    if (item.type === "exercise" && !lesson.id.startsWith("m1")) {
+    if (item.type === "exercise" && !validation.exemptLessons?.test(lesson.id)) {
       const texts = [item.answer, ...(item.accept || [])];
       const seenThisItem = new Set();
       for (const text of texts) {
@@ -267,4 +230,3 @@ for (let i = 0; i < priorities.length; i++) {
   console.log(`${i + 1}. ${g.id} - gap ${g.maxGap} after ${afterLesson}, ${g.totalAppearances} uses, complexity ${g.complexity}`);
 }
 
-fs.rmSync(outDir, { recursive: true });

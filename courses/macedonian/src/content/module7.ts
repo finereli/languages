@@ -1,4 +1,4 @@
-import type { Module } from "./types";
+import type { Module } from "@kit/content/types";
 
 export const module7: Module = {
   id: "m7",

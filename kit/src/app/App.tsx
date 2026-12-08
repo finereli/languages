@@ -1,6 +1,6 @@
-import { useEffect } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
-import { IconGear, LogoSun } from "./components/Icons";
+import { course } from "@course/course";
+import { IconGear } from "./components/Icons";
 import { AppProvider, useApp } from "./store";
 import { Login } from "./pages/Login";
 import { Home } from "./pages/Home";
@@ -10,30 +10,19 @@ import { Method } from "./pages/Method";
 import { StreakStats } from "./pages/StreakStats";
 import { XpStats } from "./pages/XpStats";
 import { LevelStats } from "./pages/LevelStats";
-import { Unlock, UnlockSuccess } from "./pages/Unlock";
-import { captureUtm, trackOnce } from "./funnel";
 
 function Shell() {
   const { loading, user } = useApp();
   const location = useLocation();
   const inLesson = location.pathname.startsWith("/lesson/");
 
-  useEffect(() => {
-    captureUtm();
-    trackOnce("landing");
-  }, []);
-
-  useEffect(() => {
-    // Guests are created automatically, so "signed in" only means
-    // something once they've actually attached a Google account.
-    if (user && !user.isGuest) trackOnce("signed_in");
-  }, [user]);
+  const { Logo } = course;
 
   if (loading) {
     return (
       <div className="splash">
-        <LogoSun className="splash-flag" />
-        <p>Ајде!</p>
+        <Logo className="splash-flag" />
+        <p>{course.appName}</p>
       </div>
     );
   }
@@ -45,8 +34,8 @@ function Shell() {
       {!inLesson && (
         <nav className="topbar">
           <Link to="/" className="brand">
-            <LogoSun className="brand-flag" />
-            Ајде!
+            <Logo className="brand-flag" />
+            {course.appName}
           </Link>
           <div className="topbar-links">
             <Link to="/method">Method</Link>
@@ -62,8 +51,6 @@ function Shell() {
         <Route path="/stats/streak" element={<StreakStats />} />
         <Route path="/stats/xp" element={<XpStats />} />
         <Route path="/stats/level" element={<LevelStats />} />
-        <Route path="/unlock" element={<Unlock />} />
-        <Route path="/unlock/success" element={<UnlockSuccess />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </>

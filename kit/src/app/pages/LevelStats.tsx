@@ -11,7 +11,7 @@ export function LevelStats() {
     <div className="page stats-page">
       <PageHeader title="Levels" />
       <p className="stats-sub">
-        {current.titleBg} · {current.titleEn} — {user.xp} XP
+        {current.title} · {current.titleEn} — {user.xp} XP
       </p>
 
       <div className="card level-list">
@@ -32,7 +32,7 @@ export function LevelStats() {
               </span>
               <div className="level-info">
                 <div className="level-title">
-                  {lvl.titleBg} <span className="level-title-en">{lvl.titleEn}</span>
+                  {lvl.title} <span className="level-title-en">{lvl.titleEn}</span>
                 </div>
                 <div className="level-range">
                   {status === "locked"

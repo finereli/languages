@@ -1,23 +1,9 @@
-import { build } from "vite";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
 import os from "node:os";
+import { loadCourse } from "./load-course.mjs";
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ajde-dynamics-"));
-
-await build({
-  root, logLevel: "error", configFile: false,
-  build: { lib: { entry: path.join(root, "src/content/index.ts"), formats: ["es"], fileName: "content" }, outDir, emptyOutDir: true, minify: false },
-});
-await build({
-  root, logLevel: "error", configFile: false,
-  build: { lib: { entry: path.join(root, "src/content/pedagogy-bundle.ts"), formats: ["es"], fileName: "pedagogy" }, outDir, emptyOutDir: false, minify: false },
-});
-
-const { modules } = await import(path.join(outDir, "content.js"));
-const { conceptsById } = await import(path.join(outDir, "pedagogy.js"));
+const { root, language, conceptsById, modules } = await loadCourse();
 
 const IMPLICIT = new Set([
   "cyrillic-reading", "cyrillic-typing", "stress", "щ-sound",
@@ -223,4 +209,3 @@ if (totalIssues === 0) {
 }
 
 console.log("");
-fs.rmSync(outDir, { recursive: true });

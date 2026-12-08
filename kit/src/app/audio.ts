@@ -1,7 +1,9 @@
 // TTS playback with a client-side IndexedDB cache: each phrase is fetched
 // from the API once per device, then replayed (and available offline) for free.
 
-const DB_NAME = "ajde-tts";
+import { course } from "@course/course";
+
+const DB_NAME = `${course.storageKey}-tts`;
 const STORE = "audio";
 
 function openDb(): Promise<IDBDatabase> {
@@ -43,7 +45,8 @@ async function idbPut(key: string, blob: Blob): Promise<void> {
 
 let current: HTMLAudioElement | null = null;
 
-export async function playTTS(text: string): Promise<void> {
+/** Plays a phrase. A rate below 1 slows it down without changing pitch. */
+export async function playTTS(text: string, rate = 1): Promise<void> {
   const key = text.trim();
   if (!key) return;
 
@@ -66,6 +69,7 @@ export async function playTTS(text: string): Promise<void> {
   const url = URL.createObjectURL(blob);
   const audio = new Audio(url);
   current = audio;
+  audio.playbackRate = rate;
   audio.addEventListener("ended", () => URL.revokeObjectURL(url));
   await audio.play();
 }

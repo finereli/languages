@@ -7,24 +7,19 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { course } from "@course/course";
+import { parallels } from "@course/language";
 import { api, type AppConfig, type LessonProgress, type ProgressUpdate, type UserInfo } from "./api";
 
 export interface Level {
   index: number;
-  titleBg: string;
+  title: string;
   titleEn: string;
   floor: number;
   ceil: number | null;
 }
 
-export const LEVELS: { titleBg: string; titleEn: string; floor: number }[] = [
-  { titleBg: "Почетник", titleEn: "Newcomer", floor: 0 },
-  { titleBg: "Ученик", titleEn: "Student", floor: 300 },
-  { titleBg: "Пријател", titleEn: "Friend", floor: 700 },
-  { titleBg: "Патник", titleEn: "Traveler", floor: 1200 },
-  { titleBg: "Раскажувач", titleEn: "Storyteller", floor: 2000 },
-  { titleBg: "Мудрец", titleEn: "Sage", floor: 3000 },
-];
+export const LEVELS = course.levels;
 
 export function levelForXp(xp: number): Level {
   let idx = 0;
@@ -33,7 +28,7 @@ export function levelForXp(xp: number): Level {
   }
   return {
     index: idx + 1,
-    titleBg: LEVELS[idx].titleBg,
+    title: LEVELS[idx].title,
     titleEn: LEVELS[idx].titleEn,
     floor: LEVELS[idx].floor,
     ceil: idx + 1 < LEVELS.length ? LEVELS[idx + 1].floor : null,
@@ -47,9 +42,9 @@ interface AppState {
   progress: Map<string, LessonProgress>;
   recordProgress: (update: ProgressUpdate) => void;
   resetLesson: (lessonId: string) => void;
-  setShowHebrew: (value: boolean) => void;
-  setShowRussian: (value: boolean) => void;
-  setShowBulgarian: (value: boolean) => void;
+  /** Whether a parallel's notes show, falling back to the course default. */
+  parallelOn: (code: string) => boolean;
+  setParallel: (code: string, on: boolean) => void;
   signOut: () => Promise<void>;
   refresh: () => Promise<void>;
 }
@@ -121,19 +116,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
       });
   }, []);
 
-  const setShowHebrew = useCallback((value: boolean) => {
-    setUser((u) => (u ? { ...u, showHebrew: value } : u));
-    void api.setShowHebrew(value).catch(() => {});
-  }, []);
+  const parallelOn = useCallback(
+    (code: string) => user?.parallels[code] ?? parallels.find((p) => p.code === code)?.defaultOn ?? false,
+    [user]
+  );
 
-  const setShowRussian = useCallback((value: boolean) => {
-    setUser((u) => (u ? { ...u, showRussian: value } : u));
-    void api.setShowRussian(value).catch(() => {});
-  }, []);
-
-  const setShowBulgarian = useCallback((value: boolean) => {
-    setUser((u) => (u ? { ...u, showBulgarian: value } : u));
-    void api.setShowBulgarian(value).catch(() => {});
+  const setParallel = useCallback((code: string, on: boolean) => {
+    setUser((u) => (u ? { ...u, parallels: { ...u.parallels, [code]: on } } : u));
+    void api.setParallel(code, on).catch(() => {});
   }, []);
 
   const resetLesson = useCallback((lessonId: string) => {
@@ -152,8 +142,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ loading, config, user, progress, recordProgress, resetLesson, setShowHebrew, setShowRussian, setShowBulgarian, signOut, refresh }),
-    [loading, config, user, progress, recordProgress, resetLesson, setShowHebrew, setShowRussian, setShowBulgarian, signOut, refresh]
+    () => ({ loading, config, user, progress, recordProgress, resetLesson, parallelOn, setParallel, signOut, refresh }),
+    [loading, config, user, progress, recordProgress, resetLesson, parallelOn, setParallel, signOut, refresh]
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

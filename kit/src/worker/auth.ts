@@ -1,15 +1,15 @@
 import { Hono } from "hono";
 import type { AppContext, Env } from "./types";
 import {
-  SESSION_COOKIE,
   SESSION_TTL_SECONDS,
+  sessionCookieName,
   readCookie,
   sessionCookie,
   signSession,
   verifySession,
 } from "./session";
 
-const STATE_COOKIE = "ajde_oauth_state";
+const stateCookie = (env: Env) => `${env.APP_ID}_oauth_state`;
 
 function randomHex(bytes: number): string {
   const buf = new Uint8Array(bytes);
@@ -27,7 +27,7 @@ function decodeJwtPayload(jwt: string): Record<string, unknown> {
 // Three cases, in order:
 // 1. This Google account already has a row (returning login) - update and
 //    use it. A guest session riding along on the same browser is left
-//    behind; it has no purchase and at most a lesson or two of progress.
+//    behind; it holds at most a lesson or two of progress.
 // 2. No row for this Google account yet, but the browser is currently a
 //    guest session - graduate that same row in place (attach the real
 //    identity, clear is_guest) so its id, progress, xp and streak carry
@@ -84,13 +84,10 @@ async function createGuestUser(env: Env): Promise<number> {
   return row.id;
 }
 
-function currentSessionUid(
-  cookieHeader: string | undefined,
-  secret: string
-): Promise<number | undefined> {
-  const token = readCookie(cookieHeader, SESSION_COOKIE);
+function currentSessionUid(env: Env, cookieHeader: string | undefined): Promise<number | undefined> {
+  const token = readCookie(cookieHeader, sessionCookieName(env.APP_ID));
   if (!token) return Promise.resolve(undefined);
-  return verifySession(token, secret).then((s) => s?.uid);
+  return verifySession(token, env.SESSION_SECRET).then((s) => s?.uid);
 }
 
 async function issueSession(
@@ -105,7 +102,7 @@ async function issueSession(
     c.env.SESSION_SECRET
   );
   const secure = new URL(c.req.url).protocol === "https:";
-  return sessionCookie(token, SESSION_TTL_SECONDS, secure);
+  return sessionCookie(c.env.APP_ID, token, SESSION_TTL_SECONDS, secure);
 }
 
 export const authRoutes = new Hono<AppContext>();
@@ -126,7 +123,7 @@ authRoutes.get("/login", (c) => {
   });
   c.header(
     "Set-Cookie",
-    `${STATE_COOKIE}=${state}; Path=/api/auth; HttpOnly; SameSite=Lax; Max-Age=600${
+    `${stateCookie(c.env)}=${state}; Path=/api/auth; HttpOnly; SameSite=Lax; Max-Age=600${
       origin.startsWith("https") ? "; Secure" : ""
     }`
   );
@@ -137,7 +134,7 @@ authRoutes.get("/callback", async (c) => {
   const url = new URL(c.req.url);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
-  const expectedState = readCookie(c.req.header("Cookie"), STATE_COOKIE);
+  const expectedState = readCookie(c.req.header("Cookie"), stateCookie(c.env));
   if (!code || !state || !expectedState || state !== expectedState) {
     return c.text("OAuth state mismatch. Please try signing in again.", 400);
   }
@@ -170,14 +167,14 @@ authRoutes.get("/callback", async (c) => {
 
   // If this browser already holds a guest session, graduate it into the
   // real account instead of starting a second one, so anything done as a
-  // guest (module 1-2 progress, xp, streak) survives signing in.
-  const guestUid = await currentSessionUid(c.req.header("Cookie"), c.env.SESSION_SECRET);
+  // guest (progress, xp, streak) survives signing in.
+  const guestUid = await currentSessionUid(c.env, c.req.header("Cookie"));
   const uid = await upsertUser(c.env, sub, email, name, picture, guestUid);
   const cookie = await issueSession(c, uid, email, name, picture);
   c.header("Set-Cookie", cookie, { append: true });
   c.header(
     "Set-Cookie",
-    `${STATE_COOKIE}=; Path=/api/auth; HttpOnly; Max-Age=0`,
+    `${stateCookie(c.env)}=; Path=/api/auth; HttpOnly; Max-Age=0`,
     { append: true }
   );
   return c.redirect("/");
@@ -187,7 +184,7 @@ authRoutes.get("/callback", async (c) => {
 // DEV_LOGIN=1 (set it in .dev.vars; never set it in production vars).
 authRoutes.get("/dev", async (c) => {
   if (c.env.DEV_LOGIN !== "1") return c.text("Not found", 404);
-  const guestUid = await currentSessionUid(c.req.header("Cookie"), c.env.SESSION_SECRET);
+  const guestUid = await currentSessionUid(c.env, c.req.header("Cookie"));
   const uid = await upsertUser(c.env, "dev-user", "dev@example.com", "Dev User", "", guestUid);
   const cookie = await issueSession(c, uid, "dev@example.com", "Dev User", "");
   c.header("Set-Cookie", cookie);
@@ -207,6 +204,6 @@ authRoutes.post("/guest", async (c) => {
 
 authRoutes.post("/logout", (c) => {
   const secure = new URL(c.req.url).protocol === "https:";
-  c.header("Set-Cookie", sessionCookie("", 0, secure));
+  c.header("Set-Cookie", sessionCookie(c.env.APP_ID, "", 0, secure));
   return c.json({ ok: true });
 });

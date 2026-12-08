@@ -24,8 +24,11 @@ async function synthesizeAzure(env: Env, text: string): Promise<Response> {
     );
   }
 
-  const voice = env.TTS_VOICE || "mk-MK-MarijaNeural";
-  const ssml = `<speak version="1.0" xml:lang="mk-MK"><voice name="${voice}"><prosody rate="-10%">${xmlEscape(
+  if (!env.TTS_VOICE || !env.TTS_LOCALE) {
+    return Response.json({ error: "TTS is not configured (TTS_VOICE or TTS_LOCALE missing)" }, { status: 503 });
+  }
+  const voice = env.TTS_VOICE;
+  const ssml = `<speak version="1.0" xml:lang="${env.TTS_LOCALE}"><voice name="${voice}"><prosody rate="-10%">${xmlEscape(
     text
   )}</prosody></voice></speak>`;
 
@@ -37,7 +40,7 @@ async function synthesizeAzure(env: Env, text: string): Promise<Response> {
         "Ocp-Apim-Subscription-Key": env.AZURE_SPEECH_KEY,
         "Content-Type": "application/ssml+xml",
         "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3",
-        "User-Agent": "ajde",
+        "User-Agent": env.APP_ID,
       },
       body: ssml,
     }
@@ -78,8 +81,7 @@ async function synthesizeOpenAI(env: Env, text: string): Promise<Response> {
       model,
       voice,
       input: text,
-      instructions:
-        "Speak in clear, natural Macedonian (the standard language of North Macedonia) with standard pronunciation. Speak slightly slower than normal, enunciating clearly for a language learner.",
+      instructions: env.TTS_INSTRUCTIONS,
       response_format: "mp3",
     }),
   });
@@ -110,7 +112,7 @@ export async function synthesize(env: Env, text: string): Promise<Response> {
 
   const provider = env.TTS_PROVIDER || "azure";
   const model = env.TTS_MODEL || "gpt-4o-mini-tts";
-  const voice = env.TTS_VOICE || (provider === "azure" ? "mk-MK-MarijaNeural" : "marin");
+  const voice = env.TTS_VOICE || "marin";
 
   // Cache synthesized audio by content hash so each phrase costs one API call ever.
   const cache = caches.default;

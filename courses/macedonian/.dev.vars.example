@@ -7,19 +7,10 @@ DEV_LOGIN=1
 # Any string is fine locally.
 SESSION_SECRET=local-dev-secret
 
-# Optional — leave empty to develop without Google/TTS/AI feedback.
+# Optional - leave empty to develop without Google sign-in or audio.
 GOOGLE_CLIENT_SECRET=
-OPENROUTER_API_KEY=
 
-# TTS: default provider is Azure Neural TTS (mk-MK). Set TTS_PROVIDER=openai
+# TTS: this course uses Azure Neural TTS (mk-MK). Set TTS_PROVIDER=openai
 # to use OpenAI's gpt-4o-mini-tts instead (needs OPENAI_API_KEY).
-# TTS_PROVIDER=azure
 AZURE_SPEECH_KEY=
-AZURE_SPEECH_REGION=
 OPENAI_API_KEY=
-
-# Paywall: one-time unlock of modules 2-7 via Stripe Checkout. Leave empty
-# to develop with everything unlocked-by-grandfather / checkout disabled.
-# Use Stripe TEST mode keys locally, never live ones.
-STRIPE_SECRET_KEY=
-STRIPE_WEBHOOK_SECRET=

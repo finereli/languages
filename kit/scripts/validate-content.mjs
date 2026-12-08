@@ -1,73 +1,40 @@
-// Structural + pedagogical checks for the course content.
-// Runs against the built content via vite's esbuild bundler.
-import { build } from "vite";
-import { fileURLToPath } from "node:url";
+// Structural + pedagogical checks for a course's content. Run from the
+// course directory (npm test does). Language specifics - what a word looks
+// like, closed-class words, names, exempt lessons - come from the course's
+// src/language.ts; checks only one course needs live in its
+// scripts/checks.mjs, which this calls at the end if it exists.
 import path from "node:path";
 import fs from "node:fs";
-import os from "node:os";
-import { stressMarkings, ruleFromEnd } from "./stress.mjs";
+import { loadCourse, strings } from "./load-course.mjs";
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ajde-content-"));
-
-await build({
+const course = await loadCourse();
+const {
   root,
-  logLevel: "error",
-  configFile: false,
-  build: {
-    lib: {
-      entry: path.join(root, "src/content/index.ts"),
-      formats: ["es"],
-      fileName: "content",
-    },
-    outDir,
-    emptyOutDir: true,
-    minify: false,
-  },
-});
-
-await build({
-  root,
-  logLevel: "error",
-  configFile: false,
-  build: {
-    lib: {
-      entry: path.join(root, "src/content/pedagogy-bundle.ts"),
-      formats: ["es"],
-      fileName: "pedagogy",
-    },
-    outDir,
-    emptyOutDir: false,
-    minify: false,
-  },
-});
-
-const { modules } = await import(path.join(outDir, "content.js"));
-const { concepts, conceptsById } = await import(path.join(outDir, "pedagogy.js"));
-const { cognates, cognateForms } = await import(path.join(outDir, "pedagogy.js"));
-const { crossLanguage } = await import(path.join(outDir, "pedagogy.js"));
-const { langNotes, itemOwnText, cyrillicWords, NOTE_LOCALES } = await import(path.join(outDir, "pedagogy.js"));
+  modules,
+  concepts,
+  conceptsById,
+  cognates,
+  cognateForms,
+  crossLanguage,
+  langNotes,
+  itemOwnText,
+  targetWords,
+  NOTE_LOCALES,
+  language,
+  parallels,
+  validation,
+} = course;
 
 const errors = [];
 const warnings = [];
 const lessonIds = new Set();
-const cyrillic = /[Ѐ-ӿ]/;
-// Includes the combining grave accent (U+0300) so accented tokens like "нѐ"
-// stay one word instead of splitting at the accent.
-const cyrillicWord = /[Ѐ-ӿа-яА-ЯёЁ̀]+/g;
-
-// Lowercases a word and folds accent marks (ѐ→е, ѝ→и, or a combining grave
-// after any letter) so accented and unaccented spellings look up as the same
-// word.
-function normalizeWord(w) {
-  // Fold the grave-accented letters (нѐ, сѐ, ѝ) to their plain forms, but do
-  // NOT decompose the whole string: ќ and ѓ decompose to к/г + combining acute.
-  return w
-    .replace(/\u0300/g, "")
-    .replace(/\u0450/g, "\u0435")
-    .replace(/\u045d/g, "\u0438")
-    .toLowerCase();
-}
+const wordPattern = language.wordPattern;
+const normalizeWord = (w) => language.normalizeWord(w);
+const isExempt = (lessonId) => Boolean(validation.exemptLessons?.test(lessonId));
+// Parallel-note problems: errors unless the course opts down to warnings.
+const noteIssues = validation.noteChecks === "warn" ? warnings : errors;
+const answerTexts = (item) =>
+  item.type === "exercise" || item.type === "listen" ? [item.answer, ...(item.accept || [])] : [];
 
 let lessonCount = 0;
 let itemCount = 0;
@@ -89,7 +56,9 @@ for (const mod of modules) {
       if (item.type === "note") {
         if (!item.body?.trim()) errors.push(`${where}: empty note body`);
         for (const s of item.speak ?? []) {
-          if (!cyrillic.test(s)) errors.push(`${where}: speak chip has no Cyrillic: "${s}"`);
+          if (language.scriptPattern && !language.scriptPattern.test(s)) {
+            errors.push(`${where}: speak chip has no ${language.name} letters: "${s}"`);
+          }
         }
       } else if (item.type === "exercise") {
         exerciseCount++;
@@ -97,6 +66,15 @@ for (const mod of modules) {
         if (!item.answer?.trim()) errors.push(`${where}: empty answer`);
         if (item.answer && item.accept?.some((a) => a.trim() === item.answer.trim())) {
           errors.push(`${where}: accept duplicates the answer`);
+        }
+      } else if (item.type === "listen") {
+        exerciseCount++;
+        if (!item.answer?.trim()) errors.push(`${where}: listen item has no answer`);
+        if (item.answer && item.accept?.some((a) => a.trim() === item.answer.trim())) {
+          errors.push(`${where}: accept duplicates the answer`);
+        }
+        if (language.scriptPattern && item.answer && !language.scriptPattern.test(item.answer)) {
+          errors.push(`${where}: listen answer has no ${language.name} letters: "${item.answer}"`);
         }
       } else if (item.type === "choice") {
         exerciseCount++;
@@ -121,9 +99,9 @@ for (const mod of modules) {
       for (const cid of item.introduces ?? []) {
         const cl = crossLanguage[cid];
         if (!cl) continue;
-        for (const locale of ["he", "ru", "bg"]) {
+        for (const locale of NOTE_LOCALES) {
           if (cl[locale] && item[locale]) {
-            errors.push(
+            noteIssues.push(
               `${where}: has its own ${locale} note AND introduces "${cid}", which has a ${locale} cross-language note - one is invisible or redundant. Merge into one.`
             );
           }
@@ -136,11 +114,8 @@ for (const mod of modules) {
 // === Pedagogical checks ===
 
 const allCognates = new Set([...cognates, ...cognateForms].map(c => normalizeWord(c)));
-const properNames = new Set([
-  "марко", "марија", "петар", "ана", "никола", "елена",
-  "македонија", "скопје", "охрид", "битола",
-  "бугарија", "србија", "грција", "германија", "израел", "англија", "америка", "русија",
-]);
+const properNames = new Set(validation.properNames.map(normalizeWord));
+const closedClass = new Set(validation.closedClass.map(normalizeWord));
 const introducedConcepts = new Set();
 const conceptIntroLocation = new Map();
 const conceptLastSeen = new Map();
@@ -308,36 +283,21 @@ for (const { mod, lesson } of orderedLessons) {
       }
     }
 
-    // Vocabulary gating: check Cyrillic words in exercise answers
-    // Skip module 0 (reading/typing practice)
-    if (item.type === "exercise" && !lesson.id.startsWith("m1")) {
-      const fieldsToCheck = [item.answer, ...(item.accept || [])];
+    // Vocabulary gating: every word in an answer must be taught by now.
+    // Exempt lessons (a script module, where learners type letters) skip it.
+    if (answerTexts(item).length && !isExempt(lesson.id)) {
+      const fieldsToCheck = answerTexts(item);
       for (const text of fieldsToCheck) {
         if (!text) continue;
-        const words = text.match(cyrillicWord) || [];
+        const words = text.match(wordPattern) || [];
         for (const word of words) {
           const lower = normalizeWord(word);
           wordsUsedInExercises.add(lower);
           if (!wordsAvailable.has(lower) && !allCognates.has(lower)) {
-            // Single-letter function words (е, а, и, с, в) are always available
+            // Single-letter function words (е, а, и, a, o, e) are always available
             if (lower.length <= 1) continue;
-            // Pronouns are grammar concepts, not words - always available once introduced
-            const pronouns = [
-              "јас", "ти", "тој", "таа", "тоа", "ние", "вие", "тие",
-              "ме", "те", "го", "ја", "нѐ", "не", "ве", "ги",
-              "ми", "му", "ѝ", "ни", "ви", "им",
-              "се", "си",
-              "мене", "тебе", "него", "неа", "нас", "вас", "нив",
-              "мој", "моја", "мое", "мои",
-              "твој", "твоја", "твое", "твои",
-            ];
-            if (pronouns.includes(lower)) continue;
-            // Particles that are part of grammar concepts
-            const particles = ["не", "ќе", "би", "на", "да", "дали", "ли", "нели", "ова", "тоа", "и", "а"];
-            if (particles.includes(lower)) continue;
-            // Numbers (taught as grammar concept, not individual words)
-            const numbers = ["еден", "една", "едно", "два", "две", "три", "четири", "пет"];
-            if (numbers.includes(lower)) continue;
+            // Pronouns, particles and small numbers belong to grammar concepts
+            if (closedClass.has(lower)) continue;
             if (properNames.has(lower)) continue;
 
             errors.push(`${where}: word "${word}" not in vocabulary at this point`);
@@ -384,7 +344,7 @@ for (const { mod, lesson } of orderedLessons) {
   const wordUsedIdx = new Map();      // concept id -> global item index of first answer usage
 
   for (const { mod, lesson } of orderedLessons) {
-    if (lesson.id.startsWith("m1")) continue;
+    if (isExempt(lesson.id)) continue;
 
     lesson.items.forEach((item, i) => {
       const where = `${lesson.id}[${i}]`;
@@ -394,13 +354,15 @@ for (const { mod, lesson } of orderedLessons) {
       const explanationTexts = [];
       if (item.type === "note" && item.body) explanationTexts.push(item.body);
       if (item.prompt) explanationTexts.push(item.prompt);
+      // A listen item's audio introduces the words it speaks.
+      if (item.type === "listen") explanationTexts.push(item.answer);
       if (item.speak) {
         const speaks = Array.isArray(item.speak) ? item.speak : [item.speak];
         explanationTexts.push(...speaks);
       }
 
       for (const text of explanationTexts) {
-        const words = text.match(cyrillicWord) || [];
+        const words = text.match(wordPattern) || [];
         for (const w of words) {
           const cids = allWordForms.get(normalizeWord(w));
           if (!cids) continue;
@@ -415,10 +377,9 @@ for (const { mod, lesson } of orderedLessons) {
 
       // Usage in answers
       if (item.type === "exercise") {
-        const answerTexts = [item.answer, ...(item.accept || [])];
-        for (const text of answerTexts) {
+        for (const text of answerTexts(item)) {
           if (!text) continue;
-          const words = text.match(cyrillicWord) || [];
+          const words = text.match(wordPattern) || [];
           for (const w of words) {
             const cids = allWordForms.get(normalizeWord(w));
             if (!cids) continue;
@@ -492,33 +453,36 @@ for (const wc of wordConcepts) {
 // 1. At most one note per language per item - a stack of three reads as a
 //    wall, and usually means one item introduces concepts that the lesson
 //    teaches later.
-// 2. A note may only quote Macedonian forms the learner has already seen in
-//    the course text. A note on јас сум that lists сме/сте/се skips ahead.
-//    Forms that never appear in course text (Russian он, Bulgarian съм) are
-//    ignored, as are suffixes quoted with a hyphen (-ист), and a few short
-//    Russian/Bulgarian words spelled like later Macedonian ones.
-{
-  const homographs = { he: [], ru: ["он", "от", "то", "ли"], bg: ["те", "то", "са", "от", "ли"] };
+// 2. A note may only quote target-language forms the learner has already
+//    seen in the course text. A note on јас сум that lists сме/сте/се skips
+//    ahead. Forms that never appear in course text (Russian он, Bulgarian
+//    съм) are ignored, as are suffixes quoted with a hyphen (-ист), and the
+//    homographs each parallel lists in language.ts.
+if (NOTE_LOCALES.length) {
+  const homographs = Object.fromEntries(parallels.map((p) => [p.code, (p.homographs ?? []).map(normalizeWord)]));
   const courseWords = new Set();
-  for (const { lesson } of orderedLessons) for (const item of lesson.items) cyrillicWords(itemOwnText(item)).forEach((w) => courseWords.add(w));
+  for (const { lesson } of orderedLessons) for (const item of lesson.items) targetWords(itemOwnText(item)).forEach((w) => courseWords.add(w));
   const seen = new Set();
   for (const { lesson } of orderedLessons) {
     lesson.items.forEach((item, i) => {
       const where = `${lesson.id}[${i}]`;
-      cyrillicWords(itemOwnText(item)).forEach((w) => seen.add(w));
+      targetWords(itemOwnText(item)).forEach((w) => seen.add(w));
       const notes = langNotes(lesson, i);
       for (const locale of NOTE_LOCALES) {
         if (notes[locale].length > 1) {
-          errors.push(`${where}: shows ${notes[locale].length} ${locale} notes (${notes[locale].map((n) => n.source).join(", ")}) - keep one per item`);
+          noteIssues.push(`${where}: shows ${notes[locale].length} ${locale} notes (${notes[locale].map((n) => n.source).join(", ")}) - keep one per item`);
         }
-        if (lesson.id.startsWith("m1")) continue;
+        if (isExempt(lesson.id)) continue;
         for (const note of notes[locale]) {
-          const quoted = [...note.text.matchAll(/(?<![-Ѐ-ӿ])[Ѐ-ӿ\u0300]+(?![-Ѐ-ӿ])/g)].flatMap((m) => cyrillicWords(m[0]));
+          // Words not glued to a hyphen: -ист is a suffix, not a quoted form.
+          const quoted = [...note.text.matchAll(wordPattern)]
+            .filter((m) => note.text[m.index - 1] !== "-" && note.text[m.index + m[0].length] !== "-")
+            .flatMap((m) => targetWords(m[0]));
           const ahead = [...new Set(quoted)].filter(
             (w) => w.length > 1 && courseWords.has(w) && !seen.has(w) && !homographs[locale].includes(w)
           );
           if (ahead.length) {
-            errors.push(`${where}: ${locale} note (${note.source}) quotes forms not taught yet: ${ahead.join(", ")}`);
+            noteIssues.push(`${where}: ${locale} note (${note.source}) quotes forms not taught yet: ${ahead.join(", ")}`);
           }
         }
       }
@@ -526,49 +490,16 @@ for (const wc of wordConcepts) {
   }
 }
 
-// === Stress markings ===
-// Any stress written into the text (бла-ГО-да-рам, ЗБОрувам, телефо́н) must
-// match the antepenult rule or a stress English Wiktionary marks for that
-// word. Refresh the snapshot with `npm run stress:fetch` after adding words.
-
-const stressSnapshot = JSON.parse(fs.readFileSync(path.join(root, "scripts/stress-wiktionary.json"), "utf8"));
-
-function checkStress(text, where) {
-  for (const m of stressMarkings(text)) {
-    const allowed = new Set([ruleFromEnd(m.syllables), ...(stressSnapshot[m.word]?.fromEnd ?? [])]);
-    if (!allowed.has(m.fromEnd)) {
-      errors.push(
-        `${where}: stress "${m.token}" puts it ${m.fromEnd} syllable(s) from the end; the rule and Wiktionary allow ${[...allowed].join(" or ")}`
-      );
-    }
+// === Course-specific checks ===
+// A course can add checks only it needs (Macedonian stress) in
+// scripts/checks.mjs: export default async function ({ course, errors, warnings }).
+{
+  const extra = path.join(root, "scripts/checks.mjs");
+  if (fs.existsSync(extra)) {
+    const { default: run } = await import(extra);
+    await run({ course, errors, warnings, strings });
   }
 }
-
-function strings(value, out = []) {
-  if (typeof value === "string") out.push(value);
-  else if (Array.isArray(value)) value.forEach((v) => strings(v, out));
-  else if (value && typeof value === "object") Object.values(value).forEach((v) => strings(v, out));
-  return out;
-}
-
-for (const mod of modules) {
-  strings([mod.title, mod.blurb]).forEach((t) => checkStress(t, mod.id));
-  for (const lesson of mod.lessons) {
-    strings([lesson.title, lesson.subtitle]).forEach((t) => checkStress(t, lesson.id));
-    lesson.items.forEach((item, i) => {
-      // Wrong choice options are wrong on purpose (Ма-КЕ-до-ни-ја), and
-      // ru/bg notes quote stress in those languages (водА), so skip both.
-      const { options, correct, ru, bg, ...rest } = item;
-      const texts = strings(rest);
-      if (options) texts.push(options[correct]);
-      texts.forEach((t) => checkStress(t, `${lesson.id}[${i}]`));
-    });
-  }
-}
-for (const [cid, langs] of Object.entries(crossLanguage)) {
-  if (langs.he) strings(langs.he).forEach((t) => checkStress(t, `cross-language ${cid}`));
-}
-checkStress(fs.readFileSync(path.join(root, "docs/macedonian-brief.md"), "utf8"), "docs/macedonian-brief.md");
 
 // === Output ===
 

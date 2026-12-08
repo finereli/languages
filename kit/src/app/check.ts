@@ -1,16 +1,12 @@
-// Answer normalization, fuzzy matching, and Latin→Cyrillic transliteration.
+// Answer normalization, fuzzy matching, and Latin-to-script transliteration.
+// Everything language-specific comes from the course's LanguageSpec.
+import { language } from "@course/language";
 
 export function normalize(s: string): string {
-  // Fold the grave-accented letters (нѐ, сѐ, ѝ) to their plain forms so
-  // learners can type without accents. Do not NFD-decompose the whole
-  // string: ќ and ѓ would split into к/г + a combining acute.
-  return s
-    .normalize("NFC")
-    .replace(/\u0300/g, "")
-    .replace(/\u0450/g, "\u0435")
-    .replace(/\u045d/g, "\u0438")
+  return language
+    .foldAnswer(s.normalize("NFC"))
     .toLowerCase()
-    .replace(/[.,!?;:'"„“”«»()\-—–]/g, " ")
+    .replace(/[.,!?;:'"„“”«»()\-—–¿¡]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -45,6 +41,10 @@ export function checkAnswer(input: string, answer: string, accept?: string[]): C
   if (!given) return "wrong";
   const targets = [answer, ...(accept ?? [])].map(normalize);
   if (targets.includes(given)) return "correct";
+  // Right letters, missing or wrong diacritics (Portuguese nao for não):
+  // close, and the reveal shows the spelling.
+  const loose = language.looseFold;
+  if (loose && targets.some((t) => loose(t) === loose(given))) return "almost";
   let best = Infinity;
   let bestLen = answer.length;
   for (const t of targets) {
@@ -60,30 +60,15 @@ export function checkAnswer(input: string, answer: string, accept?: string[]): C
 
 // --- Transliteration -------------------------------------------------------
 //
-// Latin runs are converted as you type, using the Macedonian Latin↔Cyrillic
-// mapping (gj→ѓ, kj→ќ, dzh→џ, dz→ѕ, zh→ж, ch→ч, sh→ш, lj→љ, nj→њ, j→ј…). A
-// trailing run that could still grow into a longer combination (d→dz→dzh,
-// l→lj, n→nj, k→kj, g→gj) is left visible in Latin until the next keystroke
-// settles it; finalizeTranslit() settles everything.
+// Latin runs are converted as you type, using the course's mapping (for
+// Macedonian gj→ѓ, kj→ќ, dzh→џ, zh→ж...). A trailing run that could still
+// grow into a longer combination (d→dz→dzh, l→lj) is left visible in Latin
+// until the next keystroke settles it; finalizeTranslit() settles
+// everything. Courses without a translit spec type their own script, and
+// these are identity functions.
 
-const MULTI: [string, string][] = [
-  ["dzh", "џ"],
-  ["gj", "ѓ"],
-  ["kj", "ќ"],
-  ["lj", "љ"],
-  ["nj", "њ"],
-  ["dz", "ѕ"],
-  ["zh", "ж"],
-  ["ch", "ч"],
-  ["sh", "ш"],
-];
-
-const SINGLE: Record<string, string> = {
-  a: "а", b: "б", v: "в", g: "г", d: "д", e: "е", z: "з", i: "и",
-  j: "ј", y: "ј", k: "к", l: "л", m: "м", n: "н", o: "о", p: "п",
-  r: "р", s: "с", t: "т", u: "у", f: "ф", h: "х", x: "х", c: "ц",
-  w: "в", q: "ќ",
-};
+const MULTI: [string, string][] = language.translit?.multi ?? [];
+const SINGLE: Record<string, string> = language.translit?.single ?? {};
 
 // Latin strings that are strict prefixes of a MULTI pattern.
 const PENDING_PREFIXES = new Set<string>();
@@ -122,6 +107,7 @@ function convertRun(run: string, final: boolean): string {
 }
 
 export function translitLive(value: string): string {
+  if (!language.translit) return value;
   return value.replace(/[a-zA-Z]+/g, (run, offset: number) => {
     const isTail = offset + run.length === value.length;
     return convertRun(run, !isTail);
@@ -129,9 +115,24 @@ export function translitLive(value: string): string {
 }
 
 export function finalizeTranslit(value: string): string {
+  if (!language.translit) return value;
   return value.replace(/[a-zA-Z]+/g, (run) => convertRun(run, true));
 }
 
-export function containsCyrillic(s: string): boolean {
-  return /[Ѐ-ӿ]/.test(s);
+/** True if the text is visibly target language by its script (Cyrillic). */
+export function containsTargetScript(s: string): boolean {
+  return language.scriptPattern ? language.scriptPattern.test(s) : false;
+}
+
+/**
+ * What to speak after an exercise's reveal. Cyrillic courses speak the
+ * answer when it's Cyrillic. Latin-script courses can't tell Portuguese
+ * from English by sight, so they speak the answer unless the item opts out
+ * with speak: false.
+ */
+export function exerciseSpeakText(item: { answer: string; speak?: string | false }): string | undefined {
+  if (item.speak === false) return undefined;
+  if (item.speak) return item.speak;
+  if (language.scriptPattern) return containsTargetScript(item.answer) ? item.answer : undefined;
+  return item.answer;
 }

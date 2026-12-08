@@ -7,7 +7,7 @@ DEV_LOGIN=1
 # Any string is fine locally.
 SESSION_SECRET=local-dev-secret
 
-# Optional — leave empty to develop without Google/TTS/AI feedback.
+# Optional - leave empty to develop without Google sign-in or audio.
 GOOGLE_CLIENT_SECRET=
+# TTS: this course uses OpenAI (TTS_PROVIDER=openai in wrangler.jsonc).
 OPENAI_API_KEY=
-OPENROUTER_API_KEY=

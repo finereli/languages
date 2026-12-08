@@ -57,12 +57,17 @@ export async function verifySession(token: string, secret: string): Promise<Sess
   }
 }
 
-export const SESSION_COOKIE = "ajde_session";
+// Cookie names carry the course's APP_ID (wrangler var) so two courses on
+// the same machine never share a session, and renaming a course's cookies
+// would sign everyone out: keep each course's APP_ID stable once deployed.
+export function sessionCookieName(appId: string): string {
+  return `${appId}_session`;
+}
 export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 60; // 60 days
 
-export function sessionCookie(token: string, maxAge: number, secure: boolean): string {
+export function sessionCookie(appId: string, token: string, maxAge: number, secure: boolean): string {
   return [
-    `${SESSION_COOKIE}=${token}`,
+    `${sessionCookieName(appId)}=${token}`,
     "Path=/",
     "HttpOnly",
     "SameSite=Lax",

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { allLessons, firstIncompleteIndex, isFreeLesson, lessonOrder, modules } from "../../content";
-import { IconArrowRight, IconCheck, IconFlame, IconLock, IconStar, IconTrophy } from "../components/Icons";
+import { course } from "@course/course";
+import { allLessons, firstIncompleteIndex, lessonOrder, modules } from "../../content";
+import { IconArrowRight, IconCheck, IconFlame, IconStar, IconTrophy } from "../components/Icons";
 import { levelForXp, useApp } from "../store";
 
 export function Home() {
@@ -12,7 +13,6 @@ export function Home() {
   const frontier = firstIncompleteIndex(isCompleted);
   const courseComplete = frontier >= allLessons.length;
   const atFrontier = courseComplete ? null : allLessons[frontier];
-  const frontierPaymentLocked = atFrontier ? !user.unlocked && !isFreeLesson(atFrontier.id) : false;
   const resumeProgress = atFrontier ? progress.get(atFrontier.id) : undefined;
   const started = (resumeProgress?.nextItem ?? 0) > 0 && !resumeProgress?.completedAt;
   const completedCount = allLessons.filter((l) => progress.get(l.id)?.completedAt).length;
@@ -32,7 +32,7 @@ export function Home() {
         </Link>
         <Link to="/stats/level" className="stat-chip" title={`Level ${level.index}: ${level.titleEn}`}>
           <span className="stat-icon"><IconTrophy /></span>
-          <b>{level.titleBg}</b>
+          <b>{level.title}</b>
           <span className="stat-label">{level.titleEn}</span>
         </Link>
       </section>
@@ -50,18 +50,9 @@ export function Home() {
         <div className="continue-card continue-done">
           <div>
             <div className="continue-kicker">Course complete</div>
-            <div className="continue-title">Review anything below - Браво!</div>
+            <div className="continue-title">Review anything below - {course.phrases.bravo}</div>
           </div>
         </div>
-      ) : frontierPaymentLocked ? (
-        <Link to="/unlock" className="continue-card">
-          <div>
-            <div className="continue-kicker">Modules 1-2 complete</div>
-            <div className="continue-title">Unlock the rest of the course</div>
-            <div className="continue-sub">$29 once - wanting, having, people, time, and a full reading passage</div>
-          </div>
-          <span className="continue-arrow" aria-hidden><IconArrowRight size={24} /></span>
-        </Link>
       ) : (
         atFrontier && (
           <Link to={`/lesson/${atFrontier.id}`} className="continue-card">
@@ -94,12 +85,8 @@ export function Home() {
                 const completed = Boolean(p?.completedAt);
                 const inProgress = !completed && (p?.nextItem ?? 0) > 0;
                 const idx = lessonOrder.get(lesson.id) ?? -1;
-                const isFrontier = idx === frontier;
-                // Not reached yet - stays this way regardless of payment,
-                // so nobody clicks three modules ahead and gets hit with
-                // the paywall out of nowhere.
+                // Not reached yet: the course builds lesson on lesson.
                 const orderLocked = !completed && idx > frontier;
-                const paymentLocked = isFrontier && frontierPaymentLocked;
 
                 if (orderLocked) {
                   return (
@@ -116,16 +103,14 @@ export function Home() {
                 return (
                   <Link
                     key={lesson.id}
-                    to={paymentLocked ? "/unlock" : `/lesson/${lesson.id}`}
-                    className={`lesson-row${paymentLocked ? " lesson-locked" : ""}`}
+                    to={`/lesson/${lesson.id}`}
+                    className="lesson-row"
                   >
                     <span
                       className={`lesson-status ${completed ? "done" : inProgress ? "part" : ""}`}
                       aria-hidden
                     >
-                      {paymentLocked ? (
-                        <IconLock size={14} />
-                      ) : completed ? (
+                      {completed ? (
                         <IconCheck size={14} />
                       ) : inProgress ? (
                         "…"

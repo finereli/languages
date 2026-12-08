@@ -1,18 +1,21 @@
 import { useRef, useState, useLayoutEffect, type KeyboardEvent, type ChangeEvent } from "react";
+import { course } from "@course/course";
+import { language } from "@course/language";
 import { translitLive, finalizeTranslit } from "../check";
 
-const HELPER_CHARS = ["ѓ", "ќ", "ѕ", "џ", "љ", "њ", "ј", "ж", "ч", "ш", "ц"];
+const TRANSLIT_KEY = `${course.storageKey}-translit`;
 
+/** Whether Latin typing converts to the course's script. Always off without a translit spec. */
 export function useTranslitPref(): [boolean, (v: boolean) => void] {
-  const [on, setOn] = useState(() => localStorage.getItem("ajde-translit") !== "0");
+  const [on, setOn] = useState(() => Boolean(language.translit) && localStorage.getItem(TRANSLIT_KEY) !== "0");
   const set = (v: boolean) => {
-    localStorage.setItem("ajde-translit", v ? "1" : "0");
+    localStorage.setItem(TRANSLIT_KEY, v ? "1" : "0");
     setOn(v);
   };
   return [on, set];
 }
 
-export function BgInput({
+export function AnswerInput({
   value,
   onChange,
   onSubmit,
@@ -75,7 +78,7 @@ export function BgInput({
   };
 
   return (
-    <div className="bg-input">
+    <div className="answer-input">
       <input
         ref={ref}
         type="text"
@@ -88,11 +91,11 @@ export function BgInput({
         autoComplete="off"
         autoCorrect="off"
         spellCheck={false}
-        lang="mk"
+        lang={language.code}
       />
-      {!disabled && (
-        <div className="char-strip" aria-label="Macedonian characters">
-          {HELPER_CHARS.map((ch) => (
+      {!disabled && language.helperChars.length > 0 && (
+        <div className="char-strip" aria-label={`${language.name} characters`}>
+          {language.helperChars.map((ch) => (
             <button
               key={ch}
               type="button"

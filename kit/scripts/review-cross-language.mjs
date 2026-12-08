@@ -1,28 +1,12 @@
 // Cross-language concept graph review.
 // Reports which concepts have cross-language annotations and which don't,
 // grouped by relation type. This reviews the GRAPH, not item-level notes.
-import { build } from "vite";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
 import os from "node:os";
+import { loadCourse } from "./load-course.mjs";
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ajde-xling-"));
-
-await build({
-  root,
-  logLevel: "error",
-  configFile: false,
-  build: {
-    lib: { entry: path.join(root, "src/content/pedagogy-bundle.ts"), formats: ["es"], fileName: "pedagogy" },
-    outDir,
-    emptyOutDir: true,
-    minify: false,
-  },
-});
-
-const { concepts, crossLanguage } = await import(path.join(outDir, "pedagogy.js"));
+const { root, language, concepts, crossLanguage } = await loadCourse();
 
 const LANGS = ["ru", "he", "bg"];
 const LANG_LABELS = { ru: "Russian", he: "Hebrew", bg: "Bulgarian" };
@@ -72,4 +56,3 @@ for (const lang of LANGS) {
 }
 
 console.log("");
-fs.rmSync(outDir, { recursive: true });

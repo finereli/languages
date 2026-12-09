@@ -229,7 +229,29 @@ export const module1: Module = {
           type: "note",
           title: "Obrigado",
           body:
-            "*Thank you* is **obrigado**: literally *obliged*. It sounds like [[obrigado]]. The first o is open, the **aw** of *law*. The last one is unstressed, so it shrinks to **oo**.\n\nIt's an adjective, so it agrees with whoever is speaking. A man says **obrigado**, a woman says **obrigada** [[obrigada]], whoever they're thanking.",
+            "*Thank you* is **obrigado**: literally *obliged*. It sounds like [[obrigado]].\n\nThe first o is open, the **aw** of *law*. The last o isn't stressed, so it shrinks to **oo**.",
+          speak: ["obrigado"],
+          reviews: ["vowel-reduction"],
+        },
+        {
+          type: "listen",
+          answer: "obrigado",
+          hint: "Thank you. Spell the last vowel as an o, even though you hear oo.",
+          after: "Obrigado: thank you.",
+          reviews: ["vowel-reduction"],
+        },
+        {
+          type: "note",
+          title: "A soft d",
+          body:
+            "Play **obrigado** again and listen to the d. It's softer than an English d: your tongue barely touches, and it comes out close to the *th* in *this*. The course writes that sound **dh**.\n\nYou hear a soft d after a vowel. At the start of a word the d is hard, as in English: **dia** (*day*) is [[dia]].",
+          speak: ["obrigado", "dia"],
+        },
+        {
+          type: "note",
+          title: "Obrigada",
+          body:
+            "**obrigado** is an adjective, so its ending matches the person speaking, not the person you thank. A man says **obrigado**. A woman says **obrigada** [[obrigada]].",
           introduces: ["obrigado-gender"],
           speak: ["obrigado", "obrigada"],
         },
@@ -327,7 +349,7 @@ export const module1: Module = {
           type: "note",
           title: "-ty becomes -dade",
           body:
-            "English words ending in **-ty** often end in **-dade**: *city* is **cidade**, *university* is **universidade**.\n\nThe word ends in e, so the stress falls on DA, and the final e vanishes: [[cidade]]. The c says s, as it always does before e or i.",
+            "Many English words that end in **-ty** end in **-dade** in Portuguese. *City* is **cidade**, and *university* is **universidade**.\n\nListen for the soft d from lesson 2. **cidade** has two of them: [[cidade]].",
           introduces: ["cognate-dade"],
           speak: ["cidade", "universidade"],
         },
@@ -349,7 +371,7 @@ export const module1: Module = {
           prompt: "Two cities?",
           options: ["cidades", "cidadas", "cidadis"],
           correct: 0,
-          after: "Cidades, [[cidades]]: the e vanishes and the s says sh.",
+          after: "Cidades: [[cidades]]. You add an s for two, and you hear it as sh.",
           speak: "cidades",
           reviews: ["cognate-dade", "sound-s"],
         },

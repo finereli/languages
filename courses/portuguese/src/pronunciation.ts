@@ -1,7 +1,7 @@
 // European Portuguese pronunciation: the respelling the app shows for a word,
 // generated from Wiktionary's IPA in content/pronunciation.json. Nobody types
 // a respelling: a lesson writes [[Portugal]] and the app renders
-// "pur-too-GAHŁ", with the IPA [puɾ.tuˈɣaɫ] on tap.
+// "poor-too-GAHŁ", generated from the IPA [puɾ.tuˈɣaɫ].
 //
 // The table below is the whole system: one respelling per sound, applied
 // mechanically. If a respelling reads wrong, fix its row here and every
@@ -29,7 +29,7 @@ const SOUNDS: Record<string, string> = {
   ɨ: "'", // the vanishing e: barely said, or not at all
   ɪ: "ee", ʊ: "oo", // only as glides, see below
   j: "y", w: "w",
-  p: "p", b: "b", β: "b", t: "t", d: "d", ð: "d", k: "k", g: "g", ɡ: "g", ɣ: "g",
+  p: "p", b: "b", β: "b", t: "t", d: "d", ð: "dh", k: "k", g: "g", ɡ: "g", ɣ: "g",
   f: "f", v: "v", s: "s", z: "z", ʃ: "sh", ʒ: "zh",
   m: "m", n: "n", ɲ: "ny", ŋ: "ng",
   l: "l", ɫ: "ł", // dark l, said with the back of the tongue; can sound like a w
@@ -48,7 +48,7 @@ export const RESPELLING_KEY = [
   ["'", "a vowel so short it's often not said at all"],
   ["ⁿ", "say the vowel before it through your nose, and don't say an n"],
   ["y, w", "as in yes, wet"], ["sh", "as in shoe"], ["zh", "the s in pleasure"],
-  ["ny", "as in canyon"], ["ly", "the lli in million"],
+  ["dh", "a soft d, close to the th in this"], ["ny", "as in canyon"], ["ly", "the lli in million"],
   ["r", "a quick tap of the tongue, as in Spanish"], ["rr", "in the throat, like a French r"],
   ["ł", "a dark l, said with the back of the tongue; it can sound like a w"],
   ["CAPITALS", "the stressed syllable"],
@@ -81,13 +81,31 @@ function respellSyllable(syllable: string): string {
   return out;
 }
 
+// A broad /.../ transcription doesn't show the soft d that a narrow [...]
+// one writes as ð. Portugal softens d everywhere except at the start of a
+// word and after a nasal or an l, so apply that here: the same sound gets
+// the same respelling whichever kind of transcription a word has.
+function softenD(body: string): string {
+  const list = body.normalize("NFD").match(/\P{M}\p{M}*/gu) ?? [];
+  let prev = "";
+  return list
+    .map((s) => {
+      const out = s[0] === "d" && prev && !/[nmlɫ]/.test(prev[0]) && !prev.includes(NASAL) ? "ð" + s.slice(1) : s;
+      if (s !== "." && s !== "ˈ") prev = s;
+      return out;
+    })
+    .join("")
+    .normalize("NFC");
+}
+
 function parse(word: string): Pronunciation | undefined {
   const entry = entries[word.normalize("NFC").toLowerCase()];
   if (!entry) return undefined;
   const ipa = entry.ipa;
   // Optional sounds in parentheses are dropped; the respelling shows the
   // usual form. Linking ties and secondary stress don't change a syllable.
-  const body = ipa.replace(/^[[/]|[\]/]$/g, "").replace(/\([^)]*\)|[⁽][^⁾]*[⁾]/g, "").replace(/[‿ˌ]/g, ".");
+  let body = ipa.replace(/^[[/]|[\]/]$/g, "").replace(/\([^)]*\)|[⁽][^⁾]*[⁾]/g, "").replace(/[‿ˌ]/g, ".");
+  if (ipa.startsWith("/")) body = softenD(body);
   const syllables: string[] = [];
   let stress = 0;
   for (const chunk of body.split(".")) {

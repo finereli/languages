@@ -1,13 +1,35 @@
 import { Fragment, type ReactNode } from "react";
 import { language } from "@course/language";
+import { playTTS } from "../audio";
 
 // Renders the mini-markdown used in course content:
 // paragraphs (blank line), bullet lists ("- "), **bold**, *italic*, and
-// [[word]] pronunciation respellings (see LanguageSpec.pronounce).
+// [[word]]: a pronunciation respelling, or a word to tap and hear (see
+// LanguageSpec.pronounce).
 
-// A generated respelling, as plain text.
+// A generated respelling, as plain text, or (display: "word") the word
+// itself, which plays when tapped.
 function Pron({ text }: { text: string }) {
   const [word, at] = text.split("@");
+  if (language.pronounce?.display === "word") {
+    const play = () => void playTTS(word).catch(() => {});
+    return (
+      <span
+        className="pron pron-word"
+        role="button"
+        tabIndex={0}
+        onClick={play}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            play();
+          }
+        }}
+      >
+        {word}
+      </span>
+    );
+  }
   const respelling = language.pronounce?.respell(word, at ? Number(at) : undefined);
   return respelling ? <span className="pron">{respelling}</span> : <>{word}</>;
 }

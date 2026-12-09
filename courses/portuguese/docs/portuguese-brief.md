@@ -352,11 +352,16 @@ taught all of this in four lessons and lost the learner; don't speed it
 back up.
 
 - **m1l1 The a at the end**: the short a, in words whose only vowel is a
-  (casa, batata, mapa, vaca), and how the course writes sounds (green,
-  ah/uh, capitals).
-- **m1l2 Which syllable is loud**: a plain a/e/o ending (+s) is loud on
-  the second-to-last; every other ending on the last; an accent mark
-  wins. Taught by the written ending, never as "vowel vs consonant".
+  (casa, batata, mapa, vaca), and that a green word plays when tapped.
+- **m1l2 Which syllable is loud**: a plain a/e/o ending is loud on the
+  second-to-last; an i or u ending on the last (aqui, ali); an accent
+  mark wins. Taught by the written ending, never as "vowel vs
+  consonant". Consonant endings come with the lessons on those
+  consonants (Portugal in m1l7), and a final s not moving the stress
+  with the sh in m1l4.
+- **m1l2b A tight o and e**: the closed o and e don't glide the way
+  English oh and ay do (sopa, boa, mesa). Its id is m1l2b so that
+  learners' progress on the later lessons kept its ids.
 - **m1l3 The o and e you barely hear**: quiet o says oo (bolo, copo);
   quiet e nearly vanishes (sete, nove, telefone).
 - **m1l4 S that sounds like sh**: final s and s before most consonants
@@ -364,7 +369,7 @@ back up.
 - **m1l5 Two kinds of r**: the tap (caro, hora), then the throat r (rua,
   carro).
 - **m1l6 Through the nose**: ão (não, pão, mão, cão); then ç; then -tion
-  → -ção (nação, informação, situação, tradição).
+  → -ção (nação, informação, situação, solução).
 - **m1l7 Portugal and obrigado**: the dark l (Portugal, mal/mala,
   Brasil); the soft d (obrigado, dia); obrigado / obrigada.
 - **m1l8 Greeting the neighbours**: olá, bom dia (m closing a syllable
@@ -373,8 +378,8 @@ back up.
 Sounds left for later, each in its own note with its first word: -dade
 and -ções (m2l1), zh before a voiced consonant (Lisboa, m2l2), nh and
 ch (vinho, chá, m3l1), j and g before e/i as zh (hoje, m4l3), lh
-(trabalhar, m4l4). Every one needs its concept introduced before any
-`[[word]]` shows its symbol; `npm test` enforces it.
+(trabalhar, m4l4). Every one needs its concept introduced before a
+lesson shows or plays a word with that sound; `npm test` enforces it.
 
 ### Module 2: You already speak some Portuguese (5 lessons)
 
@@ -539,12 +544,13 @@ In addition to kit/docs/course-writing-principles.md:
 10. Don't claim what the learner already knows ("You already know
     this"); show it instead. Genuine callbacks to taught material are
     fine.
-11. Never write a pronunciation by hand, in a note, an `after` or a choice
-    option. Write `[[word]]` for the generated respelling and `[[word@n]]`
-    for a stress-quiz option. Use it where a note or an after is about a
-    sound, not after every answer. The respellings in this brief come from the
-    same data, but copying one into a lesson by hand still fails `npm
-    test`. See CLAUDE.md, Pronunciation.
+11. Don't write pronunciations. Lessons show no respellings: the voice
+    carries the sound, and a note says what to listen for, by comparing
+    with an English word in italics. Write `[[word]]` for a word the
+    learner should tap and hear, in a note or an after about a sound, not
+    after every answer. The respellings in this brief are for writers
+    only; copying one into a lesson fails `npm test`. See CLAUDE.md,
+    Pronunciation.
 12. Dry humour is welcome where the vocabulary allows it (Queria um café.
     Não há café. / Não percebo, mas gosto muito). Never explain the joke.
 13. Check your wording with the writing skill

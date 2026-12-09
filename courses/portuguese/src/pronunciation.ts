@@ -41,18 +41,6 @@ const GLIDES: Record<string, string> = { i: "y", ɪ: "y", u: "w", ʊ: "w", j: "y
 // Glides: j and w, or i/u marked non-syllabic (ɪ̯, ʊ̯).
 const VOWELS = new Set(["a", "ɐ", "ɛ", "e", "i", "ɔ", "o", "u", "ɨ"]);
 
-export const RESPELLING_KEY = [
-  ["ah", "as in father"], ["uh", "as in about"], ["eh", "as in bed"],
-  ["ay", "as in day, without the glide at the end"], ["ee", "as in see"], ["aw", "as in law"],
-  ["oh", "a tight o: as in go, but with no glide, so it can sound close to oo"], ["oo", "as in food"],
-  ["'", "a vowel so short it's often not said at all"],
-  ["ⁿ", "say the vowel before it through your nose, and don't say an n"],
-  ["y, w", "as in yes, wet"], ["sh", "as in shoe"], ["zh", "the s in pleasure"],
-  ["dh", "a soft d, close to the th in this"], ["ny", "as in canyon"], ["ly", "the lli in million"],
-  ["r", "a quick tap of the tongue, as in Spanish"], ["rr", "in the throat, like a French r"],
-  ["ł", "a dark l, said with the back of the tongue; it can sound like a w"],
-  ["CAPITALS", "the stressed syllable"],
-] as const;
 
 // Split one IPA syllable into sounds: a base letter plus any combining marks.
 // NFD first, so a precomposed nasal like ẽ splits into e + tilde.

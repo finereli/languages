@@ -1,17 +1,19 @@
 // Portuguese-only content checks, run by the kit validator (npm test).
 //
-// Pronunciation is generated, never typed (see src/pronunciation.ts):
-// 1. Every [[word]] and [[word@n]] must resolve in content/pronunciation.json,
-//    and n must be a real syllable. A missing word: npm run pron:fetch.
-// 2. No hand-written pronunciation anywhere else. These shapes fail:
-//    "u-bri-GA-du", Por-tu-GAL, CA-sa (a hyphenated word with a capitalized
-//    syllable), and any single quoted token like "maish" or "KA-za". To show
-//    how something sounds, write [[word]]; to compare with English, name an
-//    English word in italics (*now*).
-// 3. A respelling may only use sounds the course has taught. Each symbol an
-//    English speaker can't read off (uh, ', sh, ⁿ, r, rr, ł, dh, ny, ly, zh)
-//    belongs to a sound concept, and a [[word]] that shows one fails until a
-//    note has introduced that concept (the same note counts).
+// Lessons don't show pronunciations: [[word]] shows the word, to tap and
+// hear. But every word has a generated respelling (src/pronunciation.ts,
+// from Wiktionary's IPA), and these checks use it:
+// 1. Every [[word]] must resolve in content/pronunciation.json. A missing
+//    word: npm run pron:fetch.
+// 2. No hand-written pronunciation: "u-bri-GA-du", Por-tu-GAL, or a quoted
+//    token like "maish" fails. To compare with English, name an English word
+//    in italics (*now*).
+// 3. A lesson may only show words whose sounds the course has taught. Each
+//    sound an English speaker wouldn't expect (uh, oh, ay, ', sh, ⁿ, r, rr,
+//    ł, dh, ny, ly, zh in the respelling) belongs to a sound concept, and a
+//    word that has one fails until a note has introduced that concept (the
+//    whole lesson that introduces it counts). This covers [[word]], speak
+//    and answer fields.
 // 4. Pace: a note introduces at most one concept, and every concept gets at
 //    least two exercises reviewing it before the next one is introduced.
 //    One concept is one thing a learner could get wrong on its own.
@@ -26,6 +28,10 @@ export default async function ({ course, errors, strings }) {
   const taught = new Set();
   for (const mod of course.modules) {
     for (const lesson of mod.lessons) {
+      // A lesson may play a word before the note that names its sound
+      // (listen first, then name it), so a sound counts as taught for the
+      // whole lesson that introduces it.
+      for (const item of lesson.items) (item.introduces ?? []).forEach((c) => taught.add(c));
       let pending = null; // { concept, where, practice }
       lesson.items.forEach((item, i) => {
         const where = `${lesson.id}[${i}]`;
@@ -35,15 +41,21 @@ export default async function ({ course, errors, strings }) {
         if (item.type !== "note" && pending && (item.reviews ?? []).includes(pending.concept)) pending.practice++;
         if (intro.length) pending = { concept: intro[intro.length - 1], where, practice: 0 };
         intro.forEach((c) => taught.add(c));
+        // Words the item shows or plays: [[word]] in any text, plus the
+        // Portuguese in speak and answer fields.
+        const shownWords = new Set();
         for (const text of strings(item)) {
           if (typeof text !== "string") continue;
-          for (const [, token] of text.matchAll(/\[\[(.+?)\]\]/g)) {
-            const [word, at] = token.split("@");
-            const r = course.language.pronounce.respell(word, at ? Number(at) : undefined);
-            if (!r) continue;
-            const missing = [...new Set((r.toLowerCase().match(SYMBOLS) ?? []).filter((sym) => !taught.has(SOUND_OF[sym])))];
-            if (missing.length) errors.push(`${where}: [[${token}]] shows ${r}, which uses ${missing.map((m) => `"${m}" (${SOUND_OF[m]})`).join(", ")} before a note teaches it`);
-          }
+          for (const [, token] of text.matchAll(/\[\[(.+?)\]\]/g)) shownWords.add(token.split("@")[0]);
+        }
+        for (const t of [item.speak, item.answer].flat()) {
+          if (typeof t === "string") shownWords.add(t.replace(/[.,!?]/g, "").trim());
+        }
+        for (const word of shownWords) {
+          const r = course.language.pronounce.respell(word);
+          if (!r) continue;
+          const missing = [...new Set((r.toLowerCase().match(SYMBOLS) ?? []).filter((sym) => !taught.has(SOUND_OF[sym])))];
+          if (missing.length) errors.push(`${where}: ${word} (${r}) has ${missing.map((m) => `"${m}" (${SOUND_OF[m]})`).join(", ")} before a note teaches it`);
         }
       });
     }

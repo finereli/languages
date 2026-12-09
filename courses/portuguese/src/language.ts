@@ -18,8 +18,10 @@ export const language: LanguageSpec = {
   foldAnswer: (s) => s.normalize("NFC"),
   looseFold: stripMarks,
   helperChars: ["ã", "õ", "á", "é", "í", "ó", "ú", "â", "ê", "ô", "à", "ç"],
-  // [[word]] in content: generated from Wiktionary's IPA, see src/pronunciation.ts.
-  pronounce: { respell },
+  // [[word]] in content shows the word, to tap and hear. The respelling
+  // (generated from Wiktionary's IPA, see src/pronunciation.ts) is only for
+  // scripts/checks.mjs, which uses it to tell which sounds a word has.
+  pronounce: { respell, display: "word" },
 };
 
 // English only. Eli, Yael and Tom don't speak Spanish, French or Italian.

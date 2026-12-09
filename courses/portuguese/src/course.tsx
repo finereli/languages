@@ -1,6 +1,5 @@
 // Finer Portuguese: branding and copy for the kit app. See kit/src/course.ts.
 import type { CourseConfig } from "@kit/course";
-import { RESPELLING_KEY } from "./pronunciation";
 
 // The Portuguese flag, simplified: the armillary sphere and the shield sit
 // on the line between green and red.
@@ -63,22 +62,11 @@ export const course: CourseConfig = {
         <strong>estou a falar</strong>, <strong>autocarro</strong>, <strong>pequeno-almoço</strong>.
         If you've heard Brazilian Portuguese, expect it to sound different.
       </p>
-      <h3>How we write sounds</h3>
+      <h3>How words sound</h3>
       <p>
-        We take the green respellings from the European Portuguese pronunciations in Wiktionary
-        and turn them into English letters with one fixed table, so we always write the same sound
-        the same way. Capitals mark the loud syllable.
+        We don't spell out pronunciations. Tap a green word in a note to hear it, and the note
+        tells you what to listen for. The voice is European Portuguese.
       </p>
-      <table className="respelling-key">
-        <tbody>
-          {RESPELLING_KEY.map(([symbol, sound]) => (
-            <tr key={symbol}>
-              <td><strong>{symbol}</strong></td>
-              <td>{sound}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </>
   ),
   phrases: { correct: "Certo!", bravo: "Muito bem!", courseEnd: "Parabéns!" },

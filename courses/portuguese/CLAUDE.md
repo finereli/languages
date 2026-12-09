@@ -11,7 +11,7 @@ lesson plan for all 8 modules, and the house rules for writers.
 
 ## Status
 
-Module 1 (eight sound lessons, one sound at a time) is written. Modules 2-8 are planned in the
+Module 1 (nine sound lessons, one sound at a time) is written. Modules 2-8 are planned in the
 brief and in `src/content/concepts.ts`, not written yet. The validator's
 warnings about concepts never introduced and words never used come from
 those missing modules.
@@ -27,15 +27,19 @@ those missing modules.
 
 ## Pronunciation
 
-Never write a pronunciation by hand. Lessons write `[[word]]` and the app
-shows a respelling generated from Wiktionary's European Portuguese IPA
-(`src/content/pronunciation.json`) through one table in
-`src/pronunciation.ts`. `[[word@2]]` moves the stress to syllable 2, for
-stress quizzes. Use `[[word]]` in notes about how a word sounds and in
-afters that explain a sound, not as decoration after every answer; the
-audio is always one tap away. To compare a sound with English,
-name an English word in italics (*shoe*). `npm test` fails on a word with
-no data and on anything shaped like a hand-written respelling.
+Lessons don't show pronunciations. The Azure voice carries the sound, and
+a note says what to listen for, comparing with an English word in italics
+(*shoe*). `[[word]]` shows the word in green, and the learner taps it to
+hear it (`display: "word"` in `src/language.ts`). Use it in notes about how
+a word sounds and in afters that explain a sound, not as decoration after
+every answer.
+
+Behind the scenes every word still has a respelling, generated from
+Wiktionary's European Portuguese IPA (`src/content/pronunciation.json`)
+through one table in `src/pronunciation.ts`. `npm test` uses it to fail a
+lesson that shows or plays a word with a sound no note has introduced yet
+(the sopa-in-lesson-1 mistake), on a `[[word]]` with no data, and on
+anything shaped like a hand-written respelling.
 
 - `npm run pron:fetch -- --missing` - fetch new words after adding
   vocabulary. When Wiktionary won't guess an open or closed e/o, add the
@@ -47,6 +51,9 @@ no data and on anything shaped like a hand-written respelling.
   espeak-ng`) and list words to review; the last run is in
   `docs/pronunciation-review.md`. A wrong respelling for one sound is a
   fix to one row of the table, not to the lessons.
+- Look at the IPA of every new word in a sound lesson before using it:
+  the check only knows the sounds in its table, so an open e (pena) or
+  open o passes as an ordinary English vowel.
 
 ## Setup
 

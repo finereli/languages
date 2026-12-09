@@ -67,6 +67,12 @@ export interface LanguageSpec {
    */
   pronounce?: {
     respell(text: string, stressAt?: number): string | undefined;
+    /**
+     * What [[word]] shows. "respelling" (the default) shows respell(word).
+     * "word" shows the word itself, in green, and plays it when tapped: the
+     * respelling is then only used by the course's own checks.
+     */
+    display?: "respelling" | "word";
   };
 }
 

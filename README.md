@@ -58,7 +58,11 @@ would read it, when what I heard was closer to *poor-too-gau*. The model
 had written every pronunciation by hand, and it was guessing. Now none
 are written by hand: the course takes each word's European Portuguese
 pronunciation from Wiktionary and turns it into English letters with one
-fixed table, so the same sound is always spelled the same way. It's also the point where I merged the three courses into
+fixed table, so the same sound is always spelled the same way. Later I
+took even those out of the lessons: the voice does a better job than any
+spelling, so a note now says what to listen for and you tap the word to
+hear it. The table stayed, as a test that stops a lesson from using a
+word with a sound we haven't talked about yet. It's also the point where I merged the three courses into
 this repository, with a shared kit for building the next one.
 
 I don't speak any of these languages well yet. That's the point. I learn

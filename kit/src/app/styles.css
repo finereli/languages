@@ -969,6 +969,14 @@ h2 {
 .choice-btn .pron {
   color: inherit;
 }
+/* display: "word" - the word itself, tap to hear it. */
+.pron-word {
+  font-style: normal;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
 .respelling-key {
   border-collapse: collapse;
   margin: 8px 0 16px;

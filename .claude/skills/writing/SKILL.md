@@ -58,7 +58,7 @@ Read every note as the learner, who knows only what earlier items taught.
 - **Density.** Count the facts in a note. More than one new fact means the
   note is doing too much, however short it is.
 - **Teach as "we", the teacher and the learner working it out together**,
-  the way Language Transfer does: "Let's listen", "we write it in green",
+  the way Language Transfer does: "Let's listen", "tap it and we'll hear it",
   "in English we'd say both a's the same way; in Portuguese we don't". Use
   "you" for what only the learner does ("you'd probably expect", "tap
   Play"). Never make the course or the app the subject ("the course writes
@@ -73,4 +73,5 @@ Read every note as the learner, who knows only what earlier items taught.
 - **Prompts are short and concrete.** A person, a place, a reason to say it:
   "Nine in the morning, at the bakery. Greet the woman behind the counter."
 - **Course-specific rules** live in each course's brief and CLAUDE.md. In
-  Portuguese, never write a pronunciation by hand: use `[[word]]`.
+  Portuguese, never write a pronunciation: use `[[word]]` for a word to
+  tap and hear, and name an English word in italics to compare a sound.

@@ -546,7 +546,7 @@ export const module8: Module = {
           type: "note",
           title: "Ајде - да зборуваме македонски!",
           body:
-            "**Ајде** - 'come on, let's go!' - is the Balkans' favorite word of motion. And yes, it's why this app is called Ајде.\n\nYou can introduce yourself, want, have, ask, refuse, describe, like, time-travel between yesterday and tomorrow, be polite in two registers, and read a story in Macedonian. Eight modules ago you didn't know a single Cyrillic letter.\n\n**Ајде - да зборуваме македонски!** Наздравје!",
+            "**Ајде** - 'come on, let's go!' - is the Balkans' favorite word of motion.\n\nYou can introduce yourself, want, have, ask, refuse, describe, like, time-travel between yesterday and tomorrow, be polite in two registers, and read a story in Macedonian. Eight modules ago you didn't know a single Cyrillic letter.\n\n**Ајде - да зборуваме македонски!** Наздравје!",
           speak: ["Ајде - да зборуваме македонски!", "Наздравје!"],
           he: "Ајде is the Balkan equivalent of יאללה - same word, same usage.",
           ru: "Russian давай does this job; colloquial айда is the same Turkish loan that gave the Balkans ајде.",

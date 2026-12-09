@@ -1,4 +1,4 @@
-// Хайде!: branding and copy for the kit app. See kit/src/course.ts.
+// Finer Bulgarian: branding and copy for the kit app. See kit/src/course.ts.
 import type { CourseConfig } from "@kit/course";
 
 // The Bulgarian tricolour: white, green, red.
@@ -13,7 +13,7 @@ function Flag({ className }: { className?: string }) {
 }
 
 export const course: CourseConfig = {
-  appName: "Хайде!",
+  appName: "Finer Bulgarian",
   storageKey: "hayde",
   Logo: Flag,
   tagline: "Learn Bulgarian by thinking, not memorizing",

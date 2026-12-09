@@ -1,6 +1,6 @@
 # Portuguese design brief
 
-Every Bora! lesson is written from this brief. Read it before you write
+Every lesson of Finer Portuguese is written from this brief. Read it before you write
 a module. The Bulgarian and Macedonian courses are the
 models for structure, rhythm and tagging, not for content: they teach a
 new alphabet and a case-free Slavic grammar, and almost none of that

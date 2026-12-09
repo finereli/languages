@@ -1,4 +1,4 @@
-# Ајде! - Learn Macedonian
+# Finer Macedonian
 
 **https://macedonian.finereli.com**
 

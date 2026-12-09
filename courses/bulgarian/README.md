@@ -1,4 +1,4 @@
-# Хайде! - Learn Bulgarian
+# Finer Bulgarian
 
 **https://bulgarian.finereli.com**
 

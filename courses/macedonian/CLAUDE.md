@@ -1,4 +1,4 @@
-# Ајде! - Macedonian Learning PWA
+# Finer Macedonian
 
 Language Transfer-style Macedonian course for reading/writing. React + Vite frontend served by a Cloudflare Worker (Hono), D1 for user progress, sign-in through login.finereli.com.
 

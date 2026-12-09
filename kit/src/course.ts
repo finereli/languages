@@ -119,7 +119,7 @@ export interface Level {
 }
 
 export interface CourseConfig {
-  /** "Ајде!" - app name in the header, splash and login. */
+  /** "Finer Macedonian" - app name in the header, splash and login. */
   appName: string;
   /**
    * Prefix for localStorage and IndexedDB keys ("ajde"). Match the worker's

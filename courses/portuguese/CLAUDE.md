@@ -1,4 +1,4 @@
-# Bora! - European Portuguese PWA
+# Finer Portuguese
 
 Language Transfer-style course in the Portuguese of Portugal, for English
 speakers (Eli, Yael and Tom, living near Coimbra). Part of the languages

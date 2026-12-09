@@ -20,7 +20,7 @@ import { loadCourse, strings } from "../../../kit/scripts/load-course.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out = path.join(root, "src/content/pronunciation.json");
-const UA = "BoraPronunciationCheck/1.0 (https://portuguese.finereli.com; course content validation)";
+const UA = "FinerPortuguesePronunciationCheck/1.0 (https://portuguese.finereli.com; course content validation)";
 const API = "https://en.wiktionary.org/w/api.php";
 
 const course = await loadCourse(root);

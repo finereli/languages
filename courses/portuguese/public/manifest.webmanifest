@@ -1,12 +1,12 @@
 {
-  "name": "Bora! - Learn European Portuguese",
-  "short_name": "Bora!",
+  "name": "Finer Portuguese",
+  "short_name": "Portuguese",
   "description": "Learn the Portuguese of Portugal from scratch with a thinking-method course for reading, writing and listening.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#1F4E9C",
+  "theme_color": "#046A38",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

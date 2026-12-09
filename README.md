@@ -2,11 +2,11 @@
 
 Three language courses, built one country at a time.
 
-| Course | App | Where I built it | Live at |
-| --- | --- | --- | --- |
-| Bulgarian | Хайде! | Bansko, Bulgaria, summer 2026 | [bulgarian.finereli.com](https://bulgarian.finereli.com) |
-| Macedonian | Ајде! | Ohrid, North Macedonia, autumn 2026 | [macedonian.finereli.com](https://macedonian.finereli.com) |
-| European Portuguese | Bora! | Tábua, Portugal, winter 2026 | [portuguese.finereli.com](https://portuguese.finereli.com) |
+| Course | Where I built it | Live at |
+| --- | --- | --- |
+| Finer Bulgarian | Bansko, Bulgaria, summer 2026 | [bulgarian.finereli.com](https://bulgarian.finereli.com) |
+| Finer Macedonian | Ohrid, North Macedonia, autumn 2026 | [macedonian.finereli.com](https://macedonian.finereli.com) |
+| Finer Portuguese | Tábua, Portugal, winter 2026 | [portuguese.finereli.com](https://portuguese.finereli.com) |
 
 Each one is a free web app you can install on your phone. You don't need an
 account: your progress saves in the browser until you sign in.
@@ -49,7 +49,7 @@ modules in parallel from it. That took a day. Reviewing them took longer.
 In December we landed in Portugal, in a village near Coimbra. Portuguese is
 the first language in the series whose spelling doesn't tell you how it
 sounds, at least not in Portugal, where people swallow half their vowels.
-So Bora! adds a new kind of exercise: the app says a phrase and you type
+So the Portuguese course adds a new kind of exercise: the app says a phrase and you type
 what you heard.
 
 Pronunciation was the first thing I had to fix. A few lessons in, I
@@ -121,5 +121,6 @@ Each course deploys as its own Cloudflare Worker with `./deploy.sh`.
 
 ## Status
 
-Хайде! and Ајде! are complete: 8 modules each. Bora! has its first module,
+The Bulgarian and Macedonian courses are complete, with 8 modules each.
+The Portuguese course has its first module,
 on sounds, and I'm writing the rest as I learn.

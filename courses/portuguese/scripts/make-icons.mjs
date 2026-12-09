@@ -1,4 +1,4 @@
-// Renders public/favicon.svg (the azulejo) into the PWA icons with the
+// Renders public/favicon.svg (the flag) into the PWA icons with the
 // preinstalled Playwright Chromium. Run: npm run icons
 import { createRequire } from "node:module";
 import fs from "node:fs";

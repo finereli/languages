@@ -400,7 +400,7 @@ export const module7: Module = {
           type: "note",
           title: "Хайде - да говорим български!",
           body:
-            "**Хайде** - 'come on, let's go!' - Bulgarian's favorite word of motion. And yes - it's why this app is called Хайде.\n\nYou can introduce yourself, want, have, ask, refuse, describe, like, time-travel between yesterday and tomorrow, be polite in two registers, and read a story in Bulgarian. Seven modules ago you didn't know a single Cyrillic letter.\n\n**Хайде - да говорим български!** Успех!",
+            "**Хайде** - 'come on, let's go!' - Bulgarian's favorite word of motion.\n\nYou can introduce yourself, want, have, ask, refuse, describe, like, time-travel between yesterday and tomorrow, be polite in two registers, and read a story in Bulgarian. Seven modules ago you didn't know a single Cyrillic letter.\n\n**Хайде - да говорим български!** Успех!",
           speak: ["Хайде - да говорим български!", "Успех!"],
           he: "Хайде is the Balkan equivalent of יאללה - same word, same usage.",
         },

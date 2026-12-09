@@ -1,4 +1,4 @@
-// Ајде!: branding and copy for the kit app. See kit/src/course.ts.
+// Finer Macedonian: branding and copy for the kit app. See kit/src/course.ts.
 import type { CourseConfig } from "@kit/course";
 
 // The Macedonian sun: a gold disc with eight rays on a red field.
@@ -15,7 +15,7 @@ function Sun({ className }: { className?: string }) {
 }
 
 export const course: CourseConfig = {
-  appName: "Ајде!",
+  appName: "Finer Macedonian",
   storageKey: "ajde",
   Logo: Sun,
   tagline: "Learn Macedonian by thinking, not memorizing",

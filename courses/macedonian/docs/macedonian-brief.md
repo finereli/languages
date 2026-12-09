@@ -1,6 +1,6 @@
 # Macedonian design brief
 
-This is the spine of the Ајде! course. It exists so that a course forked
+This is the spine of the Finer Macedonian course. It exists so that a course forked
 from a Bulgarian one ends up being a Macedonian course, not a Bulgarian
 course wearing a Macedonian alphabet. Every module writer reads this
 before writing a line. Where this brief and the Bulgarian source file

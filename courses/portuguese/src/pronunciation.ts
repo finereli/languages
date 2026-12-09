@@ -44,7 +44,7 @@ const VOWELS = new Set(["a", "ɐ", "ɛ", "e", "i", "ɔ", "o", "u", "ɨ"]);
 export const RESPELLING_KEY = [
   ["ah", "as in father"], ["uh", "as in about"], ["eh", "as in bed"],
   ["ay", "as in day, without the glide at the end"], ["ee", "as in see"], ["aw", "as in law"],
-  ["oh", "as in go, without the glide at the end"], ["oo", "as in food"],
+  ["oh", "a tight o: as in go, but with no glide, so it can sound close to oo"], ["oo", "as in food"],
   ["'", "a vowel so short it's often not said at all"],
   ["ⁿ", "say the vowel before it through your nose, and don't say an n"],
   ["y, w", "as in yes, wet"], ["sh", "as in shoe"], ["zh", "the s in pleasure"],

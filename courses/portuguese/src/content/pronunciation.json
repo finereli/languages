@@ -2319,6 +2319,11 @@
   "phonemic": "/ˈma.lɐ/",
   "source": "default"
  },
+ "mapa": {
+  "ipa": "/ˈma.pɐ/",
+  "phonemic": "/ˈma.pɐ/",
+  "source": "default"
+ },
  "maria": {
   "ipa": "/mɐˈɾi.ɐ/",
   "phonemic": "/mɐˈɾi.ɐ/",
@@ -3902,6 +3907,11 @@
  "uns": {
   "ipa": "/ũʃ/",
   "phonemic": "/ũʃ/",
+  "source": "default"
+ },
+ "vaca": {
+  "ipa": "/ˈva.kɐ/",
+  "phonemic": "/ˈva.kɐ/",
   "source": "default"
  },
  "vai": {

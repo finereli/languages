@@ -351,8 +351,9 @@ the difference, then practises it at least twice. The first version
 taught all of this in four lessons and lost the learner; don't speed it
 back up.
 
-- **m1l1 The a at the end**: the short a (casa, batata, sopa, boa), and
-  how the course writes sounds (green, ah/uh, capitals).
+- **m1l1 The a at the end**: the short a, in words whose only vowel is a
+  (casa, batata, mapa, vaca), and how the course writes sounds (green,
+  ah/uh, capitals).
 - **m1l2 Which syllable is loud**: a plain a/e/o ending (+s) is loud on
   the second-to-last; every other ending on the last; an accent mark
   wins. Taught by the written ending, never as "vowel vs consonant".

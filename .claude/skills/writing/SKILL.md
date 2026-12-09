@@ -55,6 +55,9 @@ Read every note as the learner, who knows only what earlier items taught.
 - **Start from what the learner expects.** A word that looks familiar
   (Spanish, Italian, English) sets up a wrong guess. Name the guess, play
   the word, then name the difference.
+- **Italicize a letter or a sound you name**, in titles too: "ends in an
+  *i* or a *u*", "the *s* sounds like *sh*". A bare "an i or a u" reads as
+  a typo. Portuguese words stay bold or `[[word]]`.
 - **Density.** Count the facts in a note. More than one new fact means the
   note is doing too much, however short it is.
 - **Teach as "we", the teacher and the learner working it out together**,

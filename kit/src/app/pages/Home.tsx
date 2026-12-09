@@ -3,6 +3,7 @@ import { course } from "@course/course";
 import { allLessons, firstIncompleteIndex, lessonOrder, modules } from "../../content";
 import { IconArrowRight, IconCheck, IconFlame, IconStar, IconTrophy } from "../components/Icons";
 import { levelForXp, useApp } from "../store";
+import { renderInline } from "../components/Rich";
 
 export function Home() {
   const { user, progress } = useApp();
@@ -60,8 +61,8 @@ export function Home() {
               <div className="continue-kicker">
                 {started ? "Continue where you left off" : completedCount === 0 ? "Start here" : "Up next"}
               </div>
-              <div className="continue-title">{atFrontier.title}</div>
-              {atFrontier.subtitle && <div className="continue-sub">{atFrontier.subtitle}</div>}
+              <div className="continue-title">{renderInline(atFrontier.title, "ct")}</div>
+              {atFrontier.subtitle && <div className="continue-sub">{renderInline(atFrontier.subtitle, "cs")}</div>}
             </div>
             <span className="continue-arrow" aria-hidden><IconArrowRight size={24} /></span>
           </Link>
@@ -93,8 +94,8 @@ export function Home() {
                     <div key={lesson.id} className="lesson-row lesson-disabled">
                       <span className="lesson-status" aria-hidden />
                       <span className="lesson-titles">
-                        <span className="lesson-title">{lesson.title}</span>
-                        {lesson.subtitle && <span className="lesson-sub">{lesson.subtitle}</span>}
+                        <span className="lesson-title">{renderInline(lesson.title, "lt")}</span>
+                        {lesson.subtitle && <span className="lesson-sub">{renderInline(lesson.subtitle, "ls")}</span>}
                       </span>
                     </div>
                   );
@@ -119,8 +120,8 @@ export function Home() {
                       )}
                     </span>
                     <span className="lesson-titles">
-                      <span className="lesson-title">{lesson.title}</span>
-                      {lesson.subtitle && <span className="lesson-sub">{lesson.subtitle}</span>}
+                      <span className="lesson-title">{renderInline(lesson.title, "lt")}</span>
+                      {lesson.subtitle && <span className="lesson-sub">{renderInline(lesson.subtitle, "ls")}</span>}
                     </span>
                     {inProgress && p && (
                       <span className="lesson-pct">

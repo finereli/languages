@@ -551,7 +551,10 @@ In addition to kit/docs/course-writing-principles.md:
     after every answer. The respellings in this brief are for writers
     only; copying one into a lesson fails `npm test`. See CLAUDE.md,
     Pronunciation.
-12. Dry humour is welcome where the vocabulary allows it (Queria um café.
+12. Italicize every letter or sound named as such, in titles and
+    subtitles too: an *i* or a *u*, the *s* sounds like *sh*, *-ção*.
+    Titles render the same markup as notes.
+13. Dry humour is welcome where the vocabulary allows it (Queria um café.
     Não há café. / Não percebo, mas gosto muito). Never explain the joke.
-13. Check your wording with the writing skill
+14. Check your wording with the writing skill
     (`.claude/skills/writing/SKILL.md`) before you commit.

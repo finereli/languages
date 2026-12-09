@@ -170,7 +170,7 @@ export function LessonPage() {
           <div className="done-actions">
             {next ? (
               <Link className="btn btn-primary" to={`/lesson/${next.id}`}>
-                Next: {next.title} <IconArrowRight size={16} />
+                Next: {renderInline(next.title, "next")} <IconArrowRight size={16} />
               </Link>
             ) : (
               <p>You've reached the end of the course. {course.phrases.courseEnd}</p>
@@ -213,7 +213,7 @@ export function LessonPage() {
         )}
       </header>
 
-      <h1 className="lesson-name">{lesson.title}</h1>
+      <h1 className="lesson-name">{renderInline(lesson.title, "lt")}</h1>
 
       {item.type === "note" && (
         <NoteView
@@ -305,7 +305,7 @@ function NoteView({
   useEnterKey(onContinue);
   return (
     <div className="card item-card">
-      {item.title && <h2 className="note-title">{item.title}</h2>}
+      {item.title && <h2 className="note-title">{renderInline(item.title, "nt")}</h2>}
       <Rich text={item.body} className="note-body" />
       {item.speak && item.speak.length > 0 && (
         <div className="speak-row">

@@ -505,5 +505,9 @@ In addition to kit/docs/course-writing-principles.md:
 8. Don't claim what the learner already knows ("You already know
    this"); show it instead. Genuine callbacks to taught material are
    fine.
-9. Dry humour is welcome where the vocabulary allows it (Queria um café.
+9. Never write a pronunciation by hand, in a note, an `after` or a choice
+   option. Write `[[word]]` for the generated respelling and `[[word@n]]`
+   for a stress-quiz option. The rough respellings in this brief are for
+   writers only. See CLAUDE.md, Pronunciation.
+10. Dry humour is welcome where the vocabulary allows it (Queria um café.
    Não há café. / Não percebo, mas gosto muito). Never explain the joke.

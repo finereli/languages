@@ -1,5 +1,6 @@
 // Bora!: branding and copy for the kit app. See kit/src/course.ts.
 import type { CourseConfig } from "@kit/course";
+import { RESPELLING_KEY } from "./pronunciation";
 
 // An azulejo: a blue-and-white tile, a quarter of a pattern in each corner.
 function Tile({ className }: { className?: string }) {
@@ -55,6 +56,22 @@ export const course: CourseConfig = {
         <strong>estou a falar</strong>, <strong>autocarro</strong>, <strong>pequeno-almoço</strong>.
         If you've heard Brazilian Portuguese, expect it to sound different.
       </p>
+      <h3>How the course writes sounds</h3>
+      <p>
+        The green respellings come from the European Portuguese pronunciations in Wiktionary,
+        turned into English letters by one fixed table, so the same sound is always written the
+        same way. Tap one to see the original in the International Phonetic Alphabet.
+      </p>
+      <table className="respelling-key">
+        <tbody>
+          {RESPELLING_KEY.map(([symbol, sound]) => (
+            <tr key={symbol}>
+              <td><strong>{symbol}</strong></td>
+              <td>{sound}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </>
   ),
   phrases: { correct: "Certo!", bravo: "Muito bem!", courseEnd: "Parabéns!" },

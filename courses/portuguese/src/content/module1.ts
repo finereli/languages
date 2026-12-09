@@ -2,6 +2,12 @@ import type { Module } from "@kit/content/types";
 
 // Module 1 teaches sounds, one rule per lesson, with words the learner can
 // already read. It is exempt from vocabulary gating (see src/language.ts).
+//
+// Never write a pronunciation by hand. [[word]] shows the respelling the app
+// generates from Wiktionary's IPA (src/pronunciation.ts), and [[word@2]]
+// shows it with the stress moved to syllable 2, for stress quizzes. To
+// compare a sound with English, name an English word in italics: *shoe*.
+// npm test fails on anything that looks like a hand-written respelling.
 export const module1: Module = {
   id: "m1",
   title: "1. Hearing Portuguese",
@@ -17,13 +23,20 @@ export const module1: Module = {
           type: "note",
           title: "Read one way, heard another",
           body:
-            "Once you know a few rules, you can say almost any Portuguese word you see written. The other direction is harder: you hear a word and have no idea how to spell it. European Portuguese swallows half its vowels.\n\nSo this course trains your ear as well as your hands. Some exercises play a word and ask you to type it. Tap the play button as often as you like, and use Slow when you need it.",
+            "Once you know a few rules, you can say almost any Portuguese word you see written. The other direction is harder: you hear a word and have no idea how to spell it, because people in Portugal swallow half their vowels.\n\nSo this course trains your ear as well as your hands. Some exercises play a word and ask you to type it. Tap Play as often as you like, and use Slow when you need it.",
+        },
+        {
+          type: "note",
+          title: "How the course writes sounds",
+          body:
+            "When the course shows how a word sounds, it spells it out in green, like this: [[Portugal]]. The capitals are the stressed syllable. Tap the green text to see the same word in the International Phonetic Alphabet, and tap again to go back.\n\nThe spellings follow a fixed key, and you'll meet it a piece at a time. The first piece: **oo** as in *food*, **ah** as in *father*, **uh** as in *about*. The **ł** at the end of [[Portugal]] is a dark l, said with the back of your tongue. It can sound like a w, which is why many people hear *gau*.",
+          speak: ["Portugal"],
         },
         {
           type: "note",
           title: "ão",
           body:
-            "The sound you'll hear most is **ão**. Say \"ow\" (as in *now*) through your nose. The wavy line over the a, the til, means the vowel is nasal.\n\n**não** means *no* and *not*. **pão** means *bread*.",
+            "The sound you'll hear most is **ão**. Say the *ow* of *now* through your nose. The wavy line over the a, the til, means the vowel is nasal.\n\nIn the course's spelling, a small **ⁿ** after a vowel means the same thing: say it through your nose, and don't say an n. **não** means *no* and *not*: [[não]]. **pão** means *bread*: [[pão]].",
           introduces: ["sound-nasal"],
           speak: ["não", "pão"],
         },
@@ -38,7 +51,7 @@ export const module1: Module = {
           type: "note",
           title: "-tion becomes -ção",
           body:
-            "Hundreds of English words ending in **-tion** exist in Portuguese ending in **-ção**: *information* is **informação**, *situation* is **situação**.\n\nThe **ç** is a c with a tail. It always says s. So -ção says \"sow\" through the nose.",
+            "Hundreds of English words ending in **-tion** exist in Portuguese ending in **-ção**: *information* is **informação**, *situation* is **situação**.\n\nThe **ç** is a c with a tail. It always says s. So **informação** is [[informação]].",
           introduces: ["cognate-ção"],
           speak: ["informação", "situação"],
         },
@@ -83,7 +96,7 @@ export const module1: Module = {
           type: "note",
           title: "Two of them",
           body:
-            "For the plural, ão turns into **ões** and an s goes on the end: **informações**, **nações**. Say \"oinsh\" through your nose.\n\nThat final s sounds like sh. Lesson 3 explains why.",
+            "For the plural, ão turns into **ões** and an s goes on the end: **informações**, [[informações]].\n\nThat final s sounds like the *sh* in *shoe*. Lesson 3 explains why.",
           introduces: ["plural-ções"],
           speak: ["informações", "nações"],
         },
@@ -107,7 +120,7 @@ export const module1: Module = {
           type: "note",
           title: "Not only -ção",
           body:
-            "ão turns up well beyond -ção words. You already know **não** and **pão**. The same sound ends *hand* (**mão**) and *dog* (**cão**). Once your ear is tuned to it, you'll hear it everywhere.",
+            "ão turns up well beyond -ção words. You already know **não** and **pão**. The same sound ends *hand*, **mão** [[mão]], and *dog*, **cão** [[cão]]. Once your ear is tuned to it, you'll hear it everywhere.",
           speak: ["mão", "cão"],
         },
         {
@@ -134,25 +147,25 @@ export const module1: Module = {
           type: "note",
           title: "A rule that works",
           body:
-            "You can tell which syllable is stressed just by looking at a word.\n\nIf it ends in a vowel (a, e, o, maybe with an s after it), stress the second-to-last syllable: **CA-sa**, **res-tau-RAN-te**.\n\nIf it ends in a consonant, an i, a u or a nasal, stress the last: **Por-tu-GAL**, **in-for-ma-ÇÃO**.",
+            "You can tell which syllable is stressed just by looking at a word.\n\nIf it ends in a vowel (a, e or o, maybe with an s after it), stress the second-to-last syllable: **casa** [[casa]].\n\nIf it ends in a consonant, an i, a u or a nasal, stress the last: **Portugal** [[Portugal]], **informação** [[informação]].",
           introduces: ["stress-rule"],
-          speak: ["casa", "restaurante", "Portugal", "informação"],
+          speak: ["casa", "Portugal", "informação"],
         },
         {
           type: "choice",
           prompt: "Where's the stress in **Portugal**?",
-          options: ["POR-tu-gal", "por-TU-gal", "por-tu-GAL"],
+          options: ["[[Portugal@1]]", "[[Portugal@2]]", "[[Portugal@3]]"],
           correct: 2,
-          after: "Por-tu-GAL. It ends in a consonant, so the last syllable takes the stress.",
+          after: "[[Portugal]]. It ends in a consonant, so the last syllable takes the stress.",
           speak: "Portugal",
           reviews: ["stress-rule"],
         },
         {
           type: "choice",
           prompt: "And in **importante**?",
-          options: ["im-POR-tan-te", "im-por-TAN-te", "im-por-tan-TE"],
+          options: ["[[importante@2]]", "[[importante@3]]", "[[importante@4]]"],
           correct: 1,
-          after: "Im-por-TAN-te. It ends in a vowel, so the second-to-last.",
+          after: "[[importante]]. It ends in a vowel, so the second-to-last.",
           speak: "importante",
           reviews: ["stress-rule"],
         },
@@ -160,16 +173,16 @@ export const module1: Module = {
           type: "note",
           title: "Accents overrule",
           body:
-            "When a word breaks the rule, it carries an accent mark to say so. The stress goes wherever the accent is: **ca-FÉ**, **MÚ-si-ca**, **TÁ-xi**.\n\nThat's the main job of an accent in Portuguese: it tells you where to lean.",
+            "When a word breaks the rule, it carries an accent mark to say so. The stress goes wherever the accent is: **café** [[café]], **música** [[música]], **táxi** [[táxi]].\n\nThat's the main job of an accent in Portuguese: it tells you where to lean.",
           reviews: ["stress-rule"],
           speak: ["café", "música", "táxi"],
         },
         {
           type: "choice",
           prompt: "Where's the stress in **música**?",
-          options: ["MÚ-si-ca", "mu-SI-ca", "mu-si-CA"],
+          options: ["[[música@1]]", "[[música@2]]", "[[música@3]]"],
           correct: 0,
-          after: "MÚ-si-ca. The accent wins over the rule.",
+          after: "[[música]]. The accent wins over the rule.",
           speak: "música",
           reviews: ["stress-rule"],
         },
@@ -184,16 +197,16 @@ export const module1: Module = {
           type: "note",
           title: "The vowels that vanish",
           body:
-            "Now the strange part. In Portugal, vowels that aren't stressed shrink.\n\nAn unstressed **o** sounds like u. An unstressed **e** almost disappears, and at the end of a word it usually does. **restaurante** sounds like \"rush-tau-RANT\". **importante** sounds like \"im-pur-TANT\".\n\nThis is the main reason European Portuguese is hard to follow at first. It isn't sloppiness; everyone talks like this.",
+            "Now the strange part. In Portugal, vowels that aren't stressed shrink.\n\nAn unstressed **o** usually becomes **oo**. An unstressed **e** almost disappears, and at the end of a word it usually does. The course writes that barely-there vowel as an apostrophe: **importante** is [[importante]], **restaurante** is [[restaurante]].\n\nThis is the main reason European Portuguese is hard to follow at first. Everyone talks like this; it isn't sloppy speech.",
           introduces: ["vowel-reduction"],
-          speak: ["restaurante", "importante", "diferente", "presidente"],
+          speak: ["importante", "restaurante", "diferente", "presidente"],
         },
         {
           type: "choice",
-          prompt: "Someone says something like \"dif-RENT\". Which word is it?",
+          prompt: "You hear [[diferente]]. How is it spelled?",
           options: ["diferente", "diferent", "difrente"],
           correct: 0,
-          after: "Diferente. The spelling keeps every vowel; the speaker drops two of them.",
+          after: "Diferente. The spelling keeps every vowel, even the two you can barely hear.",
           speak: "diferente",
           reviews: ["vowel-reduction"],
         },
@@ -209,14 +222,14 @@ export const module1: Module = {
           prompt: "Type the Portuguese for **president**.",
           answer: "presidente",
           hint: "English -ent gets an e on the end.",
-          after: "Presidente, said roughly \"pr'zi-DENT\".",
+          after: "Presidente: [[presidente]].",
           reviews: ["vowel-reduction"],
         },
         {
           type: "note",
           title: "Obrigado",
           body:
-            "*Thank you* is **obrigado**: literally *obliged*. Both unstressed o's sound like u: \"u-bri-GA-du\".\n\nIt's an adjective, so it agrees with whoever is speaking. A man says **obrigado**, a woman says **obrigada**, whoever they're thanking.",
+            "*Thank you* is **obrigado**: literally *obliged*. It sounds like [[obrigado]]. The first o is open, the **aw** of *law*. The last one is unstressed, so it shrinks to **oo**.\n\nIt's an adjective, so it agrees with whoever is speaking. A man says **obrigado**, a woman says **obrigada** [[obrigada]], whoever they're thanking.",
           introduces: ["obrigado-gender"],
           speak: ["obrigado", "obrigada"],
         },
@@ -231,7 +244,7 @@ export const module1: Module = {
           type: "exercise",
           prompt: "Tom thanks Yael. What does he say?",
           answer: "obrigado",
-          after: "Obrigado: \"u-bri-GA-du\".",
+          after: "Obrigado: [[obrigado]].",
           reviews: ["obrigado-gender", "vowel-reduction"],
         },
         {
@@ -245,7 +258,7 @@ export const module1: Module = {
           type: "exercise",
           prompt: "Type the Portuguese for **restaurant**.",
           answer: "restaurante",
-          after: "Restaurante, said \"rush-tau-RANT\". Next lesson explains the sh.",
+          after: "Restaurante: [[restaurante]]. The next lesson explains the **sh**.",
           reviews: ["vowel-reduction"],
         },
       ],
@@ -259,7 +272,7 @@ export const module1: Module = {
           type: "note",
           title: "The hissing language",
           body:
-            "At the end of a word, **s** sounds like sh: **mais** (*more*) sounds like \"maish\". Before most consonants it does too: **turistas** sounds like \"tu-RISH-tash\".\n\n**escola** (*school*) loses its first e as well, so it comes out \"SHKO-la\".",
+            "At the end of a word, **s** sounds like the *sh* in *shoe*: **mais** (*more*) is [[mais]]. Before most consonants it does too: **turistas** is [[turistas]].\n\n**escola** (*school*) loses its first e as well, so it comes out [[escola]].",
           introduces: ["sound-s"],
           speak: ["mais", "turistas", "escola"],
         },
@@ -267,15 +280,15 @@ export const module1: Module = {
           type: "listen",
           answer: "mais",
           hint: "More. Four letters.",
-          after: "Mais: more, said \"maish\".",
+          after: "Mais: more, [[mais]].",
           reviews: ["sound-s"],
         },
         {
           type: "choice",
-          prompt: "How does **turistas** end?",
-          options: ["\"tass\"", "\"tash\"", "\"taz\""],
+          prompt: "What does the final s of **turistas** sound like?",
+          options: ["the *s* in *sit*", "the *sh* in *shoe*", "the *z* in *zoo*"],
           correct: 1,
-          after: "\"Tash\". Both s's in turistas say sh.",
+          after: "Sh: [[turistas]]. Both s's in turistas say sh.",
           speak: "turistas",
           reviews: ["sound-s"],
         },
@@ -283,16 +296,16 @@ export const module1: Module = {
           type: "note",
           title: "Between two vowels, z",
           body:
-            "Between two vowels, s says z: **casa** (*house, home*) is \"KA-za\".\n\nBefore a soft consonant like b, d or m, it says zh, the s in *pleasure*: **Lisboa** is \"lizh-BO-a\".",
+            "Between two vowels, s says z: **casa** (*house, home*) is [[casa]].\n\nBefore a soft consonant like b, d or m, it says **zh**, the s in *pleasure*: **Lisboa** is [[Lisboa]].",
           reviews: ["sound-s"],
           speak: ["casa", "Lisboa"],
         },
         {
           type: "choice",
-          prompt: "How do you say **casa**?",
-          options: ["KA-sa", "KA-za", "KA-sha"],
+          prompt: "What does the s in **casa** sound like?",
+          options: ["the *s* in *sit*", "the *z* in *zoo*", "the *sh* in *shoe*"],
           correct: 1,
-          after: "KA-za. One s between two vowels says z.",
+          after: "Z: [[casa]]. One s between two vowels says z.",
           speak: "casa",
           reviews: ["sound-s"],
         },
@@ -307,14 +320,14 @@ export const module1: Module = {
           type: "listen",
           answer: "escola",
           hint: "School. The first vowel is written but not said.",
-          after: "Escola: school. You heard \"SHKO-la\" and wrote e-s-c-o-l-a.",
+          after: "Escola: school. You heard [[escola]] and wrote e-s-c-o-l-a.",
           reviews: ["sound-s", "vowel-reduction"],
         },
         {
           type: "note",
           title: "-ty becomes -dade",
           body:
-            "English words ending in **-ty** often end in **-dade**: *city* is **cidade**, *university* is **universidade**.\n\nThe word ends in e, so the stress is on DA, and the final e vanishes: \"si-DAD\". The c says s, as it always does before e or i.",
+            "English words ending in **-ty** often end in **-dade**: *city* is **cidade**, *university* is **universidade**.\n\nThe word ends in e, so the stress falls on DA, and the final e vanishes: [[cidade]]. The c says s, as it always does before e or i.",
           introduces: ["cognate-dade"],
           speak: ["cidade", "universidade"],
         },
@@ -336,7 +349,7 @@ export const module1: Module = {
           prompt: "Two cities?",
           options: ["cidades", "cidadas", "cidadis"],
           correct: 0,
-          after: "Cidades, said \"si-DADSH\": the e vanishes and the s says sh.",
+          after: "Cidades, [[cidades]]: the e vanishes and the s says sh.",
           speak: "cidades",
           reviews: ["cognate-dade", "sound-s"],
         },
@@ -356,7 +369,7 @@ export const module1: Module = {
           type: "exercise",
           prompt: "Type the Portuguese for **home**.",
           answer: "casa",
-          hint: "\"KA-za\", with one s.",
+          hint: "It has one s, said like a z.",
           after: "Casa is house and home both.",
           reviews: ["sound-s"],
         },
@@ -377,7 +390,7 @@ export const module1: Module = {
           type: "note",
           title: "lh and nh",
           body:
-            "**nh** sounds like the ny in *canyon*: **vinho** (*wine*) is \"VI-nyu\", **Espanha** (*Spain*) is \"shPA-nya\".\n\n**lh** sounds like the lli in *million*: **trabalho** (*work*) is \"tra-BA-lyu\".",
+            "**nh** sounds like the ny in *canyon*: **vinho** (*wine*) is [[vinho]], **Espanha** (*Spain*) is [[Espanha]].\n\n**lh** sounds like the lli in *million*: **trabalho** (*work*) is [[trabalho]].",
           introduces: ["sound-letter-pairs"],
           speak: ["vinho", "Espanha", "trabalho"],
         },
@@ -386,7 +399,7 @@ export const module1: Module = {
           prompt: "What's **vinho**?",
           options: ["vine", "vinegar", "wine"],
           correct: 2,
-          after: "Vinho: wine. \"VI-nyu\".",
+          after: "Vinho: wine, [[vinho]].",
           speak: "vinho",
           reviews: ["sound-letter-pairs"],
         },
@@ -401,7 +414,7 @@ export const module1: Module = {
           type: "note",
           title: "ch and j",
           body:
-            "**ch** always sounds like sh: **chá** (*tea*) is \"sha\", **chocolate** is \"shu-ku-LAT\".\n\n**j** sounds like the s in *pleasure*: **já** (*already, now*) is \"zha\". So does **g** before e or i.",
+            "**ch** always sounds like the *sh* in *shoe*: **chá** (*tea*) is [[chá]], **chocolate** is [[chocolate]].\n\n**j** sounds like the s in *pleasure*, which the course writes **zh**: **já** (*already, now*) is [[já]]. So does **g** before e or i.",
           reviews: ["sound-letter-pairs"],
           speak: ["chá", "chocolate", "já"],
         },
@@ -414,10 +427,10 @@ export const module1: Module = {
         },
         {
           type: "choice",
-          prompt: "How do you say **chocolate**?",
-          options: ["cho-co-LA-te", "shu-ku-LAT", "cho-ko-LAT"],
+          prompt: "How do you say the ch in **chocolate**?",
+          options: ["the *ch* in *chair*", "the *sh* in *shoe*", "the *k* in *kite*"],
           correct: 1,
-          after: "\"Shu-ku-LAT\": ch says sh, the o's shrink to u, and the final e vanishes. Three rules in one word.",
+          after: "Sh: [[chocolate]]. ch says sh, both o's shrink to oo, and the final e vanishes. Three rules in one word.",
           speak: "chocolate",
           reviews: ["sound-letter-pairs", "vowel-reduction"],
         },
@@ -425,7 +438,7 @@ export const module1: Module = {
           type: "note",
           title: "Two kinds of r",
           body:
-            "An r at the start of a word, and a double rr anywhere, is said at the back of the throat, like a French r: **rua** (*street*), **carro** (*car*).\n\nA single r between vowels is a quick tap of the tongue, as in Spanish: **caro** (*expensive*). So **carro** and **caro** are different words.",
+            "An r at the start of a word, and a double rr anywhere, is said at the back of the throat, like a French r. The course writes it **rr**: **rua** (*street*) is [[rua]], **carro** (*car*) is [[carro]].\n\nA single r between vowels is a quick tap of the tongue, as in Spanish, and the course writes it **r**: **caro** (*expensive*) is [[caro]]. So **carro** and **caro** are different words.",
           reviews: ["sound-letter-pairs"],
           speak: ["rua", "carro", "caro"],
         },
@@ -456,7 +469,7 @@ export const module1: Module = {
           type: "note",
           title: "Greeting the neighbours",
           body:
-            "**olá** is *hello*. Most people add the time of day:\n\n**bom dia**: good morning, until lunch.\n**boa tarde**: good afternoon, until dark.\n**boa noite**: good evening, and good night.\n\nWhen you leave, **até logo**: *see you later*. **bom** is nasal, like não: the m isn't said, it just closes the vowel.",
+            "**olá** is *hello*. Most people add the time of day:\n\n**bom dia** [[bom dia]]: good morning, until lunch.\n**boa tarde** [[boa tarde]]: good afternoon, until dark.\n**boa noite** [[boa noite]]: good evening, and good night.\n\nWhen you leave, **até logo** [[até logo]]: *see you later*. The m of **bom** isn't said: it only makes the o nasal.",
           speak: ["olá", "bom dia", "boa tarde", "boa noite", "até logo"],
         },
         {
@@ -483,7 +496,7 @@ export const module1: Module = {
           type: "exercise",
           prompt: "You're leaving. Say **see you later**.",
           answer: "até logo",
-          after: "Até logo. \"a-TÉ LO-gu\": the final o shrinks to u.",
+          after: "Até logo: [[até logo]]. The final o shrinks to oo.",
           reviews: ["vowel-reduction"],
         },
         {
@@ -497,7 +510,7 @@ export const module1: Module = {
           type: "note",
           title: "Every sound",
           body:
-            "That's every sound Portuguese has that English doesn't. You can now read any word aloud and be roughly right, and you know why the words you hear sound shorter than the words you read.\n\nNext module: sentences.",
+            "You've now met every sound Portuguese has that English doesn't. You can read any word aloud and be roughly right, and you know why the words you hear sound shorter than the words you read.\n\nThe full key for the course's respellings is on the Method page. Next module: sentences.",
         },
       ],
     },

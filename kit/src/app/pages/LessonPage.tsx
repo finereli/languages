@@ -15,7 +15,7 @@ import { emptyNotes, langNotes, NOTE_LOCALES } from "../../content/lang-notes";
 import { IconArrowRight, IconChevronLeft, IconLightbulb, IconSparkles, IconVolume, IconX } from "../components/Icons";
 import { checkAnswer, exerciseSpeakText, finalizeTranslit, type CheckResult } from "../check";
 import { AnswerInput, useTranslitPref } from "../components/AnswerInput";
-import { Rich } from "../components/Rich";
+import { Rich, renderInline } from "../components/Rich";
 import { SpeakButton } from "../components/SpeakButton";
 import { playTTS } from "../audio";
 import { useApp } from "../store";
@@ -498,7 +498,7 @@ function ChoiceView({
           else if (settled && i === picked) cls += " choice-wrong";
           return (
             <button key={i} className={cls} disabled={settled} onClick={() => setPicked(i)}>
-              {opt}
+              {renderInline(opt, `o${i}`, true)}
             </button>
           );
         })}

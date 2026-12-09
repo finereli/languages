@@ -1,6 +1,7 @@
 // European Portuguese for the kit: how words look, how answers compare,
 // typing, and the validator lists. See kit/src/course.ts for each field.
 import type { LanguageSpec, ParallelSpec, ValidationSpec } from "@kit/course";
+import { respell, ipa } from "./pronunciation";
 
 // Strip accents and the cedilla: "informaçao", "informacao" and "informação"
 // all fold to the same thing. Only used to grade a near miss as "almost":
@@ -17,6 +18,8 @@ export const language: LanguageSpec = {
   foldAnswer: (s) => s.normalize("NFC"),
   looseFold: stripMarks,
   helperChars: ["ã", "õ", "á", "é", "í", "ó", "ú", "â", "ê", "ô", "à", "ç"],
+  // [[word]] in content: generated from Wiktionary's IPA, see src/pronunciation.ts.
+  pronounce: { respell, ipa },
 };
 
 // English only. Eli, Yael and Tom don't speak Spanish, French or Italian.

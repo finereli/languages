@@ -14,6 +14,8 @@
     "icons": "node scripts/make-icons.mjs",
     "report:health": "node ../../kit/scripts/health-report.mjs",
     "report:dynamics": "node ../../kit/scripts/dynamics-report.mjs",
-    "report:weaving": "node ../../kit/scripts/weaving-report.mjs"
+    "report:weaving": "node ../../kit/scripts/weaving-report.mjs",
+    "pron:fetch": "node scripts/fetch-pronunciation.mjs",
+    "pron:check": "node scripts/check-pronunciation.mjs"
   }
 }

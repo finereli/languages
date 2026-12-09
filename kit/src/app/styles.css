@@ -959,3 +959,33 @@ h2 {
   padding-left: 22px;
   padding-right: 22px;
 }
+
+/* Generated pronunciation: [[word]] in content. Tap flips respelling and IPA. */
+.pron {
+  display: inline;
+  font: inherit;
+  font-style: italic;
+  color: var(--green);
+  background: none;
+  border: none;
+  border-bottom: 1px dotted currentColor;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pron-static {
+  border-bottom: none;
+  cursor: default;
+}
+.choice-btn .pron {
+  color: inherit;
+  border-bottom: none;
+}
+.respelling-key {
+  border-collapse: collapse;
+  margin: 8px 0 16px;
+}
+.respelling-key td {
+  padding: 4px 16px 4px 0;
+  vertical-align: top;
+}

@@ -25,6 +25,24 @@ those missing modules.
 - `./deploy.sh` - build and deploy to portuguese.finereli.com
 - `npm run db:migrate` / `npm run db:migrate:local` - D1 migrations
 
+## Pronunciation
+
+Never write a pronunciation by hand. Lessons write `[[word]]` and the app
+shows a respelling generated from Wiktionary's European Portuguese IPA
+(`src/content/pronunciation.json`) through one table in
+`src/pronunciation.ts`; tapping it shows the IPA. `[[word@2]]` moves the
+stress to syllable 2, for stress quizzes. To compare a sound with English,
+name an English word in italics (*shoe*). `npm test` fails on a word with
+no data and on anything shaped like a hand-written respelling.
+
+- `npm run pron:fetch -- --missing` - fetch new words after adding
+  vocabulary. When Wiktionary won't guess an open or closed e/o, add the
+  word to `scripts/pronunciation-overrides.json` (mark only the vowel).
+- `npm run pron:check` - compare with eSpeak NG (`apt-get install
+  espeak-ng`) and list words to review; the last run is in
+  `docs/pronunciation-review.md`. A wrong respelling for one sound is a
+  fix to one row of the table, not to the lessons.
+
 ## Setup
 
 Live at portuguese.finereli.com: worker bora-portuguese, D1 bora-db.

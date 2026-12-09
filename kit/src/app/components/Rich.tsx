@@ -1,18 +1,47 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
+import { language } from "@course/language";
 
 // Renders the mini-markdown used in course content:
-// paragraphs (blank line), bullet lists ("- "), **bold**, *italic*.
+// paragraphs (blank line), bullet lists ("- "), **bold**, *italic*, and
+// [[word]] pronunciation chips (see LanguageSpec.pronounce).
 
-function renderInline(text: string, keyPrefix: string): ReactNode[] {
+// A generated respelling; tap to see the IPA it came from.
+function Pron({ text, inert }: { text: string; inert?: boolean }) {
+  const [showIpa, setShowIpa] = useState(false);
+  const [word, at] = text.split("@");
+  const p = language.pronounce;
+  if (!p) return <>{word}</>;
+  const respelling = p.respell(word, at ? Number(at) : undefined) ?? word;
+  if (at || inert) return <span className="pron pron-static">{respelling}</span>;
+  return (
+    <button
+      type="button"
+      className="pron"
+      onClick={(e) => {
+        e.stopPropagation();
+        setShowIpa((v) => !v);
+      }}
+      title={showIpa ? "Show the respelling" : "Show the IPA"}
+    >
+      {showIpa ? p.ipa(word) ?? word : respelling}
+    </button>
+  );
+}
+
+// inert: render [[word]] as text, for places a button can't go (inside a
+// choice button).
+export function renderInline(text: string, keyPrefix: string, inert = false): ReactNode[] {
   const nodes: ReactNode[] = [];
-  const re = /\*\*(.+?)\*\*|\*(.+?)\*/g;
+  const re = /\*\*(.+?)\*\*|\*(.+?)\*|\[\[(.+?)\]\]/g;
   let last = 0;
   let match: RegExpExecArray | null;
   let i = 0;
   while ((match = re.exec(text))) {
     if (match.index > last) nodes.push(text.slice(last, match.index));
     if (match[1] !== undefined) {
-      nodes.push(<strong key={`${keyPrefix}b${i}`}>{match[1]}</strong>);
+      nodes.push(<strong key={`${keyPrefix}b${i}`}>{renderInline(match[1], `${keyPrefix}b${i}`, inert)}</strong>);
+    } else if (match[3] !== undefined) {
+      nodes.push(<Pron key={`${keyPrefix}p${i}`} text={match[3]} inert={inert} />);
     } else {
       nodes.push(<em key={`${keyPrefix}i${i}`}>{match[2]}</em>);
     }

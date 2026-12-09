@@ -63,11 +63,11 @@ export const course: CourseConfig = {
         <strong>estou a falar</strong>, <strong>autocarro</strong>, <strong>pequeno-almoço</strong>.
         If you've heard Brazilian Portuguese, expect it to sound different.
       </p>
-      <h3>How the course writes sounds</h3>
+      <h3>How we write sounds</h3>
       <p>
-        The green respellings come from the European Portuguese pronunciations in Wiktionary,
-        turned into English letters by one fixed table, so the same sound is always written the
-        same way. Capitals mark the stressed syllable.
+        We take the green respellings from the European Portuguese pronunciations in Wiktionary
+        and turn them into English letters with one fixed table, so we always write the same sound
+        the same way. Capitals mark the loud syllable.
       </p>
       <table className="respelling-key">
         <tbody>

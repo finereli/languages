@@ -16,7 +16,7 @@ export const module1: Module = {
   id: "m1",
   title: "1. Hearing Portuguese",
   blurb:
-    "Portuguese words often look like Spanish or Italian ones, but people in Portugal say them differently. Eight short lessons, one sound at a time, so you can read a word aloud and recognize it when you hear it.",
+    "Portuguese words often look like Spanish or Italian ones, but in Portuguese we say them differently. Eight short lessons, one sound at a time, so you can read a word aloud and recognize it when you hear it.",
   lessons: [
     {
       id: "m1l1",
@@ -27,13 +27,13 @@ export const module1: Module = {
           type: "note",
           title: "Your ears first",
           body:
-            "Portuguese words often look like Spanish or Italian ones. People in Portugal say them differently, and that's what makes Portuguese hard to follow at first.\n\nSo this module is about listening. Each lesson takes one sound: you hear it, the course names it, and then you practise until you can pick it out. Tap Play as often as you like, and use Slow when you need it.",
+            "Portuguese words often look like Spanish or Italian ones, but in Portuguese we say them differently. That's what makes it hard to follow at first.\n\nSo we'll start by listening. Each lesson takes one sound: we listen to it, give it a name, and practise until you can pick it out. Tap Play as often as you like, and use Slow when you need it.",
         },
         {
           type: "note",
           title: "Casa",
           body:
-            "**casa** means *house*. It's the same word in Spanish and Italian, so you may expect it to end in a full *ah*.\n\nPlay it, and listen to the last a.",
+            "**casa** means *house*. It's the same word in Spanish and Italian, so you'd probably expect it to end in a full *ah*.\n\nLet's play it and listen to the last a.",
           speak: ["casa"],
         },
         {
@@ -46,7 +46,7 @@ export const module1: Module = {
           type: "note",
           title: "Two a's",
           body:
-            "The first a in **casa** is a full *ah*, as in *father*. The last one is short and dull, like the *a* in *about*.\n\nSame letter, two sounds.",
+            "In English we'd say both a's the same way. In Portuguese we don't: the first a in **casa** is a full *ah*, as in *father*, and the last one is short and dull, like the *a* in *about*.\n\nSame letter, two sounds.",
           introduces: ["sound-reduced-a"],
           speak: ["casa"],
         },
@@ -61,14 +61,14 @@ export const module1: Module = {
         },
         {
           type: "note",
-          title: "How the course writes sounds",
+          title: "How we write sounds",
           body:
-            "When the course shows how a word sounds, it writes it in green: [[casa]].\n\n**ah** is the full a and **uh** is the short one. The capitals show the syllable you say loudest.\n\nYou'll also notice a z. In this word the s sounds like z, and lesson 4 explains why.",
+            "When we want to show how a word sounds, we'll write it in green: [[casa]].\n\n**ah** is the full a and **uh** is the short one. The capitals show the syllable we say loudest.\n\nYou'll also notice a z. In this word we say the s as z, and we'll come back to that in lesson 4.",
           speak: ["casa"],
         },
         {
           type: "choice",
-          prompt: "**batata** means *potato*. Play it. Which a is the full one?",
+          prompt: "**batata** means *potato*. Let's listen. Which a is the full one?",
           options: ["the first", "the second", "the third"],
           correct: 1,
           after: "The second: [[batata]]. That's the loud syllable, and the a's on either side of it are short.",
@@ -93,7 +93,7 @@ export const module1: Module = {
           type: "note",
           title: "At the end of a word",
           body:
-            "An a at the end of a word is nearly always the short one. **sopa** (*soup*) is [[sopa]], and **boa** (*good*) is [[boa]].",
+            "At the end of a word we nearly always say the short a. **sopa** (*soup*) is [[sopa]], and **boa** (*good*) is [[boa]].",
           speak: ["sopa", "boa"],
           reviews: ["sound-reduced-a"],
         },
@@ -117,7 +117,7 @@ export const module1: Module = {
           type: "note",
           title: "Which a is which?",
           body:
-            "So Portuguese has two a's, full and short, and writes both the same way. You can tell them apart by which syllable is loud: the a in the loud syllable stays full, and the others go short.\n\nThe next lesson shows how to find the loud syllable just by reading.",
+            "So we have two a's, full and short, and we write both the same way. To tell them apart, we look at which syllable is loud: the a in the loud syllable stays full, and the others go short.\n\nIn the next lesson we'll see how to find the loud syllable just by reading.",
         },
       ],
     },
@@ -130,7 +130,7 @@ export const module1: Module = {
           type: "note",
           title: "Look at the end",
           body:
-            "Every Portuguese word has one loud syllable, and you can find it by looking at how the word ends.\n\nIf it ends in a plain **a**, **e** or **o**, with no mark over it, the loud syllable is the second-to-last: [[casa]], [[batata]].",
+            "Every Portuguese word has one loud syllable, and we can find it by looking at how the word ends.\n\nIf it ends in a plain **a**, **e** or **o**, with no mark over it, we make the second-to-last syllable loud: [[casa]], [[batata]].",
           introduces: ["stress-rule"],
           speak: ["casa", "batata"],
         },
@@ -156,7 +156,7 @@ export const module1: Module = {
           type: "note",
           title: "An s on the end",
           body:
-            "An s after the last letter doesn't change anything. **casas** (*houses*) is still loud on the first syllable, like **casa**.",
+            "An s after the last letter doesn't change anything. In **casas** (*houses*) we still say the first syllable loudest, as in **casa**.",
           speak: ["casas"],
           reviews: ["stress-rule"],
         },
@@ -180,7 +180,7 @@ export const module1: Module = {
           type: "note",
           title: "Every other ending",
           body:
-            "With any other ending, the loud syllable is the last one. That covers an i or a u, and consonants like l, r and z.\n\n**aqui** (*here*) is [[aqui]]. **hotel** and **Portugal** are loud at the end too.",
+            "With any other ending, we make the last syllable loud. That covers an i or a u, and consonants like l, r and z.\n\n**aqui** (*here*) is [[aqui]]. We say **hotel** and **Portugal** loud at the end too.",
           introduces: ["stress-last"],
           speak: ["aqui", "hotel", "Portugal"],
         },
@@ -214,7 +214,7 @@ export const module1: Module = {
           type: "note",
           title: "Accent marks",
           body:
-            "Some words don't follow these rules. They carry an accent mark, and the loud syllable is wherever the mark is.\n\n**café** is [[café]]. **música** is [[música]].",
+            "Some words don't follow these rules, and we mark them with an accent. The loud syllable is wherever the mark is.\n\n**café** is [[café]]. **música** is [[música]].",
           introduces: ["stress-accent"],
           speak: ["café", "música"],
         },
@@ -247,7 +247,7 @@ export const module1: Module = {
           type: "note",
           title: "Why it matters",
           body:
-            "Now you can find the loud syllable in any word you read. The next lessons build on it, because the vowels in the quiet syllables are the ones you barely hear.",
+            "Now you can find the loud syllable in any word you read. We'll need that in the next lessons, because the vowels in the quiet syllables are the ones we barely say.",
         },
       ],
     },
@@ -260,7 +260,7 @@ export const module1: Module = {
           type: "note",
           title: "A quiet o",
           body:
-            "**bolo** means *cake*. You might expect its two o's to sound the same. Play it.\n\nThe first o is in the loud syllable, so it stays a full *oh*. The last one is quiet, and it shrinks to *oo*, as in *food*: [[bolo]].",
+            "**bolo** means *cake*. You'd probably expect its two o's to sound the same. Let's listen.\n\nThe first o is in the loud syllable, so we say a full *oh*. The last one is quiet, and we shrink it to *oo*, as in *food*: [[bolo]].",
           introduces: ["sound-reduced-o"],
           speak: ["bolo"],
         },
@@ -291,7 +291,7 @@ export const module1: Module = {
           type: "note",
           title: "A quiet e",
           body:
-            "A quiet e shrinks even more. At the end of a word you often can't hear it at all.\n\n**sete** (*seven*) is [[sete]], and **nove** (*nine*) is [[nove]]. The course writes that almost-missing vowel as an apostrophe.",
+            "We shrink a quiet e even more. At the end of a word we often hardly say it at all.\n\n**sete** (*seven*) is [[sete]], and **nove** (*nine*) is [[nove]]. We write that almost-missing vowel as an apostrophe.",
           introduces: ["sound-vanishing-e"],
           speak: ["sete", "nove"],
         },
@@ -321,7 +321,7 @@ export const module1: Module = {
           type: "note",
           title: "In the middle too",
           body:
-            "A quiet e in the middle of a word shrinks the same way. **telefone** looks like it has four clear syllables. In Portugal you hear only one clear vowel, the loud o: [[telefone]].",
+            "In the middle of a word we shrink a quiet e the same way. **telefone** looks like it has four clear syllables, but we say only one clear vowel, the loud o: [[telefone]].",
           speak: ["telefone"],
           reviews: ["sound-vanishing-e"],
         },
@@ -356,7 +356,7 @@ export const module1: Module = {
           type: "note",
           title: "s at the end",
           body:
-            "You make a plural by adding an s, as in English: one **bolo**, two **bolos**. But in Portugal an s at the end of a word sounds like the *sh* in *shoe*: [[bolos]].\n\nThe Spanish word *más* is **mais** (*more*) in Portuguese, and it ends in sh: [[mais]].",
+            "We make a plural by adding an s, as in English: one **bolo**, two **bolos**. But at the end of a word, we say the s like the *sh* in *shoe*: [[bolos]].\n\nThe Spanish word *más* is **mais** (*more*) in Portuguese, and we end it with sh: [[mais]].",
           introduces: ["sound-s-sh"],
           speak: ["bolos", "mais"],
         },
@@ -387,7 +387,7 @@ export const module1: Module = {
           type: "note",
           title: "Before a consonant",
           body:
-            "An s before most other consonants sounds like sh too. **festa** (*party*) is [[festa]], and **escola** (*school*) is [[escola]]. The first e of escola is quiet, so the sh comes almost first.",
+            "Before most other consonants, we say an s as sh too. **festa** (*party*) is [[festa]], and **escola** (*school*) is [[escola]]. The first e of escola is quiet, so the sh comes almost first.",
           speak: ["festa", "escola"],
           reviews: ["sound-s-sh"],
         },
@@ -411,7 +411,7 @@ export const module1: Module = {
           type: "note",
           title: "Between two vowels",
           body:
-            "An s between two vowels sounds like z. You heard it in lesson 1: [[casa]]. **mesa** (*table*) is [[mesa]].",
+            "Between two vowels, we say an s as z. You heard it in lesson 1: [[casa]]. **mesa** (*table*) is [[mesa]].",
           introduces: ["sound-s-z"],
           speak: ["casa", "mesa"],
         },
@@ -456,7 +456,7 @@ export const module1: Module = {
           type: "note",
           title: "A tapped r",
           body:
-            "A single r between two vowels is a quick tap of the tongue, like the *tt* in *better* the way Americans say it. **caro** (*expensive*) is [[caro]], and **agora** (*now*) is [[agora]].",
+            "For a single r between two vowels, we give the tongue one quick tap, like the *tt* in *better* the way Americans say it. **caro** (*expensive*) is [[caro]], and **agora** (*now*) is [[agora]].",
           introduces: ["sound-tap-r"],
           speak: ["caro", "agora"],
         },
@@ -488,7 +488,7 @@ export const module1: Module = {
           type: "note",
           title: "An r in the throat",
           body:
-            "An r at the start of a word, and a double rr anywhere, is different. You say it at the back of your throat, like a French r. The course writes it **rr**.\n\n**rua** (*street*) is [[rua]]. **carro** (*car*) is [[carro]].",
+            "An r at the start of a word, and a double rr anywhere, are different. We say them at the back of the throat, like a French r, and we write that sound **rr**.\n\n**rua** (*street*) is [[rua]]. **carro** (*car*) is [[carro]].",
           introduces: ["sound-throat-r"],
           speak: ["rua", "carro"],
         },
@@ -540,7 +540,7 @@ export const module1: Module = {
           type: "note",
           title: "ão",
           body:
-            "**não** means *no* and *not*. You may expect it to sound like the Spanish *no*. Play it.\n\nIt's close to the *ow* in *now*, with the air coming out through your nose. The wavy line over the a, called a til, is what tells you. The course writes a vowel said through the nose with a small **ⁿ** after it: [[não]].",
+            "**não** means *no* and *not*. You'd probably expect it to sound like the Spanish *no*. Let's listen.\n\nWe say something close to the *ow* in *now*, with the air coming out through the nose. The wavy line over the a, called a til, tells us to do that. We write a vowel said through the nose with a small **ⁿ** after it: [[não]].",
           introduces: ["sound-nasal"],
           speak: ["não"],
         },
@@ -571,7 +571,7 @@ export const module1: Module = {
           type: "note",
           title: "More ão",
           body:
-            "The same sound ends **mão** (*hand*) and **cão** (*dog*): [[mão]], [[cão]]. Once you know it, you'll hear it everywhere.",
+            "We say the same sound at the end of **mão** (*hand*) and **cão** (*dog*): [[mão]], [[cão]]. Once you know it, you'll hear it everywhere.",
           speak: ["mão", "cão"],
           reviews: ["sound-nasal"],
         },
@@ -586,7 +586,7 @@ export const module1: Module = {
           type: "note",
           title: "ç",
           body:
-            "**ç** is a c with a tail, called a cedilla. It sounds like s, every time. **praça** (*town square*) is [[praça]].",
+            "**ç** is a c with a tail, called a cedilla. We say it as s, every time. **praça** (*town square*) is [[praça]].",
           introduces: ["sound-ç"],
           speak: ["praça"],
         },
@@ -611,7 +611,7 @@ export const module1: Module = {
           type: "note",
           title: "-tion becomes -ção",
           body:
-            "Hundreds of English words that end in **-tion** have a Portuguese twin that ends in **-ção**. *Nation* is **nação**, and *information* is **informação**.\n\nBecause -ção ends in a sound through the nose, the loud syllable is the last one: [[nação]].",
+            "Hundreds of English words that end in **-tion** have a Portuguese twin that ends in **-ção**. *Nation* is **nação**, and *information* is **informação**.\n\n-ção ends in a sound through the nose, so we make it the loud syllable: [[nação]].",
           introduces: ["cognate-ção"],
           speak: ["nação", "informação"],
         },
@@ -656,7 +656,7 @@ export const module1: Module = {
           type: "note",
           title: "The l in Portugal",
           body:
-            "An l at the end of a word is said with the back of your tongue raised. It's darker than an English l, and to English ears it can sound like a w. That's why **Portugal** can sound like it ends in *gau*: [[Portugal]].\n\nThe course writes that l as **ł**.",
+            "At the end of a word, we say an l with the back of the tongue raised. It's darker than an English l, and to English ears it can sound like a w. That's why **Portugal** can sound like it ends in *gau*: [[Portugal]].\n\nWe write that l as **ł**.",
           introduces: ["sound-dark-l"],
           speak: ["Portugal"],
         },
@@ -688,7 +688,7 @@ export const module1: Module = {
           type: "note",
           title: "Obrigado",
           body:
-            "*Thank you* is **obrigado**. It means *obliged*. Play it.\n\nThe first o is open, like the *aw* in *law*. The last o is quiet, so it shrinks to *oo*, as in **bolo**.",
+            "*Thank you* is **obrigado**. It means *obliged*. Let's listen.\n\nWe say the first o open, like the *aw* in *law*. The last o is quiet, so we shrink it to *oo*, as in **bolo**.",
           speak: ["obrigado"],
           reviews: ["sound-reduced-o"],
         },
@@ -703,7 +703,7 @@ export const module1: Module = {
           type: "note",
           title: "A soft d",
           body:
-            "Play **obrigado** again and listen to the d. It's softer than an English d: your tongue barely touches, and it comes out close to the *th* in *this*. The course writes it **dh**: [[obrigado]].\n\nMost d's in the middle or at the end of a word are soft like this. At the start of a word the d is hard, as in English: **dia** (*day*) is [[dia]].",
+            "Let's play **obrigado** again and listen to the d. It's softer than an English d: the tongue barely touches, and it comes out close to the *th* in *this*. We write it **dh**: [[obrigado]].\n\nWe say most d's in the middle or at the end of a word softly like this. At the start of a word the d is hard, as in English: **dia** (*day*) is [[dia]].",
           introduces: ["sound-soft-d"],
           speak: ["obrigado", "dia"],
         },
@@ -728,7 +728,7 @@ export const module1: Module = {
           type: "note",
           title: "Obrigada",
           body:
-            "**obrigado** works like an adjective, so its ending matches the person speaking, not the person you thank. A man says **obrigado**. A woman says **obrigada**: [[obrigada]].",
+            "**obrigado** works like an adjective, so its ending matches the person speaking, not the person we're thanking. A man says **obrigado**. A woman says **obrigada**: [[obrigada]].",
           introduces: ["obrigado-gender"],
           speak: ["obrigado", "obrigada"],
         },
@@ -756,7 +756,7 @@ export const module1: Module = {
         {
           type: "note",
           title: "Olá",
-          body: "**olá** is *hello*, at any time of day: [[olá]]. The mark over the last a makes it the loud syllable.",
+          body: "**olá** is *hello*, at any time of day: [[olá]]. The mark over the last a tells us it's the loud syllable.",
           speak: ["olá"],
           reviews: ["stress-accent"],
         },
@@ -764,7 +764,7 @@ export const module1: Module = {
           type: "note",
           title: "Bom dia",
           body:
-            "Most people add the time of day. Until lunch, it's **bom dia**, *good morning*: [[bom dia]].",
+            "We usually add the time of day. Until lunch, we say **bom dia**, *good morning*: [[bom dia]].",
           speak: ["bom dia"],
         },
         {
@@ -777,7 +777,7 @@ export const module1: Module = {
           type: "note",
           title: "The m in bom",
           body:
-            "Listen to **bom** again. You don't hear the m. An m at the end of a syllable works like the til: it makes the vowel before it go through your nose.",
+            "Let's listen to **bom** again. We don't say the m. An m at the end of a syllable works like the til: it tells us to say the vowel before it through the nose.",
           speak: ["bom dia"],
           reviews: ["sound-nasal"],
         },
@@ -792,7 +792,7 @@ export const module1: Module = {
           type: "note",
           title: "Boa tarde",
           body:
-            "From lunch until dark, it's **boa tarde**, *good afternoon*: [[boa tarde]].\n\nYou've met every sound in **tarde**: a tapped r, a soft d after it, and an e at the end that almost vanishes.",
+            "From lunch until dark, we say **boa tarde**, *good afternoon*: [[boa tarde]].\n\nYou've met every sound in **tarde**: a tapped r, a soft d after it, and an e at the end that almost vanishes.",
           speak: ["boa tarde"],
           reviews: ["sound-soft-d", "sound-vanishing-e"],
         },
@@ -813,7 +813,7 @@ export const module1: Module = {
         {
           type: "note",
           title: "Boa noite",
-          body: "After dark, **boa noite** means both *good evening* and *good night*: [[boa noite]].",
+          body: "After dark, we say **boa noite**. It means both *good evening* and *good night*: [[boa noite]].",
           speak: ["boa noite"],
         },
         {
@@ -835,7 +835,7 @@ export const module1: Module = {
           type: "note",
           title: "Até logo",
           body:
-            "When you leave, say **até logo**, *see you later*: [[até logo]].\n\nThe mark over the e makes it the loud syllable. The last o of **logo** is quiet, so it shrinks to *oo*.",
+            "When we leave, we say **até logo**, *see you later*: [[até logo]].\n\nThe mark over the e tells us it's the loud syllable. The last o of **logo** is quiet, so we shrink it to *oo*.",
           speak: ["até logo"],
           reviews: ["stress-accent", "sound-reduced-o"],
         },
@@ -856,7 +856,7 @@ export const module1: Module = {
           type: "note",
           title: "What you can hear now",
           body:
-            "You can pick out the short a, the oo, the missing e, the two kinds of s, the two r's, the sound through the nose, the dark l and the soft d. That's most of what makes Portuguese sound the way it does.\n\nA few more sounds, like the nh in **vinho** (*wine*), come later, with the first words that need them. The full key to the green respellings is on the Method page. The next module starts on sentences.",
+            "You can now pick out the short a, the oo, the missing e, the two kinds of s, the two r's, the sound through the nose, the dark l and the soft d. That's most of what makes Portuguese sound the way it does.\n\nWe'll meet a few more sounds, like the nh in **vinho** (*wine*), later, with the first words that need them. The full key to the green respellings is on the Method page. In the next module we start on sentences.",
         },
       ],
     },

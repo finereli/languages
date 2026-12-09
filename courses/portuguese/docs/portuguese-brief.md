@@ -528,7 +528,9 @@ In addition to kit/docs/course-writing-principles.md:
    and sound part ways: -ção, vowel reduction, final s, tem/têm, e/é,
    avó/avô.
 8. Prompts and notes are English-primary. Portuguese in **bold** in
-   notes.
+   notes. Notes speak as "we", the teacher and learner together ("let's
+   listen", "in Portuguese we say it as sh"), and "you" for what only the
+   learner does. The course is never the subject.
 9. The kit validator checks every word against concepts.ts and
    cognates.ts. Closed-class words (articles, pronouns,
    contractions, small prepositions, numbers) are on the validator's

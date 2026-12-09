@@ -57,7 +57,12 @@ Read every note as the learner, who knows only what earlier items taught.
   the word, then name the difference.
 - **Density.** Count the facts in a note. More than one new fact means the
   note is doing too much, however short it is.
-- **Talk to the learner as "you".** Not "the student", not "we".
+- **Teach as "we", the teacher and the learner working it out together**,
+  the way Language Transfer does: "Let's listen", "we write it in green",
+  "in English we'd say both a's the same way; in Portuguese we don't". Use
+  "you" for what only the learner does ("you'd probably expect", "tap
+  Play"). Never make the course or the app the subject ("the course writes
+  it rr"). The Bulgarian and Macedonian courses predate this rule.
 - **Don't claim what the learner knows** ("You already know this", "As you
   know"). Show it with a callback to something taught: "You met **não** in
   lesson 1."

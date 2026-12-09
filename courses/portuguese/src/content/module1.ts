@@ -63,7 +63,7 @@ export const module1: Module = {
           type: "note",
           title: "How we write sounds",
           body:
-            "When we want to show how a word sounds, we'll write it in green: [[casa]].\n\n**ah** is the full a and **uh** is the short one. The capitals show the syllable we say loudest.\n\nYou'll also notice a z. In this word we say the s as z, and we'll come back to that in lesson 4.",
+            "When we want to show how a word sounds, we'll write it in green: [[casa]].\n\n**ah** is the full a and **uh** is the short one. The capitals show the syllable we say loudest.\n\nYou'll also notice a z. In this word we say the s as z, and we'll come back to that in a later lesson.",
           speak: ["casa"],
         },
         {
@@ -252,6 +252,79 @@ export const module1: Module = {
       ],
     },
     {
+      id: "m1l2b",
+      title: "A tight o and e",
+      subtitle: "They don't slide the way English does",
+      items: [
+        {
+          type: "note",
+          title: "A tight o",
+          body:
+            "In English, *oh* slides. Say *go* slowly and you'll feel your lips start open and close in toward *oo* at the end.\n\nIn Portuguese we don't slide. We round our lips from the start and hold them still, so to English ears our o can sound close to *oo*. **sopa** (*soup*) is [[sopa]].",
+          introduces: ["sound-closed-o"],
+          speak: ["sopa"],
+        },
+        {
+          type: "listen",
+          answer: "sopa",
+          hint: "Soup. It may sound close to oo, but we write an o.",
+          after: "Sopa: soup.",
+          reviews: ["sound-closed-o"],
+        },
+        {
+          type: "choice",
+          prompt: "**boa** means *good*. You hear [[boa]]. How is it spelled?",
+          options: ["boa", "bua", "boua"],
+          correct: 0,
+          after: "Boa. A tight o, then the short a.",
+          speak: "boa",
+          reviews: ["sound-closed-o"],
+        },
+        {
+          type: "exercise",
+          prompt: "Type the Portuguese for **soup**.",
+          answer: "sopa",
+          reviews: ["sound-closed-o"],
+        },
+        {
+          type: "note",
+          title: "A tight e",
+          body:
+            "English *ay* slides too. Say *day* slowly and it ends close to *ee*.\n\nWe hold our e still and stop before the slide. **mesa** (*table*) is [[mesa]]. The s sounds like z here, as it did in **casa**; we'll get to why soon.",
+          introduces: ["sound-closed-e"],
+          speak: ["mesa"],
+        },
+        {
+          type: "listen",
+          answer: "mesa",
+          hint: "Table.",
+          after: "Mesa: table.",
+          reviews: ["sound-closed-e"],
+        },
+        {
+          type: "choice",
+          prompt: "You hear [[mesa]]. How is it spelled?",
+          options: ["mesa", "meisa", "mesah"],
+          correct: 0,
+          after: "Mesa. A tight e, then the short a.",
+          speak: "mesa",
+          reviews: ["sound-closed-e"],
+        },
+        {
+          type: "exercise",
+          prompt: "Type the Portuguese for **table**.",
+          answer: "mesa",
+          reviews: ["sound-closed-e"],
+        },
+        {
+          type: "note",
+          title: "In the loud syllable",
+          body:
+            "In every word so far, the tight o or e was in the loud syllable. In the next lesson we'll hear what happens to an o or an e when its syllable is quiet.",
+        },
+      ],
+    },
+    {
       id: "m1l3",
       title: "The o and e you barely hear",
       subtitle: "Quiet syllables shrink",
@@ -260,7 +333,7 @@ export const module1: Module = {
           type: "note",
           title: "A quiet o",
           body:
-            "**bolo** means *cake*. You'd probably expect its two o's to sound the same. Let's listen.\n\nThe first o is in the loud syllable, so we say it in full. But our full o is tighter than the English *oh* in *go*: we round our lips and hold them still, so to English ears it can sound close to *oo*. The last one is quiet, and we shrink it all the way to *oo*, as in *food*: [[bolo]].",
+            "**bolo** means *cake*. You'd probably expect its two o's to sound the same. Let's listen.\n\nThe first o is in the loud syllable, so it's the tight o from the last lesson. The last one is quiet, and we shrink it all the way to *oo*, as in *food*: [[bolo]].",
           introduces: ["sound-reduced-o"],
           speak: ["bolo"],
         },

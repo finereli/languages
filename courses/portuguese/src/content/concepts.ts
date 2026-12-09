@@ -42,6 +42,8 @@ export const concepts: Concept[] = [
   { id: "stress-rule", kind: "pattern", name: "Stress: a word ending in a plain a, e or o (+s) is loud on the second-to-last syllable", requires: [], frequency: 5, complexity: 2 },
   { id: "stress-last", kind: "pattern", name: "Stress: any other ending is loud on the last syllable", requires: ["stress-rule"], frequency: 5, complexity: 1 },
   { id: "stress-accent", kind: "pattern", name: "Stress: an accent mark puts the loud syllable where the mark is", requires: ["stress-rule"], frequency: 5, complexity: 1 },
+  { id: "sound-closed-o", kind: "pattern", name: "A tight o: lips rounded and still, no glide; can sound close to oo (sopa)", requires: [], frequency: 5, complexity: 2 },
+  { id: "sound-closed-e", kind: "pattern", name: "A tight e: held still, no glide into ee (mesa)", requires: [], frequency: 5, complexity: 2 },
   { id: "sound-reduced-o", kind: "pattern", name: "A quiet o says oo (bolo)", requires: ["stress-rule"], frequency: 5, complexity: 2 },
   { id: "sound-vanishing-e", kind: "pattern", name: "A quiet e nearly vanishes (sete, telefone)", requires: ["stress-rule"], frequency: 5, complexity: 2 },
   { id: "sound-s-sh", kind: "pattern", name: "s says sh at the end of a word and before most consonants", requires: [], frequency: 5, complexity: 2 },

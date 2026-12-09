@@ -18,9 +18,9 @@
 const SOUND_OF = {
   uh: "sound-reduced-a", "'": "sound-vanishing-e", sh: "sound-s-sh", "ⁿ": "sound-nasal",
   rr: "sound-throat-r", r: "sound-tap-r", "ł": "sound-dark-l", dh: "sound-soft-d",
-  ny: "sound-nh", ly: "sound-lh", zh: "sound-zh",
+  ny: "sound-nh", ly: "sound-lh", zh: "sound-zh", oh: "sound-closed-o", ay: "sound-closed-e",
 };
-const SYMBOLS = /rr|sh|zh|ny|ly|dh|uh|ⁿ|ł|'|r/g;
+const SYMBOLS = /rr|sh|zh|ny|ly|dh|uh|oh|ay|ⁿ|ł|'|r/g;
 
 export default async function ({ course, errors, strings }) {
   const taught = new Set();

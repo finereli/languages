@@ -1,4 +1,5 @@
-const VERSION = "bora-v1";
+// Bump VERSION to drop every cached file on the next visit.
+const VERSION = "bora-v2";
 const SHELL = ["/", "/manifest.webmanifest", "/favicon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -16,6 +17,14 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function save(request, res) {
+  if (res.ok) {
+    const copy = res.clone();
+    caches.open(VERSION).then((cache) => cache.put(request, copy));
+  }
+  return res;
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
@@ -24,32 +33,18 @@ self.addEventListener("fetch", (event) => {
   // API calls are always live (TTS audio is cached client-side in IndexedDB).
   if (url.pathname.startsWith("/api/")) return;
 
-  if (request.mode === "navigate") {
-    // Network-first so deploys show up; cached shell keeps the app usable offline.
-    event.respondWith(
-      fetch(request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(VERSION).then((cache) => cache.put("/", copy));
-          return res;
-        })
-        .catch(() => caches.match("/"))
-    );
+  // Build output has a hash in its name, so a cached copy is never stale.
+  if (url.pathname.startsWith("/assets/")) {
+    event.respondWith(caches.match(request).then((cached) => cached || fetch(request).then((res) => save(request, res))));
     return;
   }
 
-  // Hashed assets: cache-first.
+  // Everything else - the page, the manifest, icons - keeps its name across
+  // deploys, so go to the network first and use the cache only offline.
+  const key = request.mode === "navigate" ? "/" : request;
   event.respondWith(
-    caches.match(request).then(
-      (cached) =>
-        cached ||
-        fetch(request).then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(VERSION).then((cache) => cache.put(request, copy));
-          }
-          return res;
-        })
-    )
+    fetch(request)
+      .then((res) => save(key, res))
+      .catch(() => caches.match(key))
   );
 });

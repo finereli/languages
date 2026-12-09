@@ -60,14 +60,13 @@ export interface LanguageSpec {
   helperChars: string[];
   /**
    * Generated pronunciation, for languages whose spelling doesn't show how a
-   * word sounds. Content writes [[word]] and the app shows respell(word) as
-   * a chip that flips to ipa(word) on tap; [[word@2]] shows the respelling
+   * word sounds. Content writes [[word]] and the app shows respell(word);
+   * [[word@2]] shows the respelling
    * with the stress moved to syllable 2 (for stress quizzes). Without this
    * field, [[word]] renders as the plain word.
    */
   pronounce?: {
     respell(text: string, stressAt?: number): string | undefined;
-    ipa(text: string): string | undefined;
   };
 }
 

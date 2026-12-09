@@ -113,12 +113,6 @@ export function respell(text: string, stressAt?: number): string | undefined {
   return out.join(" ");
 }
 
-/** IPA for a word or phrase, e.g. "[puɾ.tuˈɣaɫ]". */
-export function ipa(text: string): string | undefined {
-  const parts = text.trim().split(/\s+/).map((w) => parse(w)?.ipa);
-  return parts.every(Boolean) ? parts.join(" ") : undefined;
-}
-
 export function syllableCount(word: string): number | undefined {
   return parse(word)?.syllables.length;
 }

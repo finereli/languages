@@ -30,8 +30,10 @@ those missing modules.
 Never write a pronunciation by hand. Lessons write `[[word]]` and the app
 shows a respelling generated from Wiktionary's European Portuguese IPA
 (`src/content/pronunciation.json`) through one table in
-`src/pronunciation.ts`; tapping it shows the IPA. `[[word@2]]` moves the
-stress to syllable 2, for stress quizzes. To compare a sound with English,
+`src/pronunciation.ts`. `[[word@2]]` moves the stress to syllable 2, for
+stress quizzes. Use `[[word]]` in notes about how a word sounds and in
+afters that explain a sound, not as decoration after every answer; the
+audio is always one tap away. To compare a sound with English,
 name an English word in italics (*shoe*). `npm test` fails on a word with
 no data and on anything shaped like a hand-written respelling.
 

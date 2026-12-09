@@ -29,7 +29,7 @@ export const module1: Module = {
           type: "note",
           title: "How the course writes sounds",
           body:
-            "When the course shows how a word sounds, it spells it out in green, like this: [[Portugal]]. The capitals are the stressed syllable. Tap the green text to see the same word in the International Phonetic Alphabet, and tap again to go back.\n\nThe spellings follow a fixed key, and you'll meet it a piece at a time. The first piece: **oo** as in *food*, **ah** as in *father*, **uh** as in *about*. The **ł** at the end of [[Portugal]] is a dark l, said with the back of your tongue. It can sound like a w, which is why many people hear *gau*.",
+            "When the course shows how a word sounds, it spells it out in green, like this: [[Portugal]]. The capitals are the stressed syllable.\n\nThe spellings follow a fixed key, and you'll meet it a piece at a time. The first piece: **oo** as in *food*, **ah** as in *father*, **uh** as in *about*. The **ł** at the end of [[Portugal]] is a dark l, said with the back of your tongue. It can sound like a w, which is why many people hear *gau*.",
           speak: ["Portugal"],
         },
         {
@@ -222,7 +222,7 @@ export const module1: Module = {
           prompt: "Type the Portuguese for **president**.",
           answer: "presidente",
           hint: "English -ent gets an e on the end.",
-          after: "Presidente: [[presidente]].",
+          after: "Presidente. The final e is written but barely said.",
           reviews: ["vowel-reduction"],
         },
         {
@@ -244,7 +244,7 @@ export const module1: Module = {
           type: "exercise",
           prompt: "Tom thanks Yael. What does he say?",
           answer: "obrigado",
-          after: "Obrigado: [[obrigado]].",
+          after: "Obrigado. Tom is speaking, so it ends in o.",
           reviews: ["obrigado-gender", "vowel-reduction"],
         },
         {
@@ -280,7 +280,7 @@ export const module1: Module = {
           type: "listen",
           answer: "mais",
           hint: "More. Four letters.",
-          after: "Mais: more, [[mais]].",
+          after: "Mais: more.",
           reviews: ["sound-s"],
         },
         {
@@ -399,7 +399,7 @@ export const module1: Module = {
           prompt: "What's **vinho**?",
           options: ["vine", "vinegar", "wine"],
           correct: 2,
-          after: "Vinho: wine, [[vinho]].",
+          after: "Vinho: wine.",
           speak: "vinho",
           reviews: ["sound-letter-pairs"],
         },

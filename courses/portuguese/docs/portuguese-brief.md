@@ -509,7 +509,8 @@ In addition to kit/docs/course-writing-principles.md:
    fine.
 9. Never write a pronunciation by hand, in a note, an `after` or a choice
    option. Write `[[word]]` for the generated respelling and `[[word@n]]`
-   for a stress-quiz option. The respellings in this brief come from the
+   for a stress-quiz option. Use it where a note or an after is about a
+   sound, not after every answer. The respellings in this brief come from the
    same data, but copying one into a lesson by hand still fails `npm
    test`. See CLAUDE.md, Pronunciation.
 10. Dry humour is welcome where the vocabulary allows it (Queria um café.

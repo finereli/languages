@@ -67,7 +67,7 @@ export const course: CourseConfig = {
       <p>
         The green respellings come from the European Portuguese pronunciations in Wiktionary,
         turned into English letters by one fixed table, so the same sound is always written the
-        same way. Tap one to see the original in the International Phonetic Alphabet.
+        same way. Capitals mark the stressed syllable.
       </p>
       <table className="respelling-key">
         <tbody>

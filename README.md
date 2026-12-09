@@ -58,8 +58,7 @@ would read it, when what I heard was closer to *poor-too-gau*. The model
 had written every pronunciation by hand, and it was guessing. Now none
 are written by hand: the course takes each word's European Portuguese
 pronunciation from Wiktionary and turns it into English letters with one
-fixed table, so the same sound is always spelled the same way, and you
-can tap any respelling to see the original IPA. It's also the point where I merged the three courses into
+fixed table, so the same sound is always spelled the same way. It's also the point where I merged the three courses into
 this repository, with a shared kit for building the next one.
 
 I don't speak any of these languages well yet. That's the point. I learn

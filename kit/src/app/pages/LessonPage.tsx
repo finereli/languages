@@ -498,7 +498,7 @@ function ChoiceView({
           else if (settled && i === picked) cls += " choice-wrong";
           return (
             <button key={i} className={cls} disabled={settled} onClick={() => setPicked(i)}>
-              {renderInline(opt, `o${i}`, true)}
+              {renderInline(opt, `o${i}`)}
             </button>
           );
         })}

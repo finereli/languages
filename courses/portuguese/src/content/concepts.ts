@@ -37,15 +37,30 @@ export type Concept = GrammarConcept | FunctionWordConcept | WordConcept;
 
 export const concepts: Concept[] = [
   // === Module 1: Hearing Portuguese ===
-  { id: "sound-nasal", kind: "pattern", name: "Nasal vowels: ão, ã, õe, and m/n closing a syllable", requires: [], frequency: 5, complexity: 2 },
-  { id: "cognate-ção", kind: "pattern", name: "-tion → -ção (always feminine)", requires: ["sound-nasal"], frequency: 4, complexity: 1 },
-  { id: "plural-ções", kind: "pattern", name: "-ção → -ções in the plural", requires: ["cognate-ção"], frequency: 3, complexity: 1 },
-  { id: "stress-rule", kind: "pattern", name: "Stress: second-to-last after a vowel, last after a consonant, -i, -u or a nasal; an accent mark overrides", requires: [], frequency: 5, complexity: 2 },
-  { id: "vowel-reduction", kind: "pattern", name: "Unstressed vowels shrink: o says u, final -e vanishes", requires: ["stress-rule"], frequency: 5, complexity: 3 },
-  { id: "obrigado-gender", kind: "pattern", name: "obrigado / obrigada follow the speaker's gender", requires: ["vowel-reduction"], frequency: 5, complexity: 1 },
-  { id: "sound-s", kind: "pattern", name: "s says sh at the end and before a consonant, z between vowels", requires: [], frequency: 5, complexity: 2 },
-  { id: "cognate-dade", kind: "pattern", name: "-ty → -dade (always feminine)", requires: ["stress-rule"], frequency: 4, complexity: 1 },
-  { id: "sound-letter-pairs", kind: "pattern", name: "lh, nh, ch, ç, soft j/g, and the two r's", requires: [], frequency: 5, complexity: 2 },
+  // Module 1: one sound per concept, in the order the lessons teach them.
+  { id: "sound-reduced-a", kind: "pattern", name: "A quiet a is short: the uh in about (casa)", requires: [], frequency: 5, complexity: 2 },
+  { id: "stress-rule", kind: "pattern", name: "Stress: a word ending in a plain a, e or o (+s) is loud on the second-to-last syllable", requires: [], frequency: 5, complexity: 2 },
+  { id: "stress-last", kind: "pattern", name: "Stress: any other ending is loud on the last syllable", requires: ["stress-rule"], frequency: 5, complexity: 1 },
+  { id: "stress-accent", kind: "pattern", name: "Stress: an accent mark puts the loud syllable where the mark is", requires: ["stress-rule"], frequency: 5, complexity: 1 },
+  { id: "sound-reduced-o", kind: "pattern", name: "A quiet o says oo (bolo)", requires: ["stress-rule"], frequency: 5, complexity: 2 },
+  { id: "sound-vanishing-e", kind: "pattern", name: "A quiet e nearly vanishes (sete, telefone)", requires: ["stress-rule"], frequency: 5, complexity: 2 },
+  { id: "sound-s-sh", kind: "pattern", name: "s says sh at the end of a word and before most consonants", requires: [], frequency: 5, complexity: 2 },
+  { id: "sound-s-z", kind: "pattern", name: "s between two vowels says z", requires: [], frequency: 5, complexity: 1 },
+  { id: "sound-tap-r", kind: "pattern", name: "One r between vowels is a quick tap", requires: [], frequency: 5, complexity: 1 },
+  { id: "sound-throat-r", kind: "pattern", name: "r at the start of a word, and rr, are said in the throat", requires: ["sound-tap-r"], frequency: 5, complexity: 2 },
+  { id: "sound-nasal", kind: "pattern", name: "Nasal vowels: ão, ã, and m/n closing a syllable", requires: [], frequency: 5, complexity: 2 },
+  { id: "sound-ç", kind: "pattern", name: "ç says s", requires: [], frequency: 4, complexity: 1 },
+  { id: "cognate-ção", kind: "pattern", name: "-tion → -ção (always feminine)", requires: ["sound-nasal", "sound-ç"], frequency: 4, complexity: 1 },
+  { id: "sound-dark-l", kind: "pattern", name: "An l that ends a syllable is dark (Portugal)", requires: [], frequency: 5, complexity: 1 },
+  { id: "sound-soft-d", kind: "pattern", name: "A d inside a word is soft, close to the th in this (obrigado)", requires: [], frequency: 5, complexity: 1 },
+  { id: "obrigado-gender", kind: "pattern", name: "obrigado / obrigada follow the speaker's gender", requires: [], frequency: 5, complexity: 1 },
+  // Sounds taught later, with the first word that needs them (see the brief).
+  { id: "plural-ções", kind: "pattern", name: "-ção → -ções in the plural", requires: ["cognate-ção", "sound-s-sh"], frequency: 3, complexity: 1 },
+  { id: "cognate-dade", kind: "pattern", name: "-ty → -dade (always feminine)", requires: ["stress-rule", "sound-soft-d"], frequency: 4, complexity: 1 },
+  { id: "sound-nh", kind: "pattern", name: "nh says ny, as in canyon (vinho)", requires: [], frequency: 4, complexity: 1 },
+  { id: "sound-ch", kind: "pattern", name: "ch says sh (chá)", requires: [], frequency: 4, complexity: 1 },
+  { id: "sound-zh", kind: "pattern", name: "j, g before e/i, and s before a voiced consonant say zh (hoje, Lisboa)", requires: [], frequency: 4, complexity: 2 },
+  { id: "sound-lh", kind: "pattern", name: "lh says ly, as in million (trabalho)", requires: [], frequency: 4, complexity: 1 },
 
   // === Module 2: You already speak some Portuguese ===
   { id: "é-it-is", kind: "grammar", name: "é - it is (no word for 'it')", requires: [], frequency: 5, complexity: 1 },
@@ -132,23 +147,20 @@ export const concepts: Concept[] = [
   { id: "weather-estar", kind: "pattern", name: "Weather with estar (está frio, está a chover)", requires: ["estar-a-progressive"], frequency: 4, complexity: 1 },
 
   // === Words, by the lesson that introduces them ===
-  // --- m1l1 ---
-  { id: "pão", kind: "word", name: "pão - bread", pos: "noun", gender: "m", lesson: "m1l1", requires: [], frequency: 4, complexity: 1, forms: {"base": ["pão"], "plural-s": ["pães"]} },
-  // --- m1l2 ---
-  { id: "obrigado", kind: "word", name: "obrigado - thank you (said by a man; obrigada by a woman)", pos: "other", lesson: "m1l2", requires: [], frequency: 4, complexity: 1, forms: {"base": ["obrigado", "obrigada"]} },
-  // --- m1l3 ---
-  { id: "casa", kind: "word", name: "casa - house, home", pos: "noun", gender: "f", lesson: "m1l3", requires: [], frequency: 4, complexity: 1, forms: {"base": ["casa"], "plural-s": ["casas"]} },
-  { id: "mais", kind: "word", name: "mais - more", pos: "adv", lesson: "m1l3", requires: [], frequency: 4, complexity: 1, forms: {"base": ["mais"]} },
-  // --- m1l4 ---
-  { id: "vinho", kind: "word", name: "vinho - wine", pos: "noun", gender: "m", lesson: "m1l4", requires: [], frequency: 4, complexity: 1, forms: {"base": ["vinho"], "plural-s": ["vinhos"]} },
-  { id: "chá", kind: "word", name: "chá - tea", pos: "noun", gender: "m", lesson: "m1l4", requires: [], frequency: 4, complexity: 1, forms: {"base": ["chá"], "plural-s": ["chás"]} },
-  { id: "carro", kind: "word", name: "carro - car", pos: "noun", gender: "m", lesson: "m1l4", requires: [], frequency: 4, complexity: 1, forms: {"base": ["carro"], "plural-s": ["carros"]} },
-  { id: "rua", kind: "word", name: "rua - street", pos: "noun", gender: "f", lesson: "m1l4", requires: [], frequency: 4, complexity: 1, forms: {"base": ["rua"], "plural-s": ["ruas"]} },
-  { id: "olá", kind: "word", name: "olá - hello", pos: "other", lesson: "m1l4", requires: [], frequency: 4, complexity: 1, forms: {"base": ["olá"]} },
-  { id: "bom dia", kind: "word", name: "bom dia - good morning", pos: "other", lesson: "m1l4", requires: [], frequency: 4, complexity: 1, forms: {"base": ["bom dia", "dia"]} },
-  { id: "boa tarde", kind: "word", name: "boa tarde - good afternoon", pos: "other", lesson: "m1l4", requires: [], frequency: 4, complexity: 1, forms: {"base": ["boa tarde", "tarde"]} },
-  { id: "boa noite", kind: "word", name: "boa noite - good evening, good night", pos: "other", lesson: "m1l4", requires: [], frequency: 4, complexity: 1, forms: {"base": ["boa noite", "noite"]} },
-  { id: "até logo", kind: "word", name: "até logo - see you later", pos: "other", lesson: "m1l4", requires: [], frequency: 4, complexity: 1, forms: {"base": ["até logo", "até", "logo"]} },
+  { id: "pão", kind: "word", name: "pão - bread", pos: "noun", gender: "m", lesson: "m1l6", requires: [], frequency: 4, complexity: 1, forms: {"base": ["pão"], "plural-s": ["pães"]} },
+  { id: "obrigado", kind: "word", name: "obrigado - thank you (said by a man; obrigada by a woman)", pos: "other", lesson: "m1l7", requires: [], frequency: 4, complexity: 1, forms: {"base": ["obrigado", "obrigada"]} },
+  { id: "casa", kind: "word", name: "casa - house, home", pos: "noun", gender: "f", lesson: "m1l1", requires: [], frequency: 4, complexity: 1, forms: {"base": ["casa"], "plural-s": ["casas"]} },
+  { id: "mais", kind: "word", name: "mais - more", pos: "adv", lesson: "m1l4", requires: [], frequency: 4, complexity: 1, forms: {"base": ["mais"]} },
+  // --- module 1 (sound samples; vinho and chá wait for m3l1) ---
+  { id: "vinho", kind: "word", name: "vinho - wine", pos: "noun", gender: "m", lesson: "m3l1", requires: [], frequency: 4, complexity: 1, forms: {"base": ["vinho"], "plural-s": ["vinhos"]} },
+  { id: "chá", kind: "word", name: "chá - tea", pos: "noun", gender: "m", lesson: "m3l1", requires: [], frequency: 4, complexity: 1, forms: {"base": ["chá"], "plural-s": ["chás"]} },
+  { id: "carro", kind: "word", name: "carro - car", pos: "noun", gender: "m", lesson: "m1l5", requires: [], frequency: 4, complexity: 1, forms: {"base": ["carro"], "plural-s": ["carros"]} },
+  { id: "rua", kind: "word", name: "rua - street", pos: "noun", gender: "f", lesson: "m1l5", requires: [], frequency: 4, complexity: 1, forms: {"base": ["rua"], "plural-s": ["ruas"]} },
+  { id: "olá", kind: "word", name: "olá - hello", pos: "other", lesson: "m1l8", requires: [], frequency: 4, complexity: 1, forms: {"base": ["olá"]} },
+  { id: "bom dia", kind: "word", name: "bom dia - good morning", pos: "other", lesson: "m1l8", requires: [], frequency: 4, complexity: 1, forms: {"base": ["bom dia", "dia"]} },
+  { id: "boa tarde", kind: "word", name: "boa tarde - good afternoon", pos: "other", lesson: "m1l8", requires: [], frequency: 4, complexity: 1, forms: {"base": ["boa tarde", "tarde"]} },
+  { id: "boa noite", kind: "word", name: "boa noite - good evening, good night", pos: "other", lesson: "m1l8", requires: [], frequency: 4, complexity: 1, forms: {"base": ["boa noite", "noite"]} },
+  { id: "até logo", kind: "word", name: "até logo - see you later", pos: "other", lesson: "m1l8", requires: [], frequency: 4, complexity: 1, forms: {"base": ["até logo", "até", "logo"]} },
   // --- m2l1 ---
   { id: "ser", kind: "word", name: "ser - to be (what something is)", pos: "verb", lesson: "m2l1", requires: [], frequency: 4, complexity: 1, forms: {"base": ["ser"], "é-it-is": ["é"], "ser-present": ["sou", "és", "somos", "são"], "past-irregular": ["fui", "foste", "foi", "fomos", "foram"], "imperfect": ["era", "eras", "éramos", "eram"]} },
   // --- m2l2 ---

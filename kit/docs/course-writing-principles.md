@@ -25,6 +25,14 @@ learner only needs to absorb one new pronoun at a time.
 **Test:** if an exercise requires two things the learner hasn't
 individually practiced yet, you've skipped a thought.
 
+**How small is one thought?** One thing the learner could get wrong on
+its own: a sound, a form, a word, a word order. If a note needs "and" to
+say what it teaches, it's two notes. Give each one at least two
+exercises before the next arrives. When in doubt, go slower: every
+course so far went too fast, never too slow. A rule the learner hasn't
+met yet, slipped into an aside ("as it always does before e or i"), is a
+thought too, and usually an untaught one.
+
 ## 2. No vertical lists
 
 The guidebook's strongest structural warning. "We don't run through

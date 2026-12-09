@@ -154,6 +154,11 @@
   "phonemic": "/ɐˌɛ.ɾɔˈpoɾ.tu/",
   "source": "entry"
  },
+ "agora": {
+  "ipa": "[ɐˈɣɔ.ɾɐ]",
+  "phonemic": "/ɐˈɡɔ.ɾɐ/",
+  "source": "entry"
+ },
  "ainda": {
   "ipa": "/ɐˈĩ.dɐ/",
   "phonemic": "/ɐˈĩ.dɐ/",
@@ -348,6 +353,11 @@
   "ipa": "/ˈbɐ̃.kuʃ/",
   "phonemic": "/ˈbɐ̃.kuʃ/",
   "source": "generated"
+ },
+ "batata": {
+  "ipa": "/bɐˈta.tɐ/",
+  "phonemic": "/bɐˈta.tɐ/",
+  "source": "default"
  },
  "bebe": {
   "ipa": "[ˈbɛ.βɨ]",
@@ -953,6 +963,16 @@
   "ipa": "[kõˈti.ɣu]",
   "phonemic": "/kõˈti.ɡu/",
   "source": "default"
+ },
+ "copo": {
+  "ipa": "/ˈkɔ.pu/",
+  "phonemic": "/ˈkɔ.pu/",
+  "source": "entry"
+ },
+ "copos": {
+  "ipa": "/ˈkɔ.puʃ/",
+  "phonemic": "/ˈkɔ.puʃ/",
+  "source": "override"
  },
  "custa": {
   "ipa": "/ˈkuʃ.tɐ/",
@@ -1694,6 +1714,11 @@
   "phonemic": "/ˈfa.su/",
   "source": "default"
  },
+ "festa": {
+  "ipa": "/ˈfɛʃ.tɐ/",
+  "phonemic": "/ˈfɛʃ.tɐ/",
+  "source": "entry"
+ },
  "fez": {
   "ipa": "/ˈfeʃ/",
   "phonemic": "/ˈfeʃ/",
@@ -1887,6 +1912,11 @@
  "hoje": {
   "ipa": "/ˈo.ʒɨ/",
   "phonemic": "/ˈo.ʒɨ/",
+  "source": "entry"
+ },
+ "hora": {
+  "ipa": "/ˈɔ.ɾɐ/",
+  "phonemic": "/ˈɔ.ɾɐ/",
   "source": "entry"
  },
  "horrível": {
@@ -2279,6 +2309,16 @@
   "phonemic": "/ˈmajʃ/",
   "source": "entry"
  },
+ "mal": {
+  "ipa": "[ˈmaɫ]",
+  "phonemic": "/ˈmal/",
+  "source": "default"
+ },
+ "mala": {
+  "ipa": "/ˈma.lɐ/",
+  "phonemic": "/ˈma.lɐ/",
+  "source": "default"
+ },
  "maria": {
   "ipa": "/mɐˈɾi.ɐ/",
   "phonemic": "/mɐˈɾi.ɐ/",
@@ -2318,6 +2358,11 @@
   "ipa": "[mɨɾˈka.ðuʃ]",
   "phonemic": "/mɨɾˈka.duʃ/",
   "source": "generated"
+ },
+ "mesa": {
+  "ipa": "/ˈme.zɐ/",
+  "phonemic": "/ˈme.zɐ/",
+  "source": "entry"
  },
  "meu": {
   "ipa": "/mew/",
@@ -3068,6 +3113,11 @@
   "ipa": "/pɾɐˈzeɾ/",
   "phonemic": "/pɾɐˈzeɾ/",
   "source": "entry"
+ },
+ "praça": {
+  "ipa": "/ˈpɾa.sɐ/",
+  "phonemic": "/ˈpɾa.sɐ/",
+  "source": "default"
  },
  "presidente": {
   "ipa": "[pɾɨ.ziˈðẽ.tɨ]",

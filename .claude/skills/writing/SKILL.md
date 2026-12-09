@@ -39,16 +39,32 @@ dashes; the rest is on you.
 
 ## Lesson content
 
-- **One thought per item.** If a note needs a second paragraph for a second
-  idea, it's two notes.
+Read every note as the learner, who knows only what earlier items taught.
+
+- **One step per note, and go slowly.** A step is one thing the learner
+  could get wrong on its own: a sound, a form, a word, a word order. If you
+  need "and" to say what a note teaches, it's two notes, each followed by at
+  least two exercises. Every course so far went too fast, never too slow.
+- **No untaught rules, not even in an aside.** "The c says s, as it always
+  does before e or i" slips in a rule nobody taught. Teach it as its own
+  step, or leave it out. Don't say "always" unless the course has shown it.
+- **Describe what the learner hears or does, not what the letter does.**
+  "Letters say" and "the stress falls" describe the system to someone who
+  already knows it. "Play it and listen to the last a. It's short, like the
+  a in about" teaches.
+- **Start from what the learner expects.** A word that looks familiar
+  (Spanish, Italian, English) sets up a wrong guess. Name the guess, play
+  the word, then name the difference.
+- **Density.** Count the facts in a note. More than one new fact means the
+  note is doing too much, however short it is.
 - **Talk to the learner as "you".** Not "the student", not "we".
 - **Don't claim what the learner knows** ("You already know this", "As you
   know"). Show it with a callback to something taught: "You met **não** in
   lesson 1."
 - **Don't explain the joke**, and don't announce that something is easy,
   important or fun. Show it.
-- **Afters confirm the learner's reasoning, not just the answer.** "Casa: one
-  s between two vowels says z" beats "Correct! Casa."
+- **Afters confirm the learner's reasoning, not just the answer.** "Casa: the
+  s is between two vowels, so you hear a z" beats "Correct! Casa."
 - **Prompts are short and concrete.** A person, a place, a reason to say it:
   "Nine in the morning, at the bakery. Greet the woman behind the counter."
 - **Course-specific rules** live in each course's brief and CLAUDE.md. In

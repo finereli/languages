@@ -50,8 +50,8 @@ swallows unstressed vowels. That is why this is the first course in the
 series with listen items (hear it, type it): the learner must practise
 the direction that's hard.
 
-The rules module 1 teaches, one per lesson, each with words the learner
-can already read:
+The sounds the course teaches, most in module 1 and a few later (see
+the lesson plan):
 
 - **Nasal vowels.** ã and õ, and the diphthongs ão (the *ow* of *now*
   through the nose: não, nuhⁿw), õe, ãe. An m or n that closes a
@@ -341,37 +341,51 @@ Listen items: from m1l1 on, about one in six items, never two in a
 row. Short answers (one to four words), only words the learner has
 seen, and the meaning in `after`.
 
-### Module 1: Hearing Portuguese (4 lessons)
+### Module 1: Hearing Portuguese (8 lessons)
 
 Exempt from vocabulary gating, like the Slavic script modules: its
-words are sound samples. Every lesson pairs one sound rule with words
-the learner can already read, and has listen items from the start.
+words are sound samples. One sound per lesson, as slowly as it takes.
+Each sound note starts from what an English speaker expects (a word
+that looks Spanish or Italian) and plays what Portugal says, then names
+the difference, then practises it at least twice. The first version
+taught all of this in four lessons and lost the learner; don't speed it
+back up.
 
-- **m1l1 The nasal ão**: -tion → -ção; ão, ã. Words: informação,
-  situação, estação, nação, atenção, tradição; estações (plural -ções);
-  não; pão.
-- **m1l2 Where the stress falls, and the vowels that vanish**: the
-  stress rule and accent marks; unstressed o → u, final -e vanishes.
-  Words: café, música, táxi, restaurante, importante, diferente,
-  presidente, obrigado / obrigada (speaker's gender).
-- **m1l3 S says sh**: final s and s before consonants; s between vowels
-  is z. -ty → -dade. Words: cidade, universidade, turista, turistas,
-  escola, Lisboa, casa, mais.
-- **m1l4 New letter pairs**: lh, nh, ch, ç, j/g, the two r's. Words:
-  vinho, Espanha, chá, chocolate, carro, rua, já, olá, bom dia, boa
-  tarde, boa noite, até logo. Ends with greeting a neighbour: the first
-  thing they can use today.
+- **m1l1 The a at the end**: the short a (casa, batata, sopa, boa), and
+  how the course writes sounds (green, ah/uh, capitals).
+- **m1l2 Which syllable is loud**: a plain a/e/o ending (+s) is loud on
+  the second-to-last; every other ending on the last; an accent mark
+  wins. Taught by the written ending, never as "vowel vs consonant".
+- **m1l3 The o and e you barely hear**: quiet o says oo (bolo, copo);
+  quiet e nearly vanishes (sete, nove, telefone).
+- **m1l4 S that sounds like sh**: final s and s before most consonants
+  (bolos, mais, festa, escola); then s between vowels is z (casa, mesa).
+- **m1l5 Two kinds of r**: the tap (caro, hora), then the throat r (rua,
+  carro).
+- **m1l6 Through the nose**: ão (não, pão, mão, cão); then ç; then -tion
+  → -ção (nação, informação, situação, tradição).
+- **m1l7 Portugal and obrigado**: the dark l (Portugal, mal/mala,
+  Brasil); the soft d (obrigado, dia); obrigado / obrigada.
+- **m1l8 Greeting the neighbours**: olá, bom dia (m closing a syllable
+  is nasal), boa tarde, boa noite, até logo. Only sounds already taught.
+
+Sounds left for later, each in its own note with its first word: -dade
+and -ções (m2l1), zh before a voiced consonant (Lisboa, m2l2), nh and
+ch (vinho, chá, m3l1), j and g before e/i as zh (hoje, m4l3), lh
+(trabalhar, m4l4). Every one needs its concept introduced before any
+`[[word]]` shows its symbol; `npm test` enforces it.
 
 ### Module 2: You already speak some Portuguese (5 lessons)
 
 - **m2l1 Instant Portuguese**: é ("it is", with no word for "it"); -vel,
-  -al, -ente/-ante; e ("and") vs é ("is") as a listen pair. É possível.
+  -al, -ente/-ante, -dade (city, cidade; with the soft d), -ções (the
+  plural of -ção); e ("and") vs é ("is") as a listen pair. É possível.
   É normal. É importante e interessante.
 - **m2l2 I am: eu sou**: sou; tu és; ele é / ela é, one at a time; de
   (from) with countries that take no article: Sou de Israel, É de
   Portugal. Adjective gender -o/-a: canadiano / canadiana, português /
   portuguesa. Proper names: Portugal, Israel, Coimbra, Tábua, Lisboa,
-  Porto.
+  Porto. Lisboa brings zh: an s before b, d, g, m, n, l or r says zh.
 - **m2l3 We and they**: somos, são; nós, eles, elas; dropping the
   pronoun; plural -s; aqui (here).
 - **m2l4 No, and yes without sim**: não before the verb; questions by
@@ -385,7 +399,8 @@ the learner can already read, and has listen items from the start.
 
 - **m3l1 I'd like**: queria + um/uma (fixed polite phrase); se faz
   favor / por favor; a conta. Words: queria, água, conta, se faz favor,
-  por favor, um, uma.
+  por favor, um, uma, vinho, chá. Two sound notes, apart: nh says ny
+  (vinho), ch says sh (chá).
 - **m3l2 I want, you want**: querer, one form at a time (quero, queres,
   quer, queremos, querem). Words: querer, sopa, bolo.
 - **m3l3 Having**: ter (tenho, tens, tem, temos, têm); não tenho; há /
@@ -406,9 +421,11 @@ the learner can already read, and has listen items from the start.
   Words: abrir, morar, viver, aldeia, loja, Canadá.
 - **m4l3 Going and doing**: ir (vou, vais, vai, vamos, vão), a + o/a =
   ao/à (vou ao café, vou à padaria); vamos! as "let's go"; fazer
-  (faço...). Words: ir, fazer, padaria, mercado, praia, hoje, amanhã.
+  (faço...). Words: ir, fazer, padaria, mercado, praia, hoje, amanhã. hoje brings j as zh (and g
+  before e or i).
 - **m4l4 The future is going**: ir + infinitive (vou comprar, vamos
-  comer). Words: comprar, visitar, trabalhar.
+  comer). Words: comprar, visitar, trabalhar. trabalhar brings lh
+  (the lli in million).
 - **m4l5 Being somewhere, being some way**: estar, one form at a time;
   location now and state now; then the ser/estar discovery (é bom /
   está bom). Words: estar, casa (home: em casa), cansado, frio, calor,
@@ -483,40 +500,49 @@ the learner can already read, and has listen items from the start.
 
 In addition to kit/docs/course-writing-principles.md:
 
-1. Read a Bulgarian or Macedonian module for STRUCTURE: item rhythm,
+1. Go as slowly as possible. One step is one thing the learner could
+   get wrong on its own: a sound, a form, a word order. A note teaches
+   one step and gets at least two exercises before the next; `npm test`
+   enforces both. If a note needs "and" to say what it teaches, it's two
+   notes. Never state a rule the course hasn't taught, even in an aside,
+   and never say "always" unless the course has shown it.
+2. Read a Bulgarian or Macedonian module for STRUCTURE: item rhythm,
    how notes alternate with exercises, how `after` validates the
    learner's process, tagging (`introduces`, `requires`, `reviews`). Do
    not translate their sentences.
-2. Write Portuguese a person in Coimbra would say. No Brazilian forms
+3. Start sound notes from what the learner expects. Portuguese looks
+   like Spanish or Italian, so an English speaker reads casa with a full
+   final a. Name the expectation, play the word, then name the difference.
+4. Write Portuguese a person in Coimbra would say. No Brazilian forms
    anywhere (see the table). When unsure whether a phrase is natural in
    Portugal, choose a simpler phrase.
-3. Spelling: AO90 as applied in Portugal. Put every accent and cedilla
+5. Spelling: AO90 as applied in Portugal. Put every accent and cedilla
    in `answer`. The checker treats a missing accent as "almost" and
    shows the correct spelling, so `accept` never needs an accent-free
    variant.
-4. Exercises default to speaking their answer after the reveal. If an
+6. Exercises default to speaking their answer after the reveal. If an
    exercise's answer is English (translate Portuguese into English), set
    `speak: false`.
-5. Listen items: answer one to four words, only words already taught,
+7. Listen items: answer one to four words, only words already taught,
    meaning in `after`. Never two in a row. Use them most where spelling
    and sound part ways: -ção, vowel reduction, final s, tem/têm, e/é,
    avó/avô.
-6. Prompts and notes are English-primary. Portuguese in **bold** in
+8. Prompts and notes are English-primary. Portuguese in **bold** in
    notes.
-7. The kit validator checks every word against concepts.ts and
+9. The kit validator checks every word against concepts.ts and
    cognates.ts. Closed-class words (articles, pronouns,
    contractions, small prepositions, numbers) are on the validator's
    list in src/language.ts.
-8. Don't claim what the learner already knows ("You already know
-   this"); show it instead. Genuine callbacks to taught material are
-   fine.
-9. Never write a pronunciation by hand, in a note, an `after` or a choice
-   option. Write `[[word]]` for the generated respelling and `[[word@n]]`
-   for a stress-quiz option. Use it where a note or an after is about a
-   sound, not after every answer. The respellings in this brief come from the
-   same data, but copying one into a lesson by hand still fails `npm
-   test`. See CLAUDE.md, Pronunciation.
-10. Dry humour is welcome where the vocabulary allows it (Queria um café.
-   Não há café. / Não percebo, mas gosto muito). Never explain the joke.
-11. Check your wording with the writing skill
+10. Don't claim what the learner already knows ("You already know
+    this"); show it instead. Genuine callbacks to taught material are
+    fine.
+11. Never write a pronunciation by hand, in a note, an `after` or a choice
+    option. Write `[[word]]` for the generated respelling and `[[word@n]]`
+    for a stress-quiz option. Use it where a note or an after is about a
+    sound, not after every answer. The respellings in this brief come from the
+    same data, but copying one into a lesson by hand still fails `npm
+    test`. See CLAUDE.md, Pronunciation.
+12. Dry humour is welcome where the vocabulary allows it (Queria um café.
+    Não há café. / Não percebo, mas gosto muito). Never explain the joke.
+13. Check your wording with the writing skill
     (`.claude/skills/writing/SKILL.md`) before you commit.

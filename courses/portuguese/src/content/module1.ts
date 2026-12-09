@@ -63,7 +63,7 @@ export const module1: Module = {
           type: "note",
           title: "Tap to hear",
           body:
-            "When a word in a note is green, we can tap it to hear it: [[casa]].\n\nYou'll also notice a z. In this word we say the s as z, and we'll come back to that in a later lesson.",
+            "When a word in a note is green, we can tap it to hear it: [[casa]].\n\nYou'll also hear a z. In this word we say the s as z, and we'll come back to that in a later lesson.",
           speak: ["casa"],
         },
         {

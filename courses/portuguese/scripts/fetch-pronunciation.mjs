@@ -52,7 +52,25 @@ async function api(params, method = "GET") {
   }
 }
 
-// 1. Each word's own {{pt-IPA}} call, if its entry has one.
+// 1. Each word's own {{pt-IPA}} call, if its entry has one. A page can hold
+//    several words spelled alike (gosto, taste / gosto, I like), each with its
+//    own call. scripts/pronunciation-senses.json names the one the course
+//    means, by the call's arguments; a page with several calls and no entry
+//    there stops the fetch, so nobody gets the first sense by accident.
+const sensesFile = path.join(root, "scripts/pronunciation-senses.json");
+const senses = fs.existsSync(sensesFile) ? JSON.parse(fs.readFileSync(sensesFile, "utf8")) : {};
+const unresolved = {};
+function pickSense(word, pt) {
+  const calls = [...new Set([...(pt ?? "").matchAll(/\{\{pt-IPA(\|[^}]*)?\}\}/g)].map((m) => m[1] ?? ""))];
+  if (calls.length <= 1) return calls[0];
+  const want = senses[word];
+  if (want !== undefined) {
+    const call = calls.find((c) => c.replace(/^\|/, "") === want);
+    if (call !== undefined) return call;
+  }
+  unresolved[word] = calls.map((c) => c.replace(/^\|/, ""));
+  return calls[0];
+}
 const templates = {};
 for (let i = 0; i < list.length; i += 50) {
   const data = await api({ action: "query", prop: "revisions", rvprop: "content", rvslots: "main", titles: list.slice(i, i + 50).join("|") });
@@ -61,8 +79,8 @@ for (let i = 0; i < list.length; i += 50) {
     const word = back[page.title] ?? page.title;
     const text = page.revisions?.[0]?.slots?.main?.content;
     const pt = text?.match(/==Portuguese==([\s\S]*?)(?:\n==[^=]|$)/)?.[1];
-    const call = pt?.match(/\{\{pt-IPA(\|[^}]*)?\}\}/);
-    if (call) templates[word] = call[1] ?? "";
+    const call = pickSense(word, pt);
+    if (call !== undefined) templates[word] = call;
   }
   await sleep(2000);
 }
@@ -80,11 +98,17 @@ for (let i = 0; i < untemplated.length; i += 50) {
   for (const page of data.query.pages) {
     const text = page.revisions?.[0]?.slots?.main?.content;
     const pt = text?.match(/==Portuguese==([\s\S]*?)(?:\n==[^=]|$)/)?.[1];
-    const call = pt?.match(/\{\{pt-IPA(\|[^}]*)?\}\}/);
     const word = batch.find((w) => capitalize(w) === page.title);
-    if (call && word) { templates[word] = call[1] ?? ""; titleOf[word] = page.title; }
+    const call = word && pickSense(word, pt);
+    if (call !== undefined && word) { templates[word] = call; titleOf[word] = page.title; }
   }
   await sleep(2000);
+}
+
+if (Object.keys(unresolved).length) {
+  console.error("These pages hold several words spelled alike. Add the one the course means to scripts/pronunciation-senses.json (copy its arguments):");
+  for (const [w, calls] of Object.entries(unresolved)) console.error(`  ${w}: ${calls.map((c) => JSON.stringify(c)).join(" | ")}`);
+  process.exit(1);
 }
 
 // 2. Expand the template for every word. An entry's own call can use

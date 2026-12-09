@@ -1075,8 +1075,8 @@
   "source": "entry"
  },
  "deste": {
-  "ipa": "/ˈdeʃ.tɨ/",
-  "phonemic": "/ˈdeʃ.tɨ/",
+  "ipa": "/ˈdɛʃ.tɨ/",
+  "phonemic": "/ˈdɛʃ.tɨ/",
   "source": "entry"
  },
  "deu": {
@@ -1255,8 +1255,8 @@
   "source": "default"
  },
  "e": {
-  "ipa": "/ˈɛ/",
-  "phonemic": "/ˈɛ/",
+  "ipa": "/i/",
+  "phonemic": "/i/",
   "source": "entry"
  },
  "económico": {
@@ -1865,8 +1865,8 @@
   "source": "default"
  },
  "gosto": {
-  "ipa": "/ˈɡoʃ.tu/",
-  "phonemic": "/ˈɡoʃ.tu/",
+  "ipa": "/ˈɡɔʃ.tu/",
+  "phonemic": "/ˈɡɔʃ.tu/",
   "source": "entry"
  },
  "gostou": {
@@ -2110,8 +2110,8 @@
   "source": "override"
  },
  "leste": {
-  "ipa": "/ˈlɛʃ.tɨ/",
-  "phonemic": "/ˈlɛʃ.tɨ/",
+  "ipa": "/ˈleʃ.tɨ/",
+  "phonemic": "/ˈleʃ.tɨ/",
   "source": "entry"
  },
  "leu": {
@@ -2615,8 +2615,8 @@
   "source": "default"
  },
  "olha": {
-  "ipa": "/ˈo.ʎɐ/",
-  "phonemic": "/ˈo.ʎɐ/",
+  "ipa": "/ˈɔ.ʎɐ/",
+  "phonemic": "/ˈɔ.ʎɐ/",
   "source": "entry"
  },
  "olhe": {
@@ -2835,8 +2835,8 @@
   "source": "entry"
  },
  "percebe": {
-  "ipa": "[pɨɾˈse.βɨ]",
-  "phonemic": "/pɨɾˈse.bɨ/",
+  "ipa": "[pɨɾˈsɛ.βɨ]",
+  "phonemic": "/pɨɾˈsɛ.bɨ/",
   "source": "entry"
  },
  "percebem": {

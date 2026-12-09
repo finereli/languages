@@ -490,6 +490,26 @@ if (NOTE_LOCALES.length) {
   }
 }
 
+// === Wording ===
+// House style is a single spaced hyphen, never an em-dash, an en-dash or a
+// double hyphen. A dash at the start of a line is dialogue punctuation in
+// the Slavic courses and stays. The rest of the style is in
+// .claude/skills/writing/SKILL.md, which a person or a model applies by hand.
+for (const mod of modules) {
+  for (const s of strings({ title: mod.title, blurb: mod.blurb })) checkDashes(mod.id, s);
+  for (const lesson of mod.lessons) {
+    for (const s of strings({ title: lesson.title, subtitle: lesson.subtitle })) checkDashes(lesson.id, s);
+    lesson.items.forEach((item, i) => strings(item).forEach((s) => checkDashes(`${lesson.id}[${i}]`, s)));
+  }
+}
+function checkDashes(where, s) {
+  for (const line of s.split("\n")) {
+    const body = line.replace(/^\s*[—–]\s*/, "");
+    const bad = body.match(/.{0,20}(?:[—–]| -- ).{0,20}/);
+    if (bad) errors.push(`${where}: use a spaced hyphen, not a dash: "${bad[0]}"`);
+  }
+}
+
 // === Course-specific checks ===
 // A course can add checks only it needs (Macedonian stress) in
 // scripts/checks.mjs: export default async function ({ course, errors, warnings }).

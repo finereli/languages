@@ -38,6 +38,9 @@ no data and on anything shaped like a hand-written respelling.
 - `npm run pron:fetch -- --missing` - fetch new words after adding
   vocabulary. When Wiktionary won't guess an open or closed e/o, add the
   word to `scripts/pronunciation-overrides.json` (mark only the vowel).
+  When a Wiktionary page holds several words spelled alike (gosto, *taste*
+  or *I like*), the fetch stops until you name the one the course means in
+  `scripts/pronunciation-senses.json`.
 - `npm run pron:check` - compare with eSpeak NG (`apt-get install
   espeak-ng`) and list words to review; the last run is in
   `docs/pronunciation-review.md`. A wrong respelling for one sound is a
@@ -49,6 +52,12 @@ Live at portuguese.finereli.com: worker bora-portuguese, D1 bora-db.
 Sign-in goes through login.finereli.com, so there is no Google client.
 Secrets: `SESSION_SECRET` (set) and `AZURE_SPEECH_KEY` (TTS voice
 pt-PT-RaquelNeural, region eastus; needed for audio).
+
+## Wording
+
+Run the writing skill (`../../.claude/skills/writing/SKILL.md`) over any
+lesson content or copy you write or edit, before you commit. See the root
+CLAUDE.md.
 
 ## Standing order: fix the pattern, not the instance
 

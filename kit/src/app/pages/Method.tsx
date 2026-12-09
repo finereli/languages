@@ -8,11 +8,11 @@ export function Method() {
       <section className="card prose">
         <p>
           This course is inspired by <strong>Language Transfer</strong>, the free audio courses
-          created by Mihalis Eleftheriou. The heart of that approach — often called the{" "}
-          <em>thinking method</em> — is that you never memorize lists. Instead, a teacher shows
+          created by Mihalis Eleftheriou. The heart of that approach, often called the{" "}
+          <em>thinking method</em>, is that you never memorize lists. Instead, a teacher shows
           you how the language works, connects it to what you already know, and immediately asks
-          you to <em>build</em> something with it. The small effort of working out each answer is
-          what writes it into long-term memory.
+          you to <em>build</em> something with it. Working out each answer takes a little effort, and
+          that effort is what makes you remember it.
         </p>
         {course.methodNotes}
         <h2>How to use it</h2>
@@ -29,8 +29,8 @@ export function Method() {
             <strong>Say it out loud.</strong> Type the answer, then play the audio and repeat it.
           </li>
           <li>
-            <strong>Replay old lessons</strong> whenever answers stop feeling automatic —
-            completed lessons stay open forever.
+            <strong>Replay old lessons</strong> whenever answers stop feeling automatic.
+            Lessons you've finished stay open.
           </li>
         </ul>
         <p className="method-credit">

@@ -19,14 +19,14 @@ export const course: CourseConfig = {
   tagline: "Learn Bulgarian by thinking, not memorizing",
   loginIntro: (
     <>
-      A complete beginner's course in the spirit of the <em>Language Transfer</em> thinking method
-      — adapted for reading and writing, with audio for every phrase. Built for English speakers;
+      A complete beginner's course in the spirit of the <em>Language Transfer</em> thinking method,
+      adapted for reading and writing, with audio for every phrase. Built for English speakers;
       optional Hebrew and Russian parallels throughout.
     </>
   ),
   loginPoints: [
     "Short lessons that build real sentences from minute one",
-    "Type answers in Latin letters — they turn into Cyrillic",
+    "Type answers in Latin letters and they turn into Cyrillic",
     "Tap any phrase to hear it pronounced",
     "Your progress syncs across devices",
   ],
@@ -34,12 +34,12 @@ export const course: CourseConfig = {
     <>
       <p>
         Language Transfer has no Bulgarian course, and it's audio-first. This app adapts the
-        approach to <strong>reading and writing</strong>: teaching notes play the teacher's role,
-        and instead of speaking your answer aloud, you type it. Every Bulgarian phrase still has
+        approach to <strong>reading and writing</strong>: you read the teacher's explanations
+        as notes, and you type your answers instead of saying them. Every Bulgarian phrase still has
         audio (tap the speaker), so your ear develops alongside your hands.
       </p>
       <p>
-        The course draws parallels from <strong>English</strong> and <strong>Hebrew</strong> — and
+        The course draws parallels from <strong>English</strong> and <strong>Hebrew</strong>, and
         optionally <strong>Russian</strong> (toggle it in Settings), which shares much of
         Bulgarian's vocabulary while differing in surprising, useful ways.
       </p>

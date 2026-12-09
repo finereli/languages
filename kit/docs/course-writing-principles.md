@@ -2,8 +2,8 @@
 
 Extracted from the Language Transfer Thinking Method Guidebook by
 Mihalis Eleftheriou (free at https://www.languagetransfer.org/guidebook), adapted for
-this text-based Macedonian course. Use these when writing or reviewing
-any lesson content.
+courses you read and type instead of hearing. The examples come from the
+Macedonian course. Use these when writing or reviewing any lesson content.
 
 ## 1. One thought at a time
 
@@ -90,8 +90,8 @@ thinking active.
 
 ## 6. Import knowledge from the base language
 
-The learner already speaks English (and in our case, likely Hebrew
-and possibly Russian). Use these as bridges:
+The learner already speaks English, and the Slavic courses also bridge
+from Hebrew and Russian. Use what the learner knows:
 
 - Hebrew drops "to be" in the present - Macedonian doesn't. Name it.
 - English word order in questions uses inversion - Macedonian asks with
@@ -100,8 +100,8 @@ and possibly Russian). Use these as bridges:
 - Russian speakers can lean on shared vocabulary but must watch for
   false friends.
 
-The `ru` field exists for Russian-specific bridges. The main text should
-build from English and Hebrew. Don't describe the target language in
+Bridges from a second language go in the parallel-language fields (`he`,
+`ru`, `bg`); the main text builds from English. Portuguese has none. Don't describe the target language in
 abstract grammatical terms when you can point to something the
 learner already does in a language they speak.
 
@@ -113,7 +113,7 @@ essential). Cue the difference through tone and placement.
 
 For our text format this means:
 - The `body` of a note should focus on the one thing being taught.
-- Extra color goes in `after` fields on exercises, or in `ru` notes.
+- Extra color goes in `after` fields on exercises, or in parallel-language notes.
 - Don't explain everything the language does with a feature - just
   enough to build the next set of sentences. More can be woven in
   later.
@@ -128,9 +128,9 @@ quizzes. The prompt wording matters:
 - The `after` field should validate the *process*, not just confirm the
   answer.
 
-If the learner gets it wrong, that's the method working. The AI
-feedback feature handles correction; the course structure should make
-the right answer *discoverable* through thinking.
+If the learner gets it wrong, that's the method working. The app
+shows the right answer after a wrong one. Your job is to make the right
+answer *discoverable* through thinking.
 
 ## 9. Correct through process, not answers
 

@@ -24,7 +24,7 @@ Language Transfer-style Bulgarian course for reading/writing. React + Vite front
 - `../../kit/src/app/` - React frontend (shared kit)
 - `../../kit/src/worker/` - Hono worker (shared kit)
 - `src/language.ts`, `src/course.tsx` - language rules and branding for the kit
-- `src/content/` - course content (8 modules, 34 lessons, 555 items)
+- `src/content/` - course content (8 modules, 34 lessons, 749 items)
 - `migrations/` - D1 SQL migrations
 - `public/` - PWA manifest, icons, service worker
 
@@ -39,6 +39,12 @@ Sign-in goes through login.finereli.com (the shared finereli login), so the cour
 ## Local dev
 
 `.dev.vars` has all secrets for local dev. `DEV_LOGIN=1` enables a password-less login button at `/api/auth/dev`. Real sign-in also works locally: login.finereli.com allows localhost.
+
+## Wording
+
+Run the writing skill (`../../.claude/skills/writing/SKILL.md`) over any
+lesson content or copy you write or edit, before you commit. See the root
+CLAUDE.md.
 
 ## Monorepo
 

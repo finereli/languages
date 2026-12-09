@@ -112,7 +112,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         )
       )
       .catch(() => {
-        // Offline or transient failure — local state already reflects the work.
+        // Offline or transient failure - local state already reflects the work.
       });
   }, []);
 

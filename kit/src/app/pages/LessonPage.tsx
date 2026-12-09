@@ -432,7 +432,7 @@ function ExerciseView({
         <div className="hint-box"><IconLightbulb size={16} /> {item.hint}</div>
       )}
       {phase.kind === "answering" && phase.attempted && (
-        <div className="verdict verdict-wrong">Not quite — try once more.</div>
+        <div className="verdict verdict-wrong">Not quite. Try once more.</div>
       )}
 
       {phase.kind === "solved" && (

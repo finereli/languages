@@ -34,7 +34,7 @@ export const course: CourseConfig = {
   ),
   loginPoints: [
     "Short lessons that build real sentences from the first day",
-    "Hear it, type it: train your ear for the vowels Portugal swallows",
+    "Hear it, type it: train your ear for the vowels people in Portugal swallow",
     "Tap any phrase to hear it said",
     "Your progress syncs across devices",
   ],
@@ -42,8 +42,8 @@ export const course: CourseConfig = {
     <>
       <p>
         Language Transfer teaches by audio. This app adapts the approach to{" "}
-        <strong>reading and writing</strong>: teaching notes play the teacher, and you type your
-        answers instead of saying them. Every Portuguese phrase has audio (tap the speaker).
+        <strong>reading and writing</strong>: you read the teacher's explanations as notes, and
+        you type your answers instead of saying them. Every Portuguese phrase has audio (tap the speaker).
       </p>
       <p>
         Portuguese is written more clearly than it's spoken. Once you know the rules you can say

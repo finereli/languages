@@ -43,6 +43,12 @@ Sign-in goes through login.finereli.com (the shared finereli login), so the cour
 
 `.dev.vars` has all secrets for local dev. `DEV_LOGIN=1` enables a password-less login button at `/api/auth/dev`. Real sign-in also works locally: login.finereli.com allows localhost.
 
+## Wording
+
+Run the writing skill (`../../.claude/skills/writing/SKILL.md`) over any
+lesson content or copy you write or edit, before you commit. See the root
+CLAUDE.md.
+
 ## Standing order: fix the pattern, not the instance
 
 Most bugs reported against one lesson item are a shared component or a

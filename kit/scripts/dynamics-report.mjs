@@ -173,17 +173,17 @@ for (const mod of modules) {
     const issues = [];
 
     if (rv < RHYTHM_THRESHOLD) {
-      issues.push(`  RHYTHM: variance ${rv.toFixed(2)} < ${RHYTHM_THRESHOLD} (metronome) — pattern: ${sig.join("")}`);
+      issues.push(`  RHYTHM: variance ${rv.toFixed(2)} < ${RHYTHM_THRESHOLD} (metronome) - pattern: ${sig.join("")}`);
     }
     if (pr > 0.7 && lesson.items.length > 10) {
-      issues.push(`  RHYTHM: ${(pr * 100).toFixed(0)}% pattern repetition (note + same-length exercise blocks) — pattern: ${sig.join("")}`);
+      issues.push(`  RHYTHM: ${(pr * 100).toFixed(0)}% pattern repetition (note + same-length exercise blocks) - pattern: ${sig.join("")}`);
     }
 
     if (shape.peaks === 0 && lesson.items.length > 10) {
-      issues.push(`  LOAD: no peaks detected — flat contour (peak load: ${shape.peakLoad})`);
+      issues.push(`  LOAD: no peaks detected - flat contour (peak load: ${shape.peakLoad})`);
     }
     if (!shape.endsResolved && lesson.items.length > 10) {
-      issues.push(`  LOAD: doesn't resolve — last 3 items near peak load`);
+      issues.push(`  LOAD: doesn't resolve - last 3 items near peak load`);
     }
 
     for (const run of naked) {
@@ -196,7 +196,7 @@ for (const mod of modules) {
 
     if (issues.length) {
       totalIssues += issues.length;
-      console.log(`\n${lesson.id} — ${lesson.title} (${lesson.items.length} items, rv: ${rv.toFixed(2)}, pr: ${(pr * 100).toFixed(0)}%)`);
+      console.log(`\n${lesson.id} - ${lesson.title} (${lesson.items.length} items, rv: ${rv.toFixed(2)}, pr: ${(pr * 100).toFixed(0)}%)`);
       for (const issue of issues) console.log(issue);
     }
   }

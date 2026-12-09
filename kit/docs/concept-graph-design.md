@@ -2,6 +2,13 @@
 
 A data structure that gates content authoring and generates the practice that builds fluency.
 
+I wrote this plan for the Macedonian course. Phase 1, the linter, shipped:
+it's `kit/scripts/validate-content.mjs`, and every course runs it with
+`npm test`. One thing changed on the way: words became concepts of kind
+`word` in each course's `concepts.ts`, with their forms, instead of a
+separate `vocab.ts`. Phases 2 and 3, the generator and adaptive scheduling,
+aren't built.
+
 ## Problem
 
 The app teaches Macedonian through linear lessons with notes and exercises. Two problems:

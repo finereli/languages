@@ -199,21 +199,21 @@ export const module1: Module = {
         },
         {
           type: "note",
-          title: "ъ — a vowel English doesn't write",
+          title: "ъ: a vowel English doesn't write",
           body:
-            "Meet **ъ**: the vowel in English 's**u**n' or 'ab**ou**t' — a short, neutral 'uh'. Bulgarian is full of it. Type **y**.",
-          ru: "Bulgarian **ъ** is a full, stressable vowel — not the silent hard sign it is in Russian. This is one of the biggest pronunciation traps for Russian speakers.",
+            "Meet **ъ**: the vowel in English 's**u**n' or 'ab**ou**t': a short, neutral 'uh'. Bulgarian is full of it. Type **y**.",
+          ru: "Bulgarian **ъ** is a full, stressable vowel, not the silent hard sign it is in Russian. This is one of the biggest pronunciation traps for Russian speakers.",
         },
         {
           type: "choice",
           prompt: "The letter **ъ** sounds like the vowel in…",
           options: ["'sun'", "'see'", "'boat'"],
           correct: 0,
-          after: "**ъ** is that short 'uh' — you'll see it constantly.",
+          after: "**ъ** is that short 'uh'. You'll see it constantly.",
         },
         {
           type: "note",
-          title: "х — a sound from the throat",
+          title: "х: a sound from the throat",
           body:
             "Meet **х**: a soft, gentle throat sound - not the harsher English 'h'. Like the 'ch' in Scottish 'loch' or German 'Bach'. Type **h**.\n\nYou already met it in **хотел** - go back and say it with that soft throat sound.",
           speak: ["хотел"],
@@ -226,11 +226,11 @@ export const module1: Module = {
         },
         {
           type: "note",
-          title: "щ — one letter, two sounds",
+          title: "щ: one letter, two sounds",
           body:
-            "One more: **щ** is simply **sht** — one letter, two sounds. **Щастие** (happiness) starts with 'shtas-'.",
+            "One more: **щ** is simply **sht**: one letter, two sounds. **Щастие** (happiness) starts with 'shtas-'.",
           speak: ["щастие"],
-          ru: "In Russian щ is 'shch' — in Bulgarian it is always 'sht'. Same letter, different sound.",
+          ru: "In Russian щ is 'shch', but in Bulgarian it is always 'sht'. Same letter, different sound.",
         },
         {
           type: "choice",

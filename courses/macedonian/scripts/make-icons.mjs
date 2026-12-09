@@ -1,5 +1,5 @@
 // Generates the PWA icons (Macedonian sun: gold disc and rays on red)
-// as raw PNGs using only node's zlib — no image dependencies.
+// as raw PNGs using only node's zlib - no image dependencies.
 import zlib from "node:zlib";
 import fs from "node:fs";
 import path from "node:path";

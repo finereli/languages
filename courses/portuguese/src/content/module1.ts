@@ -51,7 +51,7 @@ export const module1: Module = {
           type: "note",
           title: "-tion becomes -ção",
           body:
-            "Hundreds of English words ending in **-tion** exist in Portuguese ending in **-ção**: *information* is **informação**, *situation* is **situação**.\n\nThe **ç** is a c with a tail. It always says s. So **informação** is [[informação]].",
+            "Hundreds of English words that end in **-tion** have a Portuguese twin that ends in **-ção**: *information* is **informação**, *situation* is **situação**.\n\nThe **ç** is a c with a tail. It always says s. So **informação** is [[informação]].",
           introduces: ["cognate-ção"],
           speak: ["informação", "situação"],
         },

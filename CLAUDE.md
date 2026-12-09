@@ -24,3 +24,12 @@ content.
 - No paid features: Stripe, the paywall and the unlock page were removed
   on purpose.
 - Ask before deploying any course or running a remote migration.
+
+## Wording
+
+Whenever you write or edit lesson content, app copy, a brief, a README or a
+CLAUDE.md, run the writing skill (`.claude/skills/writing/SKILL.md`) over
+what you wrote before you commit: read it against every rule and fix what
+it catches. `npm test` checks the one rule a script can check (dashes in
+lesson content); the rest needs reading. Use a single spaced hyphen, never
+an em-dash or a double hyphen, in everything, code comments included.

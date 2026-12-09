@@ -1,7 +1,7 @@
 # Portuguese design brief
 
-This is the spine of the Bora! course. Every module writer reads it
-before writing a line. The Bulgarian and Macedonian courses are the
+Every Bora! lesson is written from this brief. Read it before you write
+a module. The Bulgarian and Macedonian courses are the
 models for structure, rhythm and tagging, not for content: they teach a
 new alphabet and a case-free Slavic grammar, and almost none of that
 carries over. Where this brief and those courses disagree, this brief
@@ -53,10 +53,11 @@ the direction that's hard.
 The rules module 1 teaches, one per lesson, each with words the learner
 can already read:
 
-- **Nasal vowels.** ã and õ, and the diphthongs ão (say "own" through
-  the nose), õe, ãe. Also m/n closing a syllable nasalise the vowel
-  before them (bom, um, sim, tempo, Coimbra). Final -em is a nasal
-  diphthong, roughly "ãy" (bem, tem, também). The -ção ending carries
+- **Nasal vowels.** ã and õ, and the diphthongs ão (the *ow* of *now*
+  through the nose: não, nuhⁿw), õe, ãe. An m or n that closes a
+  syllable makes the vowel before it nasal and isn't said itself (bom,
+  um, sim, tempo, Coimbra). Final -em is a nasal diphthong: bem, buhⁿy;
+  também, tuhⁿ-BUHⁿY. The -ção ending carries
   ão, so -tion → -ção teaches the nasal and a cognate pattern at once.
 - **Stress.** Words ending in a vowel (-a, -e, -o, optionally +s) or in
   -am/-em stress the second-to-last syllable: CA-sa, ci-DA-de,
@@ -67,18 +68,18 @@ can already read:
   unlike Macedonian's: the spelling encodes the stress, so loanwords are
   not an exception class. Teach it as a reading rule.
 - **Vowel reduction.** Unstressed vowels shrink. Unstressed o is said
-  u (obrigado ≈ "ubrigádu", como ≈ "cómu", the article o ≈ "u").
-  Unstressed e is a very short "uh" or vanishes, and final -e nearly
-  always vanishes (restaurante ≈ "rushtauránt", telefone ≈ "tlfón",
-  presidente ≈ "przidént"). Unstressed a is a short "uh". The word e
-  ("and") is said "i"; é ("is") is said "eh". The learner will hear
-  "dsculp" for desculpe, and needs to know that's normal, not
-  sloppiness.
+  oo (como, KOH-moo; the article o, oo), though some words keep an
+  open o, like the first one in obrigado (aw-bree-GAH-doo). Unstressed
+  e is a very short sound or none, and final -e nearly always vanishes
+  (restaurante, rr'sh-tahw-RUHⁿ-t'; telefone, t'-l'-FAW-n'; presidente,
+  pr'-zee-DAYⁿ-t'). Unstressed a is a short uh. The word e (*and*) is
+  said ee; é (*is*) is said eh. The learner will hear d'sh-KOOŁ-p' for
+  desculpe and needs to know that's how everyone talks.
 - **S sounds like sh.** At the end of a word, or before a voiceless
-  consonant, s is "sh": turistas ≈ "turishtash", escola ≈ "shkóla",
-  dois ≈ "doysh", mais ≈ "maysh". Before a voiced consonant it is "zh":
-  Lisboa ≈ "Lizhbóa", mesmo ≈ "mezhmu". Between vowels it is "z"
-  (casa ≈ "káza"). Same for final z (feliz ≈ "felish").
+  consonant, s is sh: turistas, too-REESH-tuhsh; escola, sh-KAW-luh;
+  dois, dohysh; mais, mahysh. Before a voiced consonant it is zh:
+  Lisboa, leezh-BOH-uh. Between vowels it is z: casa, KAH-zuh. A final
+  z works the same way as a final s (feliz ends in sh).
 - **Letter pairs and new letters.** lh ≈ "ly" in million (trabalho,
   filha), nh ≈ "ny" in canyon (vinho, Espanha, amanhã), ch = sh (chá,
   chocolate), j and g before e/i = the s in pleasure (já, hoje, gente),
@@ -89,8 +90,8 @@ can already read:
   (xícara is Brazilian, use peixe, baixo, caixa) and mention táxi.
 
 Local note: speech around Coimbra is close to the standard. Lisbon
-speakers say -ei as "ay" (primeiro ≈ "praymeiru"); the TTS voice does
-too. Mention it once, in an `after`, when ei first appears.
+speakers turn ei into something close to the *uh* of *about* followed by
+a y (primeiro); the TTS voice does too. Mention it once, in an `after`, when ei first appears.
 
 ### Address: tu, the third person, and the trouble with você
 
@@ -143,7 +144,7 @@ only marks the plural.
 
 **No "to" before a verb.** The infinitive ends in -r and stands alone:
 quero falar, posso ajudar, gosto de ler. An import moment: English
-"to" has no counterpart; the -r does its job.
+"to" has no counterpart, because the -r ending already says it.
 
 **Polite requests use the imperfect.** Queria um café, se faz favor (I'd
 like a coffee) is what everyone says at the counter. Teach queria in
@@ -183,7 +184,7 @@ The one concept no Slavic course needed. Teach ser first (identity,
 origin, profession, what something is: sou canadiano, é uma cidade),
 estar second (where something is now and how it is now: estou em casa,
 estou cansado, está frio), and then a discovery lesson (m4l5) where the
-contrast does the teaching: o café é bom (good coffee) vs o café está
+learner works out the difference from pairs: o café é bom (good coffee) vs o café está
 bom (the coffee tastes good right now); é aborrecido vs está aborrecido.
 For the location of fixed things Portugal uses ficar: Onde fica a
 estação? Teach ficar in m2l5 as the "where is it?" verb, before estar,
@@ -203,8 +204,8 @@ Israel, Angola take none, and in Portugal Espanha and França usually
 don't either: de Espanha, em França).
 
 Prepositions merge with the article, and these contractions are
-compulsory, so they get introduced one preposition at a time, each with
-practice:
+compulsory, so the course introduces them one preposition at a time,
+each with practice:
 - de + o/a/os/as → do, da, dos, das (m3l5, with gostar de)
 - em + o/a/os/as → no, na, nos, nas (m4l2, with morar em)
 - a + o/a/os/as → ao, à, aos, às (m4l3, with ir a)
@@ -428,8 +429,9 @@ the learner can already read, and has listen items from the start.
   Estados Unidos) vs without (de Israel, de Portugal, de Espanha); morar recap. Ages wait
   for numbers in m8l1. Words: país, vizinho, vizinha, infantário.
 - **m5l5 Talking like a local**: pois, pois é, então, olha, tudo bem? /
-  tudo, já está, com licença, desculpe. No new grammar; this lesson
-  lives on weaving.
+  tudo, já está, com licença, desculpe. No new grammar: the lesson
+  puts the small words into sentences built from earlier verbs and
+  vocabulary.
 
 ### Module 6: Me, you, him, her (4 lessons)
 
@@ -498,8 +500,8 @@ In addition to kit/docs/course-writing-principles.md:
    avó/avô.
 6. Prompts and notes are English-primary. Portuguese in **bold** in
    notes.
-7. Word availability is enforced by the kit validator against
-   concepts.ts and cognates.ts. Closed-class words (articles, pronouns,
+7. The kit validator checks every word against concepts.ts and
+   cognates.ts. Closed-class words (articles, pronouns,
    contractions, small prepositions, numbers) are on the validator's
    list in src/language.ts.
 8. Don't claim what the learner already knows ("You already know
@@ -507,7 +509,10 @@ In addition to kit/docs/course-writing-principles.md:
    fine.
 9. Never write a pronunciation by hand, in a note, an `after` or a choice
    option. Write `[[word]]` for the generated respelling and `[[word@n]]`
-   for a stress-quiz option. The rough respellings in this brief are for
-   writers only. See CLAUDE.md, Pronunciation.
+   for a stress-quiz option. The respellings in this brief come from the
+   same data, but copying one into a lesson by hand still fails `npm
+   test`. See CLAUDE.md, Pronunciation.
 10. Dry humour is welcome where the vocabulary allows it (Queria um café.
    Não há café. / Não percebo, mas gosto muito). Never explain the joke.
+11. Check your wording with the writing skill
+    (`.claude/skills/writing/SKILL.md`) before you commit.

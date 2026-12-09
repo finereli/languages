@@ -59,11 +59,14 @@ can already read:
   um, sim, tempo, Coimbra). Final -em is a nasal diphthong: bem, buhⁿy;
   também, tuhⁿ-BUHⁿY. The -ção ending carries
   ão, so -tion → -ção teaches the nasal and a cognate pattern at once.
-- **Stress.** Words ending in a vowel (-a, -e, -o, optionally +s) or in
-  -am/-em stress the second-to-last syllable: CA-sa, ci-DA-de,
-  res-tau-RAN-te, FA-lam. Words ending in a consonant, -i, -u, or a
-  nasal vowel stress the last syllable: Por-tu-GAL, fa-LAR, a-QUI,
-  in-for-ma-ÇÃO. A written accent overrides both rules and marks the
+- **Stress.** Words ending in a plain a, e or o (no accent, no til),
+  optionally +s, or in -am/-em stress the second-to-last syllable:
+  CA-sa, ci-DA-de, res-tau-RAN-te, FA-lam. Every other ending stresses
+  the last syllable: Por-tu-GAL, fa-LAR, a-QUI, in-for-ma-ÇÃO. Teach it
+  by the written ending, never as "vowel vs consonant": i and u are
+  vowels, and ão ends in an o, yet both stress the last syllable (a
+  learner caught this in m1l2). Module 1 leaves out -am/-em; add them
+  with an `after` when the first -am/-em verb form appears. A written accent overrides both rules and marks the
   stress: ca-FÉ, MÚ-si-ca, TÁ-xi, LÂM-pa-da. This rule is reliable,
   unlike Macedonian's: the spelling encodes the stress, so loanwords are
   not an exception class. Teach it as a reading rule.

@@ -319,8 +319,8 @@ export const module1: Module = {
           prompt: "**copo** is a *glass*, the kind you drink from. What does its last *o* sound like?",
           options: ["the *o* in *go*", "the *oo* in *food*"],
           correct: 1,
-          after: "Like *oo*: [[copo]]. The last syllable is quiet, so the *o* shrinks.",
-          speak: "copo",
+          after: "Like *oo*: [[o copo]], *the glass*. The last syllable is quiet, so the *o* shrinks.",
+          speak: "o copo",
           reviews: ["sound-reduced-o"],
         },
         {

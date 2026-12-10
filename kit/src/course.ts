@@ -132,6 +132,12 @@ export interface CourseConfig {
    * cached audio and preferences.
    */
   storageKey: string;
+  /**
+   * Bump to make devices fetch audio again instead of replaying what they
+   * cached (after a change to how the worker makes it). Unset keeps the
+   * cache as it is.
+   */
+  audioCacheVersion?: string;
   /** Header, splash and login logo. */
   Logo: ComponentType<{ className?: string }>;
   /** Under the app name on the login page. */

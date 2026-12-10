@@ -47,15 +47,16 @@ let current: HTMLAudioElement | null = null;
 
 /** Plays a phrase. A rate below 1 slows it down without changing pitch. */
 export async function playTTS(text: string, rate = 1): Promise<void> {
-  const key = text.trim();
-  if (!key) return;
+  const spoken = text.trim();
+  if (!spoken) return;
+  const key = course.audioCacheVersion ? `${course.audioCacheVersion}|${spoken}` : spoken;
 
   let blob = await idbGet(key);
   if (!blob) {
     const res = await fetch("/api/tts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: key }),
+      body: JSON.stringify({ text: spoken }),
     });
     if (!res.ok) {
       const data = (await res.json().catch(() => null)) as { error?: string } | null;

@@ -22,6 +22,9 @@
     "TTS_PROVIDER": "azure",
     "TTS_VOICE": "pt-PT-RaquelNeural",
     "TTS_LOCALE": "pt-PT",
+    // A short pause before each clip, so a phone doesn't cut off the start
+    // of a short word (the c of casa).
+    "TTS_LEADING_SILENCE_MS": "300",
     "AZURE_SPEECH_REGION": "eastus",
     // Fallback provider (TTS_PROVIDER=openai) settings.
     "TTS_MODEL": "gpt-4o-mini-tts",

@@ -16,6 +16,11 @@ function xmlEscape(text: string): string {
     .replace(/'/g, "&apos;");
 }
 
+function leadingSilenceMs(env: Env): number {
+  const ms = Number(env.TTS_LEADING_SILENCE_MS);
+  return Number.isFinite(ms) && ms > 0 ? Math.min(Math.round(ms), 2000) : 0;
+}
+
 async function synthesizeAzure(env: Env, text: string): Promise<Response> {
   if (!env.AZURE_SPEECH_KEY || !env.AZURE_SPEECH_REGION) {
     return Response.json(
@@ -28,7 +33,9 @@ async function synthesizeAzure(env: Env, text: string): Promise<Response> {
     return Response.json({ error: "TTS is not configured (TTS_VOICE or TTS_LOCALE missing)" }, { status: 503 });
   }
   const voice = env.TTS_VOICE;
-  const ssml = `<speak version="1.0" xml:lang="${env.TTS_LOCALE}"><voice name="${voice}"><prosody rate="-10%">${xmlEscape(
+  const lead = leadingSilenceMs(env);
+  const pause = lead ? `<break time="${lead}ms"/>` : "";
+  const ssml = `<speak version="1.0" xml:lang="${env.TTS_LOCALE}"><voice name="${voice}">${pause}<prosody rate="-10%">${xmlEscape(
     text
   )}</prosody></voice></speak>`;
 
@@ -118,7 +125,9 @@ export async function synthesize(env: Env, text: string): Promise<Response> {
   const cache = caches.default;
   const cacheKey = new Request(
     `https://tts-cache.internal/${await sha256hex(
-      `${provider}|${provider === "azure" ? voice : model}|${trimmed}`
+      `${provider}|${provider === "azure" ? voice : model}|${trimmed}${
+        provider === "azure" && leadingSilenceMs(env) ? `|lead${leadingSilenceMs(env)}` : ""
+      }`
     )}`
   );
   const cached = await cache.match(cacheKey);

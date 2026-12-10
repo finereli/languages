@@ -29,6 +29,8 @@ function Flag({ className }: { className?: string }) {
 export const course: CourseConfig = {
   appName: "Finer Portuguese",
   storageKey: "bora",
+  // 2: clips gained a leading pause (TTS_LEADING_SILENCE_MS).
+  audioCacheVersion: "2",
   Logo: Flag,
   tagline: "Learn European Portuguese by thinking, not memorizing",
   loginIntro: (

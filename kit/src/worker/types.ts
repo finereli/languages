@@ -19,6 +19,10 @@ export interface Env {
   TTS_PROVIDER?: string;
   TTS_MODEL?: string;
   TTS_VOICE?: string;
+  // Azure only: milliseconds of silence before the speech, e.g. "300". A
+  // phone can lose the start of a clip, and a short word has none to spare.
+  // Unset means no added silence, as before.
+  TTS_LEADING_SILENCE_MS?: string;
   AZURE_SPEECH_KEY?: string;
   AZURE_SPEECH_REGION?: string;
   // Set to "1" (e.g. in .dev.vars) to enable password-less local login at /api/auth/dev

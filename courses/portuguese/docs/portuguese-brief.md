@@ -341,7 +341,7 @@ Listen items: from m1l1 on, about one in six items, never two in a
 row. Short answers (one to four words), only words the learner has
 seen, and the meaning in `after`.
 
-### Module 1: Hearing Portuguese (8 lessons)
+### Module 1: Hearing Portuguese (9 lessons)
 
 Exempt from vocabulary gating, like the Slavic script modules: its
 words are sound samples. One sound per lesson, as slowly as it takes.
@@ -381,25 +381,41 @@ ch (vinho, chá, m3l1), j and g before e/i as zh (hoje, m4l3), lh
 (trabalhar, m4l4). Every one needs its concept introduced before a
 lesson shows or plays a word with that sound; `npm test` enforces it.
 
-### Module 2: You already speak some Portuguese (5 lessons)
+### Module 2: First sentences (11 lessons)
 
-- **m2l1 Instant Portuguese**: é ("it is", with no word for "it"); -vel,
-  -al, -ente/-ante, -dade (city, cidade; with the soft d), -ções (the
-  plural of -ção); e ("and") vs é ("is") as a listen pair. É possível.
-  É normal. É importante e interessante.
-- **m2l2 I am: eu sou**: sou; tu és; ele é / ela é, one at a time; de
-  (from) with countries that take no article: Sou de Israel, É de
-  Portugal. Adjective gender -o/-a: canadiano / canadiana, português /
-  portuguesa. Proper names: Portugal, Israel, Coimbra, Tábua, Lisboa,
-  Porto. Lisboa brings zh: an s before b, d, g, m, n, l or r says zh.
-- **m2l3 We and they**: somos, são; nós, eles, elas; dropping the
-  pronoun; plural -s; aqui (here).
-- **m2l4 No, and yes without sim**: não before the verb; questions by
-  intonation; echo answers (És turista? Sou. Não, não sou.).
-- **m2l5 Where is it?**: onde; fica (Onde fica a estação?); the
-  definite article o/a with nouns the learner owns, gender discovered
-  from endings (a estação, a cidade, o restaurante, o hotel). Words:
-  onde, fica, hotel, longe, perto.
+Planned as five lessons; at one step per note it came to eleven. Most
+answers are phrases, not lone short words, because the voice clips a short
+word said on its own.
+
+- **m2l1 It is**: é with no word for *it* (É normal); -al words (local,
+  total; nacional with its *c*).
+- **m2l2 Possible, terrible**: -ble → -vel (possível, terrível,
+  incrível, horrível, impossível); não before é.
+- **m2l3 Important and different**: -ant/-ent → -ante/-ente
+  (importante, diferente, excelente); e (*and*, said ee) against é.
+- **m2l4 I am**: sou (Sou turista, with no word for *a*); de (*from*)
+  with places that take no article; Israel brings zh, taught as an *s*
+  before an *r*.
+- **m2l5 Canadian, Portuguese**: canadiano / canadiana (callback to
+  obrigado / obrigada); português / portuguesa, where the *s* turns z.
+- **m2l6 You are**: és, to a friend (address forms wait for m5); eu and
+  tu, said when we point at who.
+- **m2l7 He is, she is**: ele é, ela é; dropping the pronoun, and why ele
+  and ela stay more often than eu and tu. Lisboa extends zh to *s*
+  before *b*.
+- **m2l8 We and they**: somos, nós; plural -s on words that end in a
+  vowel (turistas, canadianos); são; eles for men or mixed groups, elas
+  for women. Plurals of words ending in a consonant (portugueses) wait.
+- **m2l9 Asking**: questions by intonation; answering with the verb
+  (És turista? Sou. Não, não somos.); sim.
+- **m2l10 Where is it?**: onde (Onde é? De onde és?); fica for places;
+  perto, longe, perto de / longe de. Longe extends zh to *g* before *e*.
+- **m2l11 The bank, the house**: o / a (o banco, a casa); gender from
+  -o / -a; -ção takes a; -ty → -dade, which takes a too (a cidade, a
+  universidade).
+
+Left for later: -ções (the plural of -ção) and plurals after a
+consonant.
 
 ### Module 3: Wanting and having (5 lessons)
 

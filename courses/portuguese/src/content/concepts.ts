@@ -77,7 +77,7 @@ export const concepts: Concept[] = [
   { id: "adj-gender", kind: "grammar", name: "Adjectives agree: -o / -a (canadiano, canadiana)", requires: ["ser-present"], frequency: 5, complexity: 2 },
   { id: "plural-s", kind: "grammar", name: "Plurals with -s (and -es, -is, -ns after consonants)", requires: ["pronoun-subject"], frequency: 5, complexity: 1 },
   { id: "aqui-here", kind: "function-word", name: "aqui - here", words: ["aqui"], requires: [], frequency: 4, complexity: 1 },
-  { id: "não-negation", kind: "function-word", name: "não - not, before the verb", words: ["não"], requires: ["ser-present"], frequency: 5, complexity: 1 },
+  { id: "não-negation", kind: "function-word", name: "não - not, before the verb", words: ["não"], requires: ["é-it-is"], frequency: 5, complexity: 1 },
   { id: "question-intonation", kind: "pattern", name: "Yes/no questions: the same words with a rising voice", requires: ["ser-present"], frequency: 5, complexity: 1 },
   { id: "echo-answer", kind: "pattern", name: "Answering yes by repeating the verb (Falas? Falo.)", requires: ["question-intonation"], frequency: 4, complexity: 1 },
   { id: "onde-where", kind: "function-word", name: "onde - where", words: ["onde"], requires: [], frequency: 5, complexity: 1 },
@@ -166,13 +166,14 @@ export const concepts: Concept[] = [
   // --- m2l1 ---
   { id: "ser", kind: "word", name: "ser - to be (what something is)", pos: "verb", lesson: "m2l1", requires: [], frequency: 4, complexity: 1, forms: {"base": ["ser"], "é-it-is": ["é"], "ser-present": ["sou", "és", "somos", "são"], "past-irregular": ["fui", "foste", "foi", "fomos", "foram"], "imperfect": ["era", "eras", "éramos", "eram"]} },
   // --- m2l2 ---
-  { id: "canadiano", kind: "word", name: "canadiano - Canadian", pos: "adj", lesson: "m2l2", requires: [], frequency: 4, complexity: 1, forms: {"base": ["canadiano"], "adj-gender": ["canadiana"], "plural-s": ["canadianos", "canadianas"]} },
-  { id: "português", kind: "word", name: "português - Portuguese", pos: "adj", lesson: "m2l2", requires: [], frequency: 4, complexity: 1, forms: {"base": ["português"], "adj-gender": ["portuguesa"], "plural-s": ["portugueses", "portuguesas"]} },
+  { id: "canadiano", kind: "word", name: "canadiano - Canadian", pos: "adj", lesson: "m2l5", requires: [], frequency: 4, complexity: 1, forms: {"base": ["canadiano"], "adj-gender": ["canadiana"], "plural-s": ["canadianos", "canadianas"]} },
+  { id: "português", kind: "word", name: "português - Portuguese", pos: "adj", lesson: "m2l5", requires: [], frequency: 4, complexity: 1, forms: {"base": ["português"], "adj-gender": ["portuguesa"], "plural-s": ["portugueses", "portuguesas"]} },
   // --- m2l4 ---
-  { id: "sim", kind: "word", name: "sim - yes", pos: "other", lesson: "m2l4", requires: [], frequency: 4, complexity: 1, forms: {"base": ["sim"]} },
+  { id: "sim", kind: "word", name: "sim - yes", pos: "other", lesson: "m2l9", requires: [], frequency: 4, complexity: 1, forms: {"base": ["sim"]} },
   // --- m2l5 ---
-  { id: "longe", kind: "word", name: "longe - far", pos: "adv", lesson: "m2l5", requires: [], frequency: 4, complexity: 1, forms: {"base": ["longe"]} },
-  { id: "perto", kind: "word", name: "perto - near", pos: "adv", lesson: "m2l5", requires: [], frequency: 4, complexity: 1, forms: {"base": ["perto"]} },
+  { id: "longe", kind: "word", name: "longe - far", pos: "adv", lesson: "m2l10", requires: [], frequency: 4, complexity: 1, forms: {"base": ["longe"]} },
+  { id: "perto", kind: "word", name: "perto - near", pos: "adv", lesson: "m2l10", requires: [], frequency: 4, complexity: 1, forms: {"base": ["perto"]} },
+  { id: "ficar", kind: "word", name: "fica - is (where a place is)", pos: "verb", lesson: "m2l10", requires: [], frequency: 5, complexity: 1, forms: {"base": ["fica"]} },
   // --- m3l1 ---
   { id: "água", kind: "word", name: "água - water", pos: "noun", gender: "f", lesson: "m3l1", requires: [], frequency: 4, complexity: 1, forms: {"base": ["água"], "plural-s": ["águas"]} },
   { id: "conta", kind: "word", name: "conta - the bill; account", pos: "noun", gender: "f", lesson: "m3l1", requires: [], frequency: 4, complexity: 1, forms: {"base": ["conta"], "plural-s": ["contas"]} },

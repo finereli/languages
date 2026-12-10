@@ -11,7 +11,8 @@ lesson plan for all 8 modules, and the house rules for writers.
 
 ## Status
 
-Module 1 (nine sound lessons, one sound at a time) is written. Modules 2-8 are planned in the
+Module 1 (nine sound lessons, one sound at a time) and module 2 (eleven
+lessons of first sentences) are written. Modules 3-8 are planned in the
 brief and in `src/content/concepts.ts`, not written yet. The validator's
 warnings about concepts never introduced and words never used come from
 those missing modules.

@@ -61,6 +61,28 @@ export default async function ({ course, errors, strings }) {
     }
   }
 
+  // 5. A listen item plays words and the learner types them, so every word
+  //    in its answer must have been written somewhere earlier: a note, a
+  //    prompt, an option or an earlier answer. Otherwise the learner can
+  //    only guess the spelling (É incrível, before incrível was shown).
+  {
+    const seen = new Set();
+    const W = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g;
+    for (const mod of course.modules) {
+      for (const lesson of mod.lessons) {
+        lesson.items.forEach((item, i) => {
+          if (item.type === "listen") {
+            const unseen = (item.answer.match(W) ?? []).map((w) => w.toLowerCase()).filter((w) => !seen.has(w));
+            if (unseen.length) errors.push(`${lesson.id}[${i}]: listen item plays ${unseen.join(", ")} before the learner has seen it written`);
+          }
+          for (const t of [item.body, item.prompt, item.answer, item.after, ...(item.options ?? []), ...[].concat(item.speak ?? [])]) {
+            if (typeof t === "string") for (const w of t.match(W) ?? []) seen.add(w.toLowerCase());
+          }
+        });
+      }
+    }
+  }
+
   const { respell } = course.language.pronounce;
   const shown = new Set();
   for (const mod of course.modules) {

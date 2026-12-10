@@ -232,9 +232,9 @@ export const module1: Module = {
           type: "note",
           title: "A tight *o*",
           body:
-            "In English, *oh* slides. Say *go* slowly and you'll feel your lips start open and close in toward *oo* at the end.\n\nIn Portuguese we don't slide. We round our lips from the start and hold them still, so to English ears our *o* can sound close to *oo*. Listen to [[sopa]] (*soup*).",
+            "In English, *oh* slides. Say *go* slowly and you'll feel your lips start open and close in toward *oo* at the end.\n\nIn Portuguese we don't slide. We round our lips from the start and hold them still, so to English ears our *o* can sound close to *oo*. Listen to [[sopa]] (*soup*) and [[boa]] (*good*).",
           introduces: ["sound-closed-o"],
-          speak: ["sopa"],
+          speak: ["sopa", "boa"],
         },
         {
           type: "listen",

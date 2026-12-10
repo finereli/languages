@@ -115,10 +115,10 @@ export const module2: Module = {
           reviews: ["cognate-vel"],
         },
         {
-          type: "listen",
-          answer: "É incrível.",
-          hint: "It's incredible.",
-          after: "É incrível: it's incredible. The same *-vel*, with the accent on the *i*.",
+          type: "exercise",
+          prompt: "**It's incredible.**",
+          answer: "É incrível",
+          after: "É incrível. Not *incredível*: the *-ble* still turns into *-vel*, but Portuguese drops the *ed* from the middle. Some words take a shortcut like this, and we'll point them out as they come.",
           reviews: ["cognate-vel"],
         },
         {
@@ -206,10 +206,10 @@ export const module2: Module = {
           reviews: ["cognate-ente", "não-negation"],
         },
         {
-          type: "listen",
-          answer: "É excelente.",
-          hint: "Two words. The second starts with *ex*.",
-          after: "É excelente: it's excellent. The *ex* at the start sounds like *sh*, and its *e* nearly vanishes.",
+          type: "exercise",
+          prompt: "**It's excellent.**",
+          answer: "É excelente",
+          after: "É excelente. One *l*, and *-ente* for *-ent*. Listen to the start: the *ex* sounds like *sh*, and its *e* nearly vanishes.",
           reviews: ["cognate-ente"],
         },
         {
@@ -535,10 +535,11 @@ export const module2: Module = {
           reviews: ["pronoun-subject", "adj-gender"],
         },
         {
-          type: "listen",
-          answer: "Ela é de Lisboa.",
-          hint: "She's from the capital.",
-          after: "Ela é de Lisboa: she's from Lisbon. The *s* before the *b* sounds like the *s* in *pleasure*, as in **Israel**.",
+          type: "exercise",
+          prompt: "**She's from Lisbon.**",
+          answer: "Ela é de Lisboa",
+          hint: "Lisbon is **Lisboa**.",
+          after: "Ela é de Lisboa. Listen to the *s* before the *b*: it sounds like the *s* in *pleasure*, as in **Israel**.",
           reviews: ["pronoun-subject", "sound-zh"],
         },
         {

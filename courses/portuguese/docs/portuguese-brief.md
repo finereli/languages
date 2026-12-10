@@ -545,8 +545,11 @@ In addition to kit/docs/course-writing-principles.md:
 6. Exercises default to speaking their answer after the reveal. If an
    exercise's answer is English (translate Portuguese into English), set
    `speak: false`.
-7. Listen items: answer one to four words, only words already taught,
-   meaning in `after`. Never two in a row. Use them most where spelling
+7. Listen items: answer one to four words, only words already taught
+   and already shown in writing (`npm test` fails a listen item that
+   plays a word the learner hasn't seen), meaning in `after`. To bring in
+   a new word, ask for it in an exercise and explain the surprise in the
+   `after` (incrível, not incredível). Never two in a row. Use them most where spelling
    and sound part ways: -ção, vowel reduction, final s, tem/têm, e/é,
    avó/avô.
 8. Prompts and notes are English-primary. Portuguese in **bold** in

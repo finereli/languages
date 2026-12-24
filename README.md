@@ -346,9 +346,10 @@ those ten.
   question) in a bordered card, so it stands out from the explanation and
   praise around it, which is where a question used to get lost. It's two
   lines rather than one marker because a problem's math has braces the
-  one-line markers can't hold. There's nothing to tap: they answer in the
-  box as usual. While the reply streams, the card fills as it comes. Not
-  in any course's `widgets` yet.
+  one-line markers can't hold (`place: 'around'` in the registry). There's
+  nothing to tap: they answer in the box as usual. While the reply
+  streams, the card fills as it comes. A contributor wrote it (PR #6), and
+  it's on for math.
 - Pictures of numbers for math (`src/lib/plot.ts`, `NumberLine.svelte`,
   `Graph.svelte`): `{{numberline: 0..2 by 1/4 | 1/2; A: 5/4}}` draws a
   number line with a tick every quarter and its points, and `{{graph:

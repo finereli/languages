@@ -15,8 +15,10 @@
 
 export interface Widget {
   name: string
-  // inline: inside a sentence. block: a line of its own.
-  place: 'inline' | 'block'
+  // inline: inside a sentence. block: a line of its own. around: an
+  // opening and a closing line with the content between (lib/markdown.ts
+  // takes those out first, since what's inside can have braces).
+  place: 'inline' | 'block' | 'around'
   // For the tutor: what it's for and how to write it. `voice` is the
   // course's voice, for the widgets that play sound.
   tutor: (c: { voice?: string }) => string
@@ -111,9 +113,7 @@ export const WIDGETS: Record<string, Widget> = {
   },
   problem: {
     name: 'problem',
-    // Two lines of its own around the problem: lib/markdown.ts takes it out
-    // before the one-line markers, since its math has braces.
-    place: 'block',
+    place: 'around',
     tutor: () =>
       `{{problem}} and {{/problem}}, each on a line of its own, put the problem between them in a bordered card, so it stands out from the talk around it: the whole problem, the situation and the question ("Two omelets, three people. How much does each get?"), with math, lists and new lines as anywhere else. Use it for a problem they're to work out, one card at a time; keep explanations, hints and praise outside it. They answer in the box as usual.`,
   },
@@ -136,7 +136,7 @@ export const WIDGETS: Record<string, Widget> = {
 // {{next}}) are a separate feature: the worker swaps them for the text as
 // the reply streams (worker/books.ts).
 export const BLOCKS = Object.values(WIDGETS)
-  .filter((w) => w.place === 'block' && w.name !== 'problem')
+  .filter((w) => w.place === 'block')
   .map((w) => w.name)
 
 // The widgets whose answer comes back as their own marker, filled in.

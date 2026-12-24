@@ -352,7 +352,7 @@
           <!-- On a computer, a tip on hover: / does the same from the keyboard. -->
           <span class="sigma-wrap">
             <button class="script-btn sigma" class:on={mathOn} onpointerdown={(e) => e.preventDefault()} onclick={() => mbox?.toggle()} aria-pressed={mathOn} aria-label={mathOn ? 'Typing math' : 'Typing text'}>∑</button>
-            <span class="tip" role="tooltip">Math, or type <kbd>/</kbd><br /><kbd>/</kbd> then space for a slash</span>
+            <span class="tip" role="tooltip">Math expression (<kbd>/</kbd>)</span>
           </span>
         {/if}
         <button class="send" onclick={() => send()} disabled={(!draft.trim() && !picked.cur) || tutor.busy} aria-label="Send">
@@ -531,8 +531,8 @@
   .sigma.on { background: var(--accent); color: var(--bg-surface); }
   .sigma-wrap { position: relative; margin-inline-start: auto; display: flex; }
   .sigma-wrap .sigma { margin-inline-start: 0; }
-  .tip { display: none; position: absolute; bottom: calc(100% + 8px); right: 0; padding: 6px 10px; border-radius: 8px; background: var(--text-primary); color: var(--bg-surface); font-size: 0.8rem; line-height: 1.4; white-space: nowrap; pointer-events: none; z-index: 5; }
-  .tip kbd { font: inherit; font-weight: 600; padding: 0 4px; border-radius: 4px; background: color-mix(in srgb, var(--bg-surface) 20%, transparent); }
+  .tip { display: none; position: absolute; bottom: calc(100% + 8px); right: 0; padding: 6px 10px; border-radius: 8px; background: var(--bg-elevated, var(--bg-surface)); color: var(--text-primary); border: 1px solid var(--border); box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); font-size: 0.8rem; line-height: 1.4; white-space: nowrap; pointer-events: none; z-index: 5; }
+  .tip kbd { font: inherit; font-weight: 600; color: var(--accent); }
   @media (hover: hover) and (pointer: fine) {
     .sigma-wrap:hover .tip { display: block; }
   }

@@ -479,6 +479,8 @@
   .msg :global(button.say .ear) { display: inline; vertical-align: -1px; margin-inline-start: 3px; opacity: 0.7; }
   /* The label isn't the spelling, so it's set in italics. */
   .msg :global(button.say.hidden) { font-style: italic; }
+  /* Numbered words sit on one line, so each gets room for a thumb. */
+  .msg :global(button.say.num) { font-style: normal; text-decoration: none; padding: 6px 10px; margin: 2px 6px 2px 0; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 8px; }
   .msg :global(button.say:active) { background: color-mix(in srgb, #1f8a4c 15%, transparent); }
   .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
   .choice {

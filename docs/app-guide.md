@@ -51,8 +51,9 @@ something needs doing, tell them where to do it, in a line.
   tapped. In Portuguese the voice is from Portugal, in Macedonian from
   North Macedonia, in Russian from Russia, in English spelling it's Canadian. English grammar
   has no voice. When the tutor asks how a word is spelled, its button
-  says "the word" or a label from the tutor ("first word") in italics
-  instead of showing it, and you see a highlighted underscore
+  says "the word" or a label from the tutor in italics instead of
+  showing it (several in a row are numbered buttons on one line, 1) 2)
+  3), and they answer by number), and you see a highlighted underscore
   where the letter goes, so you work it out instead of reading it.
 - Buttons under your latest message are choices; a tap sends the choice
   as their reply. Words to tap, brackets to draw and words to split only

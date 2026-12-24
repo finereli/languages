@@ -69,11 +69,15 @@ function inline(s: string): string {
   // how it's spelled.
   // A bare speaker looked lost, so the button says which word it is, in
   // the tutor's words: [[?cabin | first word]]. Without one it's "the word".
+  // Several in a row are numbered, [[?cabin | 1]] [[?paper | 2]], and drawn
+  // as 1) 2) on one line: "first word, second word" read oddly.
   h = h.replace(/\u0000(\d+)\u0000/g, (_, i: string) => {
     const raw = says[Number(i)].replace(/\*/g, '')
     const hidden = raw.startsWith('?')
     const [word, label] = (hidden ? raw.slice(1) : raw).split('|').map((x) => x.trim())
     const t = esc(word)
+    if (hidden && label && /^\d+$/.test(label))
+      return `<button type="button" class="say hidden num" data-say="${t}" aria-label="word ${label}">${label})${SPEAKER}</button>`
     return hidden
       ? `<button type="button" class="say hidden" data-say="${t}">${esc(label || 'the word')}${SPEAKER}</button>`
       : `<button type="button" class="say" data-say="${t}">${t}${SPEAKER}</button>`

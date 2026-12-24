@@ -215,8 +215,10 @@ those ten.
   their answers were a letter read off the screen. Now the subject reminder
   says it too, `{{mark: hum[_]n}}` draws a highlighted underscore where a letter goes,
   and `[[?human]]` plays a word without showing it: the button says *the
-  word*, or the tutor's own label (`[[?cabin | first word]]`), since a
-  bare speaker looked lost. Marked letters are just green (blue is for
+  word*, or the tutor's own label (`[[?cabin | the place]]`), since a
+  bare speaker looked lost. Several in a row are numbered on one line,
+  `[[?cabin | 1]] [[?paper | 2]]`, drawn as boxed buttons 1) 2): labels
+  like *first word* stacked down the screen read oddly. Marked letters are just green (blue is for
   controls), and a marked word is still a word: "the *w* in co[w]", since
   the tutor once wrote "the co[w] is part of the vowel", copying our own
   example. An answered split stays as faded tiles.

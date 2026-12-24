@@ -224,7 +224,7 @@ export const LANGUAGES: Record<string, Language> = {
     fold: foldRu,
     hear: '[[привет]]',
     sound:
-      'Russian stress is never written, it moves as a word changes (рука, руку), and it changes how the vowels sound: an unstressed о sounds like а (молоко). So a word they have only read is a word they cannot say yet.',
+      'Russian stress is never written, it moves as a word changes (рука, руку), and it changes how the vowels sound: an unstressed о sounds like а (молоко). So a word they have only read is a word they cannot say yet. In a yes or no question the voice jumps up on the word being asked about: put that word in stars inside the brackets, with its stress marked, and the voice will do it ([[Ты *лю́бишь* чай?]], [[Э́то *ко́фе*?]]). They see the sentence without the stars.',
     spelling:
       "point out a spelling slip that writes the sound instead of the letter (малако for молоко, пажалуйста): it's the unstressed о they heard, and a line on why is worth it. Write ё yourself, but let it go when they write е for it, as Russians do; let other typos go too, so the attention stays on the language. If they type in Latin letters, read it as the Cyrillic it stands for, and show them the Cyrillic",
     placement: 'Привет, меня зовут Аня',

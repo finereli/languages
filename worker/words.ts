@@ -13,7 +13,8 @@ export interface Word {
 }
 
 const SAY = /\[\[([^\[\]\n]{1,300})\]\]/g
-export const wordKey = (t: string) => t.toLowerCase().replace(/[.!?,;:…"]+$/u, '').trim()
+// A stress mark (молоко́) doesn't make it another word.
+export const wordKey = (t: string) => t.toLowerCase().replace(/\u0301/g, '').replace(/[.!?,;:…"]+$/u, '').trim()
 
 interface Row {
   key: string
@@ -42,7 +43,7 @@ export async function collect(db: D1Database, sub: string, lang: string, key: st
     let ord = 0
     for (const hit of m.content.matchAll(SAY)) {
       // [[?cabin | first word]]: the word, without the button's label.
-      const text = hit[1].split('|')[0].replace(/[*?]/g, '').trim()
+      const text = hit[1].split('|')[0].replace(/^\?|\*/g, '').trim()
       const k = wordKey(text)
       if (!k || have.has(k)) continue
       have.add(k)

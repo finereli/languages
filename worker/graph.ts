@@ -48,6 +48,9 @@ async function graph(db: D1Database, code: string) {
 type Graph = Awaited<ReturnType<typeof graph>>
 
 const PASSAGE = /<passage[\s\S]*?<\/passage>/g
+// A message's words: without the book's passages, and without the Russian
+// stress marks, which cut a word in two (ко́фе into ко and фе).
+const words = (text: string) => text.replace(PASSAGE, ' ').replace(/(?<=[а-яё])\u0301/gi, '')
 const TOKEN = /[\p{L}]+(?:-[\p{L}]+)*/gu
 const bounded = (ph: string) => new RegExp(`(?<![\\p{L}])${ph.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'giu')
 
@@ -235,7 +238,7 @@ export async function judge(db: D1Database, sub: string, lang: string, key: stri
   const turns: Array<{ seq: number; tutor: string; text: string; found: ReturnType<typeof find>; day: string; at: number }> = []
   let tutor = ''
   for (const m of msgs) {
-    const text = m.content.replace(PASSAGE, ' ')
+    const text = words(m.content)
     if (m.role === 'assistant') {
       tutor = text
       if (m.seq <= done) continue
@@ -253,7 +256,7 @@ export async function judge(db: D1Database, sub: string, lang: string, key: stri
   for (const m of msgs) {
     if (m.role !== 'assistant' || m.seq <= done) continue
     const day = localDay(m.created_at, m.tz)
-    for (const [, s] of m.content.replace(PASSAGE, ' ').matchAll(/\[\[([^\[\]\n]{1,300})\]\]/g))
+    for (const [, s] of words(m.content).matchAll(/\[\[([^\[\]\n]{1,300})\]\]/g))
       for (const f of find(g, s.split('|')[0])) for (const c of f.cells) rows.push({ seq: m.seq, concept: c.concept, key: c.key, kind: 'shown', form: f.form, fix: null, day, created_at: m.created_at })
   }
   for (const t of turns) t.found = find(g, t.text)

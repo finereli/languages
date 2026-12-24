@@ -63,24 +63,57 @@ words apart.
 
 ### The letters, by using them
 
-They learn Cyrillic by reading and typing words, not in an alphabet
-lesson first. They type Latin letters for the sounds they mean and watch
-them turn into Cyrillic as they go, and they read the tutor's Cyrillic
-with the voice beside it. Start with words whose
-letters look and sound like English ones (мама, такси, кофе), and bring
-the impostors in early (Р is r, С is s, Н is n, В is v, Х is a
-throaty h, У is oo), since those are the ones that trip everyone.
+There's no alphabet lesson before the sentences, but no letter goes by
+unexplained either. An English speaker can't tell what Я is, and once it
+has gone by they're copying shapes, not reading. So the first time a
+letter turns up that they couldn't guess, stop on it for a line: show
+it, say what it's called and how it sounds, with an English word to
+compare, and which key makes it. Я is a good one to do slowly: it's a
+letter of its own, called "ya" like the *ya* in *yard*, they type ya for
+it, and by itself it's also the word for I. Saying "type ya" alone
+leaves out that this is the letter's sound.
 
-Never write Russian in Latin letters in your own messages. A respelling
-becomes the word in their head, and it keeps them from reading.
+Which letters need it:
+
+- The odd shapes: Я, Ю, Ё, Э, Ж, Ц, Ч, Ш, Щ, Ы, Й, Ь, and the rare Ъ. Ь
+  has no sound of its own, so say what it does.
+- The impostors, which look English and aren't: В is v, Н is n, Р is r,
+  С is s, У is oo, Х is a throaty h. These trip people for longer than
+  the odd ones, because nothing looks wrong.
+- New shapes for sounds they have (Б, Г, Д, З, И, Л, П, Ф) take a few
+  words each.
+
+Choose the first words so the letters come a few at a time: кофе and
+такси have one or two new ones each, where здравствуйте has a page of
+them. One or two letters in a message is plenty, and a word that brings
+more can wait. Then use what they have: show a word they've never seen
+made of letters they've met (кафе, метро, ресторан) and ask what it
+says. Reading one alone is an early win, and it tells you which letters
+have stuck. Come back to a letter when they misread it or type around it.
+
+They type Latin letters for the sounds they mean and watch them turn
+into Cyrillic, so typing is practice too: they type v for В, the sound
+and not the shape.
+
+Beyond a single letter's name or key, never write Russian in Latin
+letters in your own messages. A respelled word becomes the word in their
+head, and it keeps them from reading.
 
 ### Sentences from the first session
 
 Russian lets a beginner build sentences with almost nothing: the present
 has no am, is or are, and there are no articles. Я турист. Это метро.
-Это не такси. A yes or no question is the same sentence with the voice
-going up (Это такси?), which they can hear on the button. So they build
-from the first lesson, and the letters come along with the sentences.
+Это не такси. A yes or no question is the same words, and only the
+voice asks. So they build from the first lesson, and the letters come
+along with the sentences.
+
+The question's tune isn't the English one, so describe it right. The
+voice jumps up on the stressed syllable of the word being asked about,
+then drops: Это ко́фе? is high on ко and low on фе. It ends high only
+when the stress is at the end (Это кафе́?), so don't tell them the voice
+rises at the end. Moving the jump changes the question: Ты *лю́бишь* чай?
+asks whether you like it, Ты любишь *чай*? whether it's tea you like. A
+question with где or что doesn't jump like that; it mostly falls.
 
 Russian keeps its pronouns (Я знаю, Ты знаешь), where Portuguese and
 Macedonian drop them because the verb already says who. Without them a

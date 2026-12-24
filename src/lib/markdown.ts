@@ -70,13 +70,16 @@ function inline(s: string): string {
   // A bare speaker looked lost, so the button says which word it is, in
   // the tutor's words: [[?cabin | first word]]. Without one it's "the word".
   h = h.replace(/\u0000(\d+)\u0000/g, (_, i: string) => {
-    const raw = says[Number(i)].replace(/\*/g, '')
+    const raw = says[Number(i)]
     const hidden = raw.startsWith('?')
     const [word, label] = (hidden ? raw.slice(1) : raw).split('|').map((x) => x.trim())
-    const t = esc(word)
+    // Stars mark the word a Russian question asks about: for the voice
+    // (worker/ask.ts), not the eye.
+    const say = esc(word)
+    const t = esc(word.replace(/\*/g, ''))
     return hidden
-      ? `<button type="button" class="say hidden" data-say="${t}">${esc(label || 'the word')}${SPEAKER}</button>`
-      : `<button type="button" class="say" data-say="${t}">${t}${SPEAKER}</button>`
+      ? `<button type="button" class="say hidden" data-say="${say}">${esc(label || 'the word')}${SPEAKER}</button>`
+      : `<button type="button" class="say" data-say="${say}">${t}${SPEAKER}</button>`
   })
   return putMath(h)
 }

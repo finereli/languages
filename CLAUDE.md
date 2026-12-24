@@ -421,7 +421,8 @@ those ten.
   they come up but not written), sound in every step since stress is
   unwritten and moves and changes the vowels (the tutor marks it,
   молоко́, until a word is known, and the voice hears the word without
-  the mark, in `worker/speech.ts`), the letters learned by typing them,
+  the mark, in `worker/speech.ts`), the letters explained one or two at a
+  time as they turn up in words (name, sound, key) and practised by typing,
   sentences from the first session (no am or is, no articles, questions
   by voice alone), gender before the cases, the cases one ending at a
   time from sentences the learner wants, the past early since it's one
@@ -440,6 +441,20 @@ those ten.
   any pattern, which also fixed Macedonian dzh, which used to come out as
   ѕ and х when typed a letter at a time. Settings lists each language's
   keys (`keys` in its spec).
+  After Eli's first lesson (December 2026) two things changed. The brief
+  had said the letters come along by themselves, and the tutor gave him я
+  with only "type ya", so now no letter a learner couldn't guess goes by
+  without a line. And the questions sounded flat: the tutor said the voice
+  rises at the end, but in Russian it jumps on the stressed syllable of
+  the word asked about and then drops (Это ко́фе? is high on ко), and
+  Azure's voice hardly did either. So the tutor puts that word in stars
+  ([[Ты *лю́бишь* чай?]], which the button leaves out), and `worker/ask.ts`
+  draws the jump with a pitch contour, tuned by measuring clips. Azure
+  still ignores the contour now and then, and then the question sounds as
+  flat as before. Its newer Russian voices (Masha, in preview) do the jump
+  by themselves, but not in every sentence, and one read a lone word
+  strangely. The tracker also reads a tutor's words without their stress
+  marks now: it had cut ко́фе into ко and фе.
 - The topic lives in the conversation, not in Settings: at the start the
   tutor asks what the learner wants to talk about (the café, the grocery
   store, reading signs, or a story) and offers it again whenever they ask,

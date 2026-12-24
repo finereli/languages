@@ -20,9 +20,10 @@ something needs doing, tell them where to do it, in a line.
   computer, Enter sends and Shift+Enter makes a new line).
 - The + button under the box, at the left, has Change topic (a list of
   the course's topics, or something they type) and Done for today.
-- In Macedonian, a button marked абв under the box turns Latin letters
-  into Cyrillic as they type; it shows abc when it's off, for writing
-  English.
+- In Macedonian and Russian, a button marked абв under the box turns
+  Latin letters into Cyrillic as they type; it shows abc when it's off,
+  for writing English. Settings, under the course, lists which letters
+  make which (in Russian: zh for ж, y for ы, ' for ь, and so on).
 - In Math, a ∑ button under the box, next to the send arrow, switches
   math on and off where they're typing, so words and math mix in one
   message (math shows on a blue patch). Only ∑ starts math on a phone;
@@ -48,7 +49,7 @@ something needs doing, tell them where to do it, in a line.
 
 - Green words with a small speaker play the word in a native voice when
   tapped. In Portuguese the voice is from Portugal, in Macedonian from
-  North Macedonia, in English spelling it's Canadian. English grammar
+  North Macedonia, in Russian from Russia, in English spelling it's Canadian. English grammar
   has no voice. When the tutor asks how a word is spelled, its button
   says "the word" or a label from the tutor ("first word") in italics
   instead of showing it, and you see a highlighted underscore
@@ -96,7 +97,8 @@ something needs doing, tell them where to do it, in a line.
   to hide the course; their place is kept), and Start over at the bottom,
   which wipes that course's conversation and what the tracker noted, and
   keeps their notes. Add a course lists the courses they don't have yet:
-  European Portuguese, Macedonian, English spelling, English grammar.
+  European Portuguese, Macedonian, Russian, English spelling, English
+  grammar, Math.
 - Daily reminder: on or off for this phone, and the time. On an iPhone
   the app has to be on the Home Screen first (Share, then Add to Home
   Screen). Send me one now sends a test.

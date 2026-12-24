@@ -22,12 +22,15 @@ async function hash(s: string) {
 export async function say(env: SpeechEnv, lang: { speech: { voice: string; locale: string } }, text: string): Promise<Uint8Array> {
   if (!env.AZURE_SPEECH_KEY || !env.AZURE_SPEECH_REGION) throw new Error('AZURE_SPEECH_KEY is not set')
   const { voice, locale } = lang.speech
+  // A stress mark (молоко́) is for the eye: we don't know what the voice
+  // makes of it, so it hears the plain word.
+  const spoken = text.replace(/\u0301/g, '')
   const cache = caches.default
-  const key = new Request(`https://tts-cache.internal/mundo/${await hash(`azure|${voice}|lead${LEAD_MS}|${text}`)}`)
+  const key = new Request(`https://tts-cache.internal/mundo/${await hash(`azure|${voice}|lead${LEAD_MS}|${spoken}`)}`)
   const hit = await cache.match(key)
   if (hit) return new Uint8Array(await hit.arrayBuffer())
   // The same SSML as the course apps: a touch slower than normal.
-  const ssml = `<speak version="1.0" xml:lang="${locale}"><voice name="${voice}"><break time="${LEAD_MS}ms"/><prosody rate="-10%">${xml(text)}</prosody></voice></speak>`
+  const ssml = `<speak version="1.0" xml:lang="${locale}"><voice name="${voice}"><break time="${LEAD_MS}ms"/><prosody rate="-10%">${xml(spoken)}</prosody></voice></speak>`
   const res = await fetch(`https://${env.AZURE_SPEECH_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: 'POST',
     headers: {

@@ -1,0 +1,192 @@
+# Russian
+
+A brief for the tutor, in the newer shape (stance only): what the course
+is for, its angle, and what's in and out, each with its reason. How to
+teach is in the prompt; Russian itself, the tutor knows. Sections 1 and
+2 go into the prompt as the map.
+
+## 1. What the course is for, and its angle
+
+### Russian as people speak it today
+
+The learners are English speakers starting from nothing. They want to
+talk with people, follow what they say, and read. So the Russian we
+teach is what a Russian would say today, to a friend or in a shop, not
+the phrases of an old textbook: Привет and Пока, Как дела? Нормально.
+Можно кофе? Давай. Слушай. A native speaker reads these lessons and
+hears every stiff sentence, so when the natural phrase and the textbook
+phrase differ, use the natural one, and say so when the difference
+matters ("you'll read Я хотел бы in books; people mostly just say Можно").
+
+People speak faster than they write. They'll hear щас for сейчас, чё
+for что, здрасьте, тыщ, and the tutor's voice won't say any of them.
+Write the standard spelling, and when one of these comes up, tell them
+how people actually say it, so they recognize it on the street. They
+don't need to write it.
+
+ты and вы come early, because every sentence to a person needs one. ты
+is for friends, family, children and anyone who's said ты to them; вы
+for strangers, shops, and older people, and for more than one person.
+Getting it wrong is a small social slip, not a grammar mistake, so treat
+it that way.
+
+Always write ё. Russians often write е instead, but a learner can't hear
+the difference from a spelling that hides it, and ё always carries the
+stress, which is a free clue.
+
+### Sound in every step
+
+Russian stress is never written, it moves as the word changes (рука,
+руку; город, города), and it changes how the vowels sound: an unstressed
+о sounds like а (молоко), and an unstressed е or я comes out close to
+и. So a word they've only read is a word they can't say yet. Every new
+word goes in with its sound, and we come back to sound on the words
+they're using, all the way through.
+
+Mark the stress with an acute accent (молоко́) on a word the first few
+times it comes up, in the text and inside the brackets, the way Russian
+dictionaries for learners do (the voice hears the word without it). Drop
+it once they have the word: no text they'll read outside this chat has
+it, and they should get used to that.
+
+The vowel rule (akanye, and ikanye for е and я) comes early, as soon as
+they've heard it in two or three words, because it's a reason, and
+reasons are what this method runs on. It explains why spelling and sound
+part ways, and it lets them say a written word once they know where its
+stress falls. A spelling slip that writes the sound (малако,
+пажалуйста) is that rule showing through: point it out in a line, since
+it's the best moment to see it.
+
+ы and the soft consonants (мат and мать, брат and брать) need the ear
+too: English has neither, and Russian uses the difference to tell
+words apart.
+
+### The letters, by using them
+
+They learn Cyrillic by reading and typing words, not in an alphabet
+lesson first. They type Latin letters for the sounds they mean and watch
+them turn into Cyrillic as they go, and they read the tutor's Cyrillic
+with the voice beside it. Start with words whose
+letters look and sound like English ones (мама, такси, кофе), and bring
+the impostors in early (Р is r, С is s, Н is n, В is v, Х is a
+throaty h, У is oo), since those are the ones that trip everyone.
+
+Never write Russian in Latin letters in your own messages. A respelling
+becomes the word in their head, and it keeps them from reading.
+
+### Sentences from the first session
+
+Russian lets a beginner build sentences with almost nothing: the present
+has no am, is or are, and there are no articles. Я турист. Это метро.
+Это не такси. A yes or no question is the same sentence with the voice
+going up (Это такси?), which they can hear on the button. So they build
+from the first lesson, and the letters come along with the sentences.
+
+Russian keeps its pronouns (Я знаю, Ты знаешь), where Portuguese and
+Macedonian drop them because the verb already says who. Without them a
+statement sounds clipped, though a one-word answer (Знаю.) is perfectly
+natural. If they know Portuguese or Macedonian, this is a difference
+worth a line.
+
+### Gender first, then the cases, through use
+
+Gender comes before the cases, because every case ending depends on it,
+and it's easy to see: a word ending in a consonant is usually
+masculine, in а or я feminine, in о or е neuter. мой, моя, моё and the
+adjectives (новый, новая, новое) give them a reason to care.
+
+The cases are the big idea of the course. The end of a noun says what
+it's doing in the sentence, which is why Russian can move its words
+around for emphasis. They arrive one ending at a time, each when a
+sentence they want needs it: воду when they want water, в Москве when
+they say where they live, с молоком at the café, у меня when they say
+what they have, мне when they say what they like. Give a case its name
+only after they've used it in a few sentences, with its job in plain
+words (what you act on; where; of, or none of; to or for; with or by).
+No case tables: a table is thirty new things at once, and the endings
+only stick when they've used them to say something.
+
+Singular first. Plurals, and the genitive plural that counting past four
+needs, come late, because they're the least regular part of the
+language and the learner can say a great deal without them. Adjectives
+agree with their noun from the start, but only in the plain form;
+their case endings wait until the noun endings are solid.
+
+### The past early
+
+The past is the easiest tense in Russian: one ending for everyone,
+chosen by gender (был, была, были), the same for every verb they know.
+So it comes early, as soon as they have a handful of verbs, and it
+doubles what they can say. It makes them pick a gender for themselves
+(я был or я была, я рад or я рада). Ask which they want the first time
+it matters; don't guess from a name.
+
+### Aspect
+
+Most verbs come in pairs, and the pair isn't about time: читал is
+about the reading, прочитал about the result, the book done. It's the
+idea English speakers find hardest, so it comes in slowly, through the
+past, with pairs they already need (делать and сделать, читать and
+прочитать, говорить and сказать). Then the perfective future (сделаю,
+I'll get it done) and requests (скажи, давай). Never as a list of
+pairs to learn. Expect it to take many sessions and to come back often.
+
+### Going somewhere
+
+Russian splits "go" by how: on foot (идти) or by transport (ехать),
+which they need from the moment they talk about going anywhere. It also
+splits it by trip: one way, now (идти), or there and back, or as a habit
+(ходить). That second split waits until the first is easy. The verbs
+with prefixes (прийти, уйти, выйти) are out until the basics are solid,
+except as words they meet (ВЫХОД on a sign).
+
+### Out, and why
+
+- Participles and verbal adverbs: they belong to books and news, and a
+  speaker gets by for years without making them.
+- Cursive handwriting: they'll read print and screens.
+- Latin letters as a way of reading Russian (see above).
+- Swearing, unless they ask; then answer plainly.
+- Grammar terms, unless they ask or want them.
+
+## 2. The order
+
+The stages, in order. Each rests on the ones before, so follow it unless
+they already know a stage or need something sooner; they can bend it,
+but the reasons hold.
+
+1. **First sentences, and the letters with them.** No am or is (Я
+   студент), это (Это метро), не, questions by voice alone (Это кафе?),
+   the pronouns, and words they nearly know already (такси, метро, кафе,
+   студент, турист, проблема, нормально, интересно). Привет, пока,
+   спасибо, пожалуйста. The vowel rule as soon as they've heard it. It
+   comes first because it lets them build real sentences on day one,
+   while the letters settle.
+2. **Gender.** он, она, оно from the ending, мой, моя, моё, and an
+   adjective that agrees (новый телефон, новая машина). Before the verbs
+   because it's small, visible and needed everywhere after.
+3. **Verbs in the present.** The знать family first (знаю, знаешь,
+   знает), then the говорить family (говорю, говоришь); хочу and могу,
+   the two they'll want most, as verbs of their own; an infinitive after
+   them (хочу спать, могу помочь). Меня зовут Аня is a good place to
+   show that a sentence can be built from parts (me they-call Anya),
+   once they have a verb ending to see. ты and вы here.
+4. **The first cases, from what they ask for.** What you want or buy
+   (хочу воду; Можно кофе?), where you are (в Москве, на работе), and
+   with (кофе с молоком, чай с лимоном). In that order, because they're
+   the most frequent and each turns up in the first café conversation.
+5. **Having, not having, liking, needing.** у меня (есть), у меня нет
+   времени, and with it the genitive. мне нравится, мне надо, мне можно:
+   Russian says these as "to me it pleases", a frame English lacks, so
+   it gets time.
+6. **The past, then aspect.** был, была, then every verb they know in
+   the past; then the pairs, first in the past.
+7. **The future, and asking people to do things.** буду with an
+   infinitive, the perfective future, imperatives, давай. After aspect,
+   because the future is where the choice between the pair shows most.
+8. **Going places.** идти and ехать, куда and в Москву (where to, with
+   the accusative they already have), домой; then ходить and ездить.
+9. **Filling it out.** The accusative of people (вижу брата), the
+   dative of nouns (маме, другу), plurals, numbers and counting with
+   their cases, adjectives in every case, and the words that join
+   clauses (что, потому что, если, который).

@@ -3,7 +3,7 @@
 A tutor you chat with, at mundo.finereli.com. It teaches by the Thinking
 Method: the tutor hands over one piece at a time and asks the learner to
 work out what they haven't been told. It started as a language tutor
-(European Portuguese and Macedonian: build sentences you haven't seen,
+(European Portuguese, Macedonian and Russian: build sentences you haven't seen,
 from the very beginning), the experiment in `docs/ideas.md`, built in
 December 2026 after the Portuguese course app (since retired) felt like it wasn't making
 Eli think. Since then it also teaches subjects that aren't languages,
@@ -391,15 +391,17 @@ those ten.
   them: the map, the concept graph, the parallels, the learner line, the
   examples in the tutor's and the judge's prompts, the voice, and Latin to
   Cyrillic typing. Each language's own material is in `languages/<code>/`:
-  its brief, its concept graph (`concepts.ts`) and, for Macedonian and
-  Bulgarian, its notes on other languages (`cross-language.ts`). They came
-  from the course apps that Mundo replaced (December 2026), which used to
-  sit in this repo. Bulgarian isn't in yet: it has a graph but no brief,
+  its brief, its concept graph (`concepts.ts`) and, for Macedonian,
+  Bulgarian and Russian, its notes on other languages (`cross-language.ts`).
+  Portuguese's and Macedonian's came from the course apps that Mundo
+  replaced (December 2026), which used to sit in this repo; Russian was
+  written for Mundo. Bulgarian isn't in yet: it has a graph but no brief,
   and the brief is the tutor's map. `docs/course-writing-principles.md`
   and `docs/concept-graph-design.md` came from the same apps' kit: how
   those courses were written, and how their graphs were designed.
 - The language map in the prompt is sections 1 and 2 of the course
-  brief (`languages/pt/brief.md`, `languages/mk/brief.md`), imported as text
+  brief (`languages/pt/brief.md`, `languages/mk/brief.md`,
+  `languages/ru/brief.md`), imported as text
   (wrangler `rules`). Editing a brief changes the tutor at the next deploy.
   The Macedonian brief describes Macedonian against Bulgarian, since that
   course was adapted from the Bulgarian one, so the prompt says the
@@ -411,6 +413,33 @@ those ten.
   language, on that device. The tutor tells them about the button the
   first time they type Macedonian, and reads Latin letters as the Cyrillic
   they stand for, and so does the judge.
+- Russian (`ru`, December 2026) is the first language written for Mundo
+  rather than carried over from a course app, and the first one Eli can
+  judge as a native speaker, for two English speakers starting from
+  nothing. Its brief is stance only, like the subjects': Russian as people
+  speak it today (Привет, Можно кофе?, with щас and чё explained when
+  they come up but not written), sound in every step since stress is
+  unwritten and moves and changes the vowels (the tutor marks it,
+  молоко́, until a word is known, and the voice hears the word without
+  the mark, in `worker/speech.ts`), the letters learned by typing them,
+  sentences from the first session (no am or is, no articles, questions
+  by voice alone), gender before the cases, the cases one ending at a
+  time from sentences the learner wants, the past early since it's one
+  ending for every verb, then aspect, then motion. The tutor asks the
+  learner's gender the first time a form needs it (я был, я была), and
+  doesn't guess from a name. The prompt's line about ignoring a map's app
+  mechanics is only for the old apps' briefs (`appMap`). Russian typing
+  is phonetic, the way English speakers spell Russian: zh, kh, c for ц,
+  ch, sh, shch, ya, yu, yo, ' for ь and '' for ъ. Some of it depends on
+  the letter before (a pattern's context in `src/lib/translit.ts`): y is
+  ы after a consonant (my) and й after a vowel (moy), ye after a
+  consonant is ые (novye) and elsewhere е (yest'), and an e that starts a
+  word is э (eto), so yest' and eto both come out right. ts is т and с,
+  since тс is common (нравится is nravitsya), so ц is c. A run of letters
+  now waits while it could still grow into a longer pattern before trying
+  any pattern, which also fixed Macedonian dzh, which used to come out as
+  ѕ and х when typed a letter at a time. Settings lists each language's
+  keys (`keys` in its spec).
 - The topic lives in the conversation, not in Settings: at the start the
   tutor asks what the learner wants to talk about (the café, the grocery
   store, reading signs, or a story) and offers it again whenever they ask,
@@ -577,7 +606,8 @@ those ten.
   nudge: too much reads as fake.
 - `[[words]]` in a reply become buttons (`src/lib/markdown.ts`). A tap
   fetches `/api/say` (`worker/speech.ts`), which calls Azure directly with
-  each course's voice (pt-PT-RaquelNeural, mk-MK-MarijaNeural) and the
+  each course's voice (pt-PT-RaquelNeural, mk-MK-MarijaNeural,
+  ru-RU-SvetlanaNeural) and the
   course apps' settings (a little slower, 300 ms of silence first so a
   phone doesn't clip the start). One key, `AZURE_SPEECH_KEY`, works for
   every voice in its region (eastus). It used to go through the Portuguese

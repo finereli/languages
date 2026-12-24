@@ -138,22 +138,6 @@ function sessionLine(msgs: Message[]) {
   return `<session minutes="${Math.round(at / 60000)}" their_messages="${theirs}"${b}/>\n`
 }
 
-// What they've done today in every course, from their midnight: each tutor
-// sees only its own conversation. A course they only opened doesn't count.
-export async function todayLine(db: D1Database, sub: string, lang: string, tz: string, now = Date.now()): Promise<string> {
-  const day = (ms: number) => new Date(ms).toLocaleDateString('en-CA', { timeZone: tz })
-  const rows = (await db.prepare('SELECT lang, role, created_at AS at FROM messages WHERE user_sub = ? AND created_at > ? ORDER BY lang, seq').bind(sub, now - 26 * 3600_000).all<{ lang: string; role: string; at: number }>()).results.filter((r) => day(r.at) === day(now))
-  let ms = 0
-  const theirs: Record<string, number> = {}
-  rows.forEach((r, i) => {
-    if (r.role === 'user') theirs[r.lang] = (theirs[r.lang] ?? 0) + 1
-    const gap = i && rows[i - 1].lang === r.lang ? r.at - rows[i - 1].at : 0
-    if (gap < BREAK_MS) ms += gap
-  })
-  const others = Object.keys(theirs).filter((l) => l !== lang && theirs[l] >= 3)
-  return others.length ? `<today lessons="${others.length + 1}" minutes="${Math.round(ms / 60000)}"/>\n` : ''
-}
-
 type Block = { type: 'text'; text: string; cache_control?: { type: 'ephemeral'; ttl: '1h' } }
 type Turn = { role: string; content: string | Block[] }
 

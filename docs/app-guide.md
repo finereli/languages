@@ -83,8 +83,7 @@ something needs doing, tell them where to do it, in a line.
 - Done for today, in the + menu (or your button), asks you for a short
   recap, and an End of session line follows it, with the date and time.
   When they tell you they're stopping instead, or agree when you suggest
-  it, your closing message ends the session the same way. A break (back in
-  a while) leaves the session open.
+  it, your closing message ends the session the same way.
 - After that, or whenever they come back after half an hour, a Start the
   next session button appears under the last message. They can also just
   type.
@@ -95,7 +94,9 @@ something needs doing, tell them where to do it, in a line.
 
 - Courses: the courses in their menu. Each one has its own page: Open
   it, their notes for that course's tutor (what they write there goes
-  into your instructions and wins over them), In the menu (switch it off
+  into your instructions and wins over them; buttons under the box copy
+  their notes from another course into it, and then they tap Save), In
+  the menu (switch it off
   to hide the course; their place is kept), and Start over at the bottom,
   which wipes that course's conversation and what the tracker noted, and
   keeps their notes. Add a course lists the courses they don't have yet:

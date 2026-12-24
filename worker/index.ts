@@ -6,7 +6,7 @@ import { verifyLogin, type LoginClaims } from './verify-login'
 import { DEFAULT_MODEL, MODELS, ModelError, WORKHORSE, complete, stream } from './model'
 import { COURSES, courseOf, isLanguage } from './courses'
 import { reminder, tutorPrompt } from './prompt'
-import { build, compress, compressIdle, forget, insert, messages, todayLine, validZone } from './timeline'
+import { build, compress, compressIdle, forget, insert, messages, validZone } from './timeline'
 import { BOOK, Reader, markerStream, story, type Mark } from './books'
 import { collect, words } from './words'
 import { pushRoutes, sendDue } from './reminders'
@@ -250,8 +250,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
     // text back to them.
     await env.DB.batch([insert(env.DB, sub, lang.code, 'user', text, now, tz), env.DB.prepare('UPDATE users SET tz = ? WHERE sub = ?').bind(tz, sub)])
     const mine = await env.DB.prepare("SELECT MAX(seq) AS s FROM messages WHERE user_sub = ? AND lang = ? AND role = 'user'").bind(sub, lang.code).first<number>('s')
-    const today = await todayLine(env.DB, sub, lang.code, tz, now)
-    const turns = await build(env.DB, sub, lang.code, system, model.id, today + reminder(lang, reader.state(), mapNotes))
+    const turns = await build(env.DB, sub, lang.code, system, model.id, reminder(lang, reader.state(), mapNotes))
     const request = { model: model.id, max_tokens: 8000, messages: turns, tools: [GUIDE.definition] }
     if (path === '/prompt') {
       await env.DB.prepare('DELETE FROM messages WHERE user_sub = ? AND lang = ? AND seq = ?').bind(sub, lang.code, mine).run()

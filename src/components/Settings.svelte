@@ -30,6 +30,10 @@
       notesFor = c.code
     }
   })
+  // Notes they wrote for another course's tutor, to copy into this one: the
+  // box fills, and they can change it before they save.
+  const others = $derived((st?.courses ?? []).filter((x) => x.code !== c?.code && st?.notes[x.code] && !notes.includes(st.notes[x.code])))
+  const copyNotes = (code: string) => (notes = [notes.trim(), st?.notes[code] ?? ''].filter(Boolean).join('\n\n'))
   let saved = $state(false)
   async function saveNotes() {
     if (!c) return
@@ -180,6 +184,12 @@
           <button class="apply-btn" disabled={notes.trim() === savedNotes} onclick={saveNotes}>Save</button>
           {#if saved && notes.trim() === savedNotes}<span class="hint">Saved</span>{/if}
         </div>
+        {#if others.length}
+          <p class="hint gap">Copy your notes from another course:</p>
+          <div class="actions copy">
+            {#each others as x (x.code)}<button class="apply-btn" onclick={() => copyNotes(x.code)}>{x.short}</button>{/each}
+          </div>
+        {/if}
       </section>
       {#if c.translit}
         <section>
@@ -270,6 +280,7 @@
 <style>
   textarea.field { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; resize: vertical; }
   .actions { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .copy { flex-wrap: wrap; }
   .key { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
   .key .field { flex: 1; min-width: 0; font-size: 16px; }
   .gap { margin-top: 12px; }

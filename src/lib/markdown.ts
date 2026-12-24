@@ -54,8 +54,9 @@ function inline(s: string): string {
   s = s.replace(/_{3,}/g, '\u0001')
   let h = esc(s)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-    .replace(/__([^_]+)__/g, '<b>$1</b>')
+    // Bold can hold italics: **two subjects, *I* and *the roof*: which?**
+    .replace(/\*\*((?:[^*]|\*(?!\*))+?)\*\*/g, '<b>$1</b>')
+    .replace(/__((?:[^_]|_(?!_))+?)__/g, '<b>$1</b>')
     .replace(/(^|[^*\w])\*([^*\n]+)\*/g, '$1<i>$2</i>')
     .replace(/(^|[^_\w])_([^_\n]+)_(?!\w)/g, '$1<i>$2</i>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')

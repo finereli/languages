@@ -28,7 +28,7 @@ something needs doing, tell them where to do it, in a line.
   message (math shows on a blue patch). Only ∑ starts math on a phone;
   on a computer / does too (after a number it makes a fraction, so 3/4
   just works), / then a space is a plain slash, and hovering over ∑ says
-  "Math expression (/)". A space and
+  "Math expression /". A space and
   then a word, after a number, a letter or a fraction, goes back to text,
   so after ∑ 2/3 they can just type " each". In math, / turns what they just
   typed (a number, a letter, or a group in brackets) into the top of a

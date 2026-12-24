@@ -45,7 +45,7 @@ export const concepts: Concept[] = [
   { id: "sound-soft", kind: "pattern", name: "Soft consonants and ь (мат, мать)", requires: [], frequency: 4, complexity: 3 },
   { id: "sound-ы", kind: "pattern", name: "The vowel ы (мы, ты, вы)", requires: [], frequency: 4, complexity: 2 },
   { id: "sound-devoicing", kind: "pattern", name: "A final consonant goes voiceless (хлеб said хлеп)", requires: [], frequency: 3, complexity: 1 },
-  { id: "sound-question", kind: "pattern", name: "Yes/no questions by the voice alone, up on the word asked about, then down (Это такси?)", requires: [], frequency: 5, complexity: 1 },
+  { id: "sound-question", kind: "pattern", name: "Yes/no questions in the same words, asked by the voice and the question mark (Это такси?)", requires: [], frequency: 5, complexity: 1 },
   { id: "cognate-international", kind: "pattern", name: "Words they nearly know (такси, метро, студент, проблема)", requires: [], frequency: 4, complexity: 1 },
 
   { id: "no-be-present", kind: "grammar", name: "No am/is/are in the present (Я студент)", requires: [], frequency: 5, complexity: 1 },

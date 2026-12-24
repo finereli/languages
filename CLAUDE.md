@@ -444,17 +444,12 @@ those ten.
   After Eli's first lesson (December 2026) two things changed. The brief
   had said the letters come along by themselves, and the tutor gave him я
   with only "type ya", so now no letter a learner couldn't guess goes by
-  without a line. And the questions sounded flat: the tutor said the voice
-  rises at the end, but in Russian it jumps on the stressed syllable of
-  the word asked about and then drops (Это ко́фе? is high on ко), and
-  Azure's voice hardly did either. So the tutor puts that word in stars
-  ([[Ты *лю́бишь* чай?]], which the button leaves out), and `worker/ask.ts`
-  draws the jump with a pitch contour, tuned by measuring clips. Azure
-  still ignores the contour now and then, and then the question sounds as
-  flat as before. Its newer Russian voices (Masha, in preview) do the jump
-  by themselves, but not in every sentence, and one read a lone word
-  strangely. The tracker also reads a tutor's words without their stress
-  marks now: it had cut ко́фе into ко and фе.
+  without a line. And the tutor told him a question's voice rises, which
+  he couldn't hear: Azure's Svetlana lifts only a little at the end. We
+  tried drawing a stronger rise with a pitch contour and dropped it, since
+  the plain voice sounded fine to him, so the tutor now describes what's
+  in the clip and says it's subtle. The tracker also reads a tutor's words
+  without their stress marks now: it had cut ко́фе into ко and фе.
 - The topic lives in the conversation, not in Settings: at the start the
   tutor asks what the learner wants to talk about (the café, the grocery
   store, reading signs, or a story) and offers it again whenever they ask,

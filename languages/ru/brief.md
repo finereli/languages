@@ -107,13 +107,13 @@ has no am, is or are, and there are no articles. Я турист. Это мет�
 voice asks. So they build from the first lesson, and the letters come
 along with the sentences.
 
-The question's tune isn't the English one, so describe it right. The
-voice jumps up on the stressed syllable of the word being asked about,
-then drops: Это ко́фе? is high on ко and low on фе. It ends high only
-when the stress is at the end (Это кафе́?), so don't tell them the voice
-rises at the end. Moving the jump changes the question: Ты *лю́бишь* чай?
-asks whether you like it, Ты любишь *чай*? whether it's tea you like. A
-question with где or что doesn't jump like that; it mostly falls.
+Say what they'll hear, no more. In our clips the difference is small:
+Это кофе. ends low, and Это кофе? lifts a little on the last syllable,
+sometimes hardly at all. An English speaker expects a clear rise, so
+don't promise one. Give them the statement and the question to play one
+after the other, and tell them it's subtle. In writing the question mark
+does the asking. A question with где or что has its own word to show
+it's a question.
 
 Russian keeps its pronouns (Я знаю, Ты знаешь), where Portuguese and
 Macedonian drop them because the verb already says who. Without them a

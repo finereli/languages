@@ -518,7 +518,14 @@ those ten.
   new grammar better than Sonnet and knew Portugal's forms, while Haiku
   dropped *ter de*. Words are Haiku's: it got every form right.
 - Sessions: a pause of 30 minutes draws a dated separator, and the tutor
-  gets `<session minutes=...>` after the latest message. Done for today
+  gets `<session minutes=...>` after the latest message. For that count a
+  session lasts until it's closed (Done for today or `{{end}}`) or until
+  a pause of four hours, and a pause of fifteen minutes or more inside it
+  is a break: it doesn't count toward the minutes, and the line lists it
+  (`breaks="35 min, 105 min"`), so the tutor picks the thread back up
+  rather than starting fresh. A learner came back to Portuguese twice in
+  an afternoon (December 2026), and each return used to start the count
+  again, so the nudge to stop never came. Done for today
   (the + menu) sends "Done for today."; the tutor closes in two or three
   lines, what they worked out and what comes next, and the app draws End
   of session under it. They often just say they're stopping, or agree

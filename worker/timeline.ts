@@ -107,15 +107,31 @@ function cover(sums: Summary[], upTo: number): Summary[] {
   return out
 }
 
-// How long this session has run, from the first message after the last
-// long pause: the tutor's cue to suggest a break.
+// How long they've been at it in this session, not counting breaks: the
+// tutor's cue to suggest stopping. A session runs from the one before it
+// ended (Done for today, or the tutor's {{end}}) or from a pause of four
+// hours, whichever is later; a pause of fifteen minutes or more inside it
+// is a break, which doesn't count as time at it and is listed. A learner
+// came back to Portuguese twice in an afternoon, after 35 minutes and
+// after nearly two hours, and each return used to start the count again.
+const BREAK_MS = 15 * 60 * 1000
+const NEW_SESSION_MS = 4 * 60 * 60 * 1000
+const ended = (msgs: Message[], i: number) =>
+  msgs[i].role === 'assistant' && (/^\{\{\s*end\s*\}\}\s*$/m.test(msgs[i].content) || (msgs[i - 1]?.role === 'user' && /^\s*done for today\W*$/i.test(msgs[i - 1].content)))
 function sessionLine(msgs: Message[]) {
   if (!msgs.length) return ''
   let start = msgs.length - 1
-  while (start > 0 && msgs[start].created_at - msgs[start - 1].created_at <= GAP_MS) start--
-  const min = Math.round((msgs[msgs.length - 1].created_at - msgs[start].created_at) / 60000)
+  while (start > 0 && msgs[start].created_at - msgs[start - 1].created_at < NEW_SESSION_MS && !ended(msgs, start - 1)) start--
+  let at = 0
+  const breaks: number[] = []
+  for (let i = start + 1; i < msgs.length; i++) {
+    const gap = msgs[i].created_at - msgs[i - 1].created_at
+    if (gap >= BREAK_MS) breaks.push(Math.round(gap / 60000))
+    else at += gap
+  }
   const theirs = msgs.slice(start).filter((m) => m.role === 'user').length
-  return `<session minutes="${min}" their_messages="${theirs}"/>\n`
+  const b = breaks.length ? ` breaks="${breaks.map((m) => `${m} min`).join(', ')}"` : ''
+  return `<session minutes="${Math.round(at / 60000)}" their_messages="${theirs}"${b}/>\n`
 }
 
 type Block = { type: 'text'; text: string; cache_control?: { type: 'ephemeral'; ttl: '1h' } }

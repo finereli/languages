@@ -4,7 +4,7 @@
 // only these come back as markup, and only http(s) links. Adapted from Slow
 // Reader's lib/markdown.ts.
 import { type Task, type Tool, task } from './sentence'
-import { BLOCKS, ECHOES, PLOTS } from './widgets'
+import { BLOCKS, ECHOES, PLOTS, braced } from './widgets'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -206,6 +206,7 @@ function sentences(line: string): string[] {
 }
 
 export function parts(src: string, streaming = false): Part[] {
+  src = braced(src)
   // While a reply streams, a marker can be half-written: hide it until it's
   // whole. A problem still being written shows in its card as it comes.
   if (streaming) {

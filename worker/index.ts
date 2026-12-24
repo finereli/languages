@@ -6,14 +6,15 @@ import { verifyLogin, type LoginClaims } from './verify-login'
 import { DEFAULT_MODEL, MODELS, ModelError, WORKHORSE, complete, stream } from './model'
 import { COURSES, courseOf, isLanguage } from './courses'
 import { reminder, tutorPrompt } from './prompt'
-import { build, compress, compressIdle, forget, insert, messages, validZone } from './timeline'
+import { build, compress, compressIdle, forget, insert, messages, todayLine, validZone } from './timeline'
 import { BOOK, Reader, markerStream, story, type Mark } from './books'
 import { collect, words } from './words'
 import { pushRoutes, sendDue } from './reminders'
-import { alertIfNear, judge, map, mapBlock } from './graph'
+import { alertIfNear, judge, judgeIdle, map, mapBlock } from './graph'
 import { AUDIT_CRON, auditAll } from './audit'
 import { type SpeechEnv, say } from './speech'
 import { guideTool, usedLine } from './guide'
+import { braced } from '../src/lib/widgets'
 import appGuide from '../docs/app-guide.md'
 
 export interface Env extends SpeechEnv {
@@ -142,9 +143,10 @@ export default {
       return error(e.message, e.code === 'key' ? 400 : e.code === 'credits' ? 402 : 502, e.code)
     }
   },
-  // The daily reminders, and compressing quiet conversations (wrangler.jsonc crons).
+  // The daily reminders, compressing quiet conversations, and tracking what a
+  // failed run missed (wrangler.jsonc crons).
   async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext) {
-    ctx.waitUntil(event.cron === AUDIT_CRON ? auditAll(env.DB, env) : Promise.all([sendDue(env.DB, env), compressIdle(env.DB)]))
+    ctx.waitUntil(event.cron === AUDIT_CRON ? auditAll(env.DB, env) : Promise.all([sendDue(env.DB, env), compressIdle(env.DB), judgeIdle(env.DB, env)]))
   },
 } satisfies ExportedHandler<Env>
 
@@ -248,7 +250,8 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
     // text back to them.
     await env.DB.batch([insert(env.DB, sub, lang.code, 'user', text, now, tz), env.DB.prepare('UPDATE users SET tz = ? WHERE sub = ?').bind(tz, sub)])
     const mine = await env.DB.prepare("SELECT MAX(seq) AS s FROM messages WHERE user_sub = ? AND lang = ? AND role = 'user'").bind(sub, lang.code).first<number>('s')
-    const turns = await build(env.DB, sub, lang.code, system, model.id, reminder(lang, reader.state(), mapNotes))
+    const today = await todayLine(env.DB, sub, lang.code, tz, now)
+    const turns = await build(env.DB, sub, lang.code, system, model.id, today + reminder(lang, reader.state(), mapNotes))
     const request = { model: model.id, max_tokens: 8000, messages: turns, tools: [GUIDE.definition] }
     if (path === '/prompt') {
       await env.DB.prepare('DELETE FROM messages WHERE user_sub = ? AND lang = ? AND seq = ?').bind(sub, lang.code, mine).run()
@@ -333,7 +336,7 @@ function reply(env: Env, ctx: ExecutionContext, sub: string, lang: string, u: Us
       // In Workers Logs: what the cache saved on each reply (cached and
       // written are parts of in).
       console.log(JSON.stringify({ event: 'usage', who: sub.slice(0, 6), course: lang, model: request.model, ...r.usage }))
-      text = text.replace(/\n{3,}/g, '\n\n').trim()
+      text = braced(text.replace(/\n{3,}/g, '\n\n').trim())
       // The history keeps only what the tutor said, so a note records that it
       // read the guide; otherwise it rechecks next turn. The app hides it.
       if (text) text = usedLine(r.used) + text

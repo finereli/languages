@@ -378,7 +378,9 @@ async function judgeSubject(db: D1Database, sub: string, s: Subject, key: string
     const user = turns.map((t, n) => `## ${n + 1}\nTutor before: ${t.tutor || '(nothing)'}\nLearner: ${t.text}`).join('\n\n')
     // Sonnet, not Haiku: in the first math lesson Haiku filed a right 8 × 50
     // as wrong and put a third of its rows under the wrong concept.
-    const r = await complete(key, MODELS.sonnet.id, SUBJECT_JUDGE(s, concepts), user, 4000)
+    // With thinking on: Sonnet 5.6 refuses a call that turns it off, and for
+    // two days in December 2026 every subject went untracked.
+    const r = await complete(key, MODELS.sonnet.id, SUBJECT_JUDGE(s, concepts), user, 4000, true)
     cost += r.cost
     const out = json<Array<{ n: number; concepts?: Array<{ id: string; v: Verdict; form?: string; fix?: string }>; claims?: Array<{ id: string; note?: string }> }>>(r.text)
     if (!out) throw new Error('judge: no JSON')
@@ -581,6 +583,44 @@ export function mapBlock(m: LearnerMap, code: string): string {
     )
   }
   return `<map>\n${lines.join('\n')}\n</map>`
+}
+
+// Every 15 minutes (wrangler.jsonc crons): read what a failed run left
+// behind, in conversations that have gone quiet (a live one is judged after
+// each reply). If it still can't once a morning, Eli hears about it: the
+// tutor carries on without its notes, so nobody notices from the chat.
+const QUIET_MS = 15 * 60 * 1000
+export async function judgeIdle(db: D1Database, env: NotifyEnv, now = Date.now()): Promise<void> {
+  const rows = (
+    await db
+      .prepare(
+        `SELECT m.user_sub AS sub, m.lang AS lang, u.openrouter_key AS key, MAX(m.seq) AS last, COALESCE(p.judged_seq, -1) AS done
+         FROM messages m JOIN users u ON u.sub = m.user_sub LEFT JOIN graph_progress p ON p.user_sub = m.user_sub AND p.lang = m.lang
+         WHERE u.openrouter_key IS NOT NULL GROUP BY m.user_sub, m.lang HAVING MAX(m.seq) > COALESCE(p.judged_seq, -1) AND MAX(m.created_at) < ?`
+      )
+      .bind(now - QUIET_MS)
+      .all<{ sub: string; lang: string; key: string; last: number; done: number }>()
+  ).results
+  const stuck: string[] = []
+  for (const r of rows) {
+    let cost = 0
+    let done = r.done
+    try {
+      while (done < r.last) {
+        cost += await judge(db, r.sub, r.lang, r.key)
+        const next = (await db.prepare('SELECT judged_seq FROM graph_progress WHERE user_sub = ? AND lang = ?').bind(r.sub, r.lang).first<number>('judged_seq')) ?? -1
+        if (next <= done) break
+        done = next
+      }
+    } catch (e) {
+      console.error('judge', r.lang, String(e))
+      stuck.push(`${langOf(r.lang).name}: ${r.last - done} messages, ${String(e)}`)
+    }
+    if (cost) await db.prepare('UPDATE users SET total_cost = total_cost + ? WHERE sub = ?').bind(cost, r.sub).run()
+  }
+  const t = new Date(now)
+  if (stuck.length && t.getUTCHours() === 6 && t.getUTCMinutes() < 15)
+    await notify(env, 'Mundo', 'Mundo: the tracker is behind', `These conversations aren't being read, so their tutors don't know what's due for practice:\n\n${stuck.map((s) => `- ${s}`).join('\n')}\n\nThe judge is in worker/graph.ts.`)
 }
 
 export async function alertIfNear(db: D1Database, env: NotifyEnv, sub: string, lang: string, m: LearnerMap): Promise<void> {

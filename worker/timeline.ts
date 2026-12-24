@@ -8,6 +8,7 @@
 // (compressIdle), once the cache has expired anyway.
 import { WORKHORSE, complete } from './model'
 import { type Course, courseOf } from './courses'
+import { braced } from '../src/lib/widgets'
 
 export interface Message {
   seq: number
@@ -33,8 +34,11 @@ const CACHE_MS = 60 * 60 * 1000 // how long the cache lasts after the last reque
 const STRETCH = 15_000 // chars of messages in one tier-0 summary
 const FAN_IN = 5 // summaries combined into one a tier up
 
+// The tutor's own widgets come back in braces (braced, in widgets.ts), so it
+// doesn't copy its slip from the history.
 export async function messages(db: D1Database, sub: string, lang: string, after = -1): Promise<Message[]> {
-  return (await db.prepare('SELECT seq, role, content, created_at, tz FROM messages WHERE user_sub = ? AND lang = ? AND seq > ? ORDER BY seq').bind(sub, lang, after).all<Message>()).results
+  const rows = (await db.prepare('SELECT seq, role, content, created_at, tz FROM messages WHERE user_sub = ? AND lang = ? AND seq > ? ORDER BY seq').bind(sub, lang, after).all<Message>()).results
+  return rows.map((m) => (m.role === 'assistant' ? { ...m, content: braced(m.content) } : m))
 }
 
 async function summaries(db: D1Database, sub: string, lang: string): Promise<Summary[]> {
@@ -132,6 +136,22 @@ function sessionLine(msgs: Message[]) {
   const theirs = msgs.slice(start).filter((m) => m.role === 'user').length
   const b = breaks.length ? ` breaks="${breaks.map((m) => `${m} min`).join(', ')}"` : ''
   return `<session minutes="${Math.round(at / 60000)}" their_messages="${theirs}"${b}/>\n`
+}
+
+// What they've done today in every course, from their midnight: each tutor
+// sees only its own conversation. A course they only opened doesn't count.
+export async function todayLine(db: D1Database, sub: string, lang: string, tz: string, now = Date.now()): Promise<string> {
+  const day = (ms: number) => new Date(ms).toLocaleDateString('en-CA', { timeZone: tz })
+  const rows = (await db.prepare('SELECT lang, role, created_at AS at FROM messages WHERE user_sub = ? AND created_at > ? ORDER BY lang, seq').bind(sub, now - 26 * 3600_000).all<{ lang: string; role: string; at: number }>()).results.filter((r) => day(r.at) === day(now))
+  let ms = 0
+  const theirs: Record<string, number> = {}
+  rows.forEach((r, i) => {
+    if (r.role === 'user') theirs[r.lang] = (theirs[r.lang] ?? 0) + 1
+    const gap = i && rows[i - 1].lang === r.lang ? r.at - rows[i - 1].at : 0
+    if (gap < BREAK_MS) ms += gap
+  })
+  const others = Object.keys(theirs).filter((l) => l !== lang && theirs[l] >= 3)
+  return others.length ? `<today lessons="${others.length + 1}" minutes="${Math.round(ms / 60000)}"/>\n` : ''
 }
 
 type Block = { type: 'text'; text: string; cache_control?: { type: 'ephemeral'; ttl: '1h' } }

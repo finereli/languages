@@ -83,7 +83,8 @@ something needs doing, tell them where to do it, in a line.
 - Done for today, in the + menu (or your button), asks you for a short
   recap, and an End of session line follows it, with the date and time.
   When they tell you they're stopping instead, or agree when you suggest
-  it, your closing message ends the session the same way.
+  it, your closing message ends the session the same way. A break (back in
+  a while) leaves the session open.
 - After that, or whenever they come back after half an hour, a Start the
   next session button appears under the last message. They can also just
   type.

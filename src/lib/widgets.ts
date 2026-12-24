@@ -122,7 +122,7 @@ export const WIDGETS: Record<string, Widget> = {
     // Not drawn: markdown.ts takes it out, and Chat.svelte ends the session.
     place: 'inline',
     tutor: () =>
-      `{{end}}, as the last line of the message that closes a session: the app marks the session finished, as their Done for today does (End of session under it, a Start the next session button, and a check by the course in their menu). Write it when you close because they've said they're stopping, in whatever words, or agreed to stop when you suggested it; not when you only suggest stopping. After Done for today it isn't needed.`,
+      `{{end}}, as the last line of the message that closes a session: the app marks the session finished, as their Done for today does (End of session under it, a Start the next session button, and a check by the course in their menu). Write it when you close because they've said they're stopping, in whatever words, or agreed to stop when you suggested it; not when you only suggest stopping, and not when they're taking a break and coming back. After Done for today it isn't needed.`,
   },
   show: {
     name: 'show',
@@ -179,3 +179,10 @@ export const same = (a: string, b: string) => {
   const norm = (s: string) => s.trim().toLowerCase().replace(/[.!?]+$/, '')
   return norm(a) === norm(b)
 }
+
+// The tutor sometimes writes a widget in the voice's square brackets,
+// [[choose: a | b]]: the app drew it as a word to hear, and a learner's first
+// lesson ended at a word they couldn't split. A widget's name and a colon
+// alone on a line is never a phrase to hear, so it's read as the widget.
+const SQUARE = new RegExp(`^\\[\\[\\s*((?:${[...BLOCKS, 'show'].join('|')}):[^\\[\\]\\n]*|/?problem|end)\\s*\\]\\][ \\t]*$`, 'gm')
+export const braced = (s: string) => s.replace(SQUARE, '{{$1}}')

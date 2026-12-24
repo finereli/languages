@@ -193,7 +193,12 @@ those ten.
   14 rows were wrong: a right 8 × 50 filed as wrong, slips under the wrong
   concept, a tapped button taken as an answer. Now it's Sonnet, and it
   skips messages the learner didn't write (a tapped choice, Done for
-  today and the app's other messages).
+  today and the app's other messages). Its calls keep thinking on: Sonnet
+  5.6 refuses a call that turns it off, and after the move to 5.6 every
+  subject went untracked for two days (December 2026), with nothing but a
+  log line to show it. So `judgeIdle` now reads whatever a failed run
+  missed, every 15 minutes, in conversations quiet that long, and emails
+  Eli once a morning while it still can't.
   A subject can have a voice (English spelling has a Canadian one,
   en-CA-LiamNeural, on the same Azure key): native speakers often can't
   hear stress or a weakened vowel in their own heads, so the tutor plays
@@ -208,6 +213,9 @@ those ten.
   both prompts have a short HOW YOU WRITE, from the writing skill: people
   act, and a name once learned stays the name. `{{mark: ec[o]nomy}}`
   highlights letters in a word, mid-sentence.
+  Once they've found a rule, the tutor says it outright, with why it
+  holds: a learner in math got every answer right and still had to ask
+  "what's the rule?" three times in one lesson (December 2026).
   Don't show the answer: the language tutors' reminder always said so, and
   the subjects' didn't. In a young learner's second spelling lesson (December 2026) the
   tutor asked which letter goes in *preparation* while highlighting it,
@@ -246,7 +254,11 @@ those ten.
   number line for math, a keyboard for music). The app's own messages
   (Done for today, a {{choose}} tap) match however they're punctuated
   (`same`): the tutor's own Done for today button once sent it without
-  the full stop, and the session didn't end.
+  the full stop, and the session didn't end. A widget written in the
+  voice's square brackets (`[[choose: a | b]]`) is read as the widget
+  (`braced`): in a learner's first spelling lesson (December 2026) the
+  choices came out as a word to hear, the tutor copied its own slip, and
+  the lesson ended at a word they couldn't split.
 - The app guide (`docs/app-guide.md`): what the learner sees and can do,
   written for the tutor, which reads it with the `app_guide` tool when
   they ask about the app (`worker/guide.ts`, the pwa kit's `guide` item,
@@ -467,7 +479,9 @@ those ten.
   new learner can see that switching is possible, and Done for today
   (Sessions below). Change topic opens a popup with the topics
   (or something else, typed) that sends "Let's switch topic: Reading
-  signs.".
+  signs.". Sentences have to be ones they'd really say there: a learner
+  who wanted to talk with a grandparent was asked to explain which photo
+  was their mother, and said so (December 2026).
 - `{{choose: a | b}}` as the last line of a reply shows buttons under it
   (only on the latest reply); a tap sends the option as the learner's
   message.
@@ -573,7 +587,15 @@ those ten.
   (`breaks="35 min, 105 min"`), so the tutor picks the thread back up
   rather than starting fresh. A learner came back to Portuguese twice in
   an afternoon (December 2026), and each return used to start the count
-  again, so the nudge to stop never came. Done for today
+  again, so the nudge to stop never came. Going on a break doesn't close
+  a session (the tutor did that twice the same day). `<today lessons=
+  minutes=>` counts the day's lessons in every course (`todayLine`),
+  since each tutor sees only its own: two learners did four and five
+  lessons in a day and found about four the most they could keep up, fun
+  as it is, so from the fourth on the tutor keeps to what they know and
+  looks for an early place to stop. Nothing is blocked. And once an
+  ending is in sight, a last question gets a plain answer: one learner's
+  "one last thing" got another puzzle, and they left on "Oh dear". Done for today
   (the + menu) sends "Done for today."; the tutor closes in two or three
   lines, what they worked out and what comes next, and the app draws End
   of session under it. They often just say they're stopping, or agree

@@ -97,9 +97,16 @@ those ten.
   served ("make every question easy to take in", "their questions come
   first", "mark the turns"), said outright that it's a conversation, not a
   quiz, and made the reminder an intent. Do that review again whenever
-  patches pile up. Sound
-  stays in every step (European Portuguese swallows so much that reading
-  isn't hearing). When a learner asks for something, the tutor bends the
+  patches pile up. The languages are taught through reading and writing
+  (December 2026): the standard spelling and grammar, and the standard
+  pronunciation, the careful speech of a newsreader that the voices
+  speak, so a learner can read any word aloud and be understood. Fast,
+  casual speech is a different course (a voice tutor, on the roadmap).
+  A squeezed street form is still the written word (сейчас, said as
+  written, not щас, the way English writes *going to* for *gonna*), and
+  gets a line only if it comes up. The language briefs had come from
+  courses built for listening, and the Russian one taught щас; sound now
+  serves reading, explained when it surprises them, not drilled. When a learner asks for something, the tutor bends the
   plan to it but doesn't drop it, and explains the method and asks for a
   little patience when the fundamentals have to come first: Eli doesn't
   want it agreeing its way out of the plan. Learners who know some already
@@ -417,8 +424,8 @@ those ten.
   rather than carried over from a course app, and the first one Eli can
   judge as a native speaker, for two English speakers starting from
   nothing. Its brief is stance only, like the subjects': Russian as people
-  speak it today (Привет, Можно кофе?, with щас and чё explained when
-  they come up but not written), sound in every step since stress is
+  speak it today (Привет, Можно кофе?, in the standard words, said as
+  written: сейчас, not щас), and the sound of each word, since stress is
   unwritten and moves and changes the vowels (the tutor marks it,
   молоко́, until a word is known, and the voice hears the word without
   the mark, in `worker/speech.ts`), the letters explained one or two at a

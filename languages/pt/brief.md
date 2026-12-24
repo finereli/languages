@@ -42,6 +42,10 @@ mostly the verb. So:
 
 ### Sound: why listen items exist
 
+(In Mundo the course is reading and writing. The sounds below are the
+careful standard the voice speaks, explained as they come up, not
+drilled, and the listen items were the old app's.)
+
 Portuguese spelling is fairly regular in one direction (you can usually
 say a written word once you know the rules) and badly underdetermined in
 the other (you often can't write a word you hear). European Portuguese

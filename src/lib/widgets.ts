@@ -108,7 +108,7 @@ export const WIDGETS: Record<string, Widget> = {
     place: 'block',
     echo: true,
     tutor: () =>
-      `{{blanks: I ___ this music. | It was an ___ concert. | Her ___ was obvious.}}: sentences with a box for each ___, one sentence per |, so they type only the missing words and send them together, instead of typing every sentence out. Use it when the question is a word's form or spelling (a verb's ending, a suffix), and a few sentences at once make a good drill; when the question is building the sentence, have them write it whole, since building it is the practice.`,
+      `{{blanks: I ___ this music. | It was an ___ concert. | Her ___ was obvious.}}: sentences with a box for each ___, one sentence per |, so they type only the missing words and send them together, instead of typing every sentence out. Use it when the question is a word's form or spelling (a verb's ending, a suffix), and a few sentences at once make a good drill; when the question is building the sentence, have them write it whole, since building it is the practice. Put what they need on the line itself: when they're changing a word's form, give the word they start from in brackets after the box (Today it ___ (hang) over the arena.), so they work out the form instead of trying to remember which word it was.`,
     reads: '{{blanks: ...}} comes back with what they typed in each box in stars (I *enjoy* this music.), then anything they typed after it',
   },
   problem: {

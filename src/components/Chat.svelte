@@ -349,7 +349,11 @@
         {/if}
         {#if math}
           <!-- Math on and off at the caret, in the same box. -->
-          <button class="script-btn sigma" class:on={mathOn} onpointerdown={(e) => e.preventDefault()} onclick={() => mbox?.toggle()} aria-pressed={mathOn} title={mathOn ? 'Typing math' : 'Typing text'}>∑</button>
+          <!-- On a computer, a tip on hover: / does the same from the keyboard. -->
+          <span class="sigma-wrap">
+            <button class="script-btn sigma" class:on={mathOn} onpointerdown={(e) => e.preventDefault()} onclick={() => mbox?.toggle()} aria-pressed={mathOn} aria-label={mathOn ? 'Typing math' : 'Typing text'}>∑</button>
+            <span class="tip" role="tooltip">Math, or type <kbd>/</kbd><br /><kbd>/</kbd> then space for a slash</span>
+          </span>
         {/if}
         <button class="send" onclick={() => send()} disabled={(!draft.trim() && !picked.cur) || tutor.busy} aria-label="Send">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -525,6 +529,13 @@
   .script-btn.on { color: var(--accent-text); border-color: var(--accent); }
   .sigma { font: 600 18px/1 Georgia, serif; min-width: 44px; }
   .sigma.on { background: var(--accent); color: var(--bg-surface); }
+  .sigma-wrap { position: relative; margin-inline-start: auto; display: flex; }
+  .sigma-wrap .sigma { margin-inline-start: 0; }
+  .tip { display: none; position: absolute; bottom: calc(100% + 8px); right: 0; padding: 6px 10px; border-radius: 8px; background: var(--text-primary); color: var(--bg-surface); font-size: 0.8rem; line-height: 1.4; white-space: nowrap; pointer-events: none; z-index: 5; }
+  .tip kbd { font: inherit; font-weight: 600; padding: 0 4px; border-radius: 4px; background: color-mix(in srgb, var(--bg-surface) 20%, transparent); }
+  @media (hover: hover) and (pointer: fine) {
+    .sigma-wrap:hover .tip { display: block; }
+  }
   .msg :global(.katex) { font-size: 1.08em; }
   .msg :global(.katex-display) { margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
   .scrim { position: fixed; inset: 0; z-index: 10; cursor: default; }

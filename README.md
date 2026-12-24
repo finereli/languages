@@ -312,7 +312,12 @@ those ten.
   starts a power, a space or → steps out, two spaces in a row step out of
   math (Eli's habit; a keyboard that turns two spaces into ". " or ", "
   counts too), and sqrt, pi, sin and a few Greek names become symbols.
-  Only ∑ starts math. It stops by itself: a space then a word, after
+  On a phone only ∑ starts math. On a computer / does too, since reaching
+  for ∑ with the mouse breaks the typing: after a number it makes the
+  number the top of a fraction (3/4 just works), after a space or nothing
+  it starts math, after a letter it stays a slash (and/or), and / then a
+  space puts back a plain slash (`slash` in `mathedit.ts`). Hovering over
+  ∑ says so, on a computer only. It stops by itself: a space then a word, after
   something that ends an expression (a number, a letter, a bracket, a
   fraction), goes back to text, and after an operator it stays math, so
   "x + y" works with spaces. Math that started by itself (a number, or

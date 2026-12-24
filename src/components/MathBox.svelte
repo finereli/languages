@@ -132,6 +132,24 @@
   // Ctrl (Option on a Mac) goes by word, Home and End (Cmd) by line.
   function onkeydown(e: KeyboardEvent) {
     onselect()
+    // On a computer / starts math, and / then a space is a plain slash
+    // (MathDoc.slash). A phone has ∑ and the keys.
+    const slashed = d.slashed
+    d.slashed = null
+    if (!touch && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing) {
+      if (e.key === ' ' && slashed) {
+        d.slashed = slashed
+        d.unslash()
+        e.preventDefault()
+        show()
+        return
+      }
+      if (e.key === '/' && d.slash()) {
+        e.preventDefault()
+        show()
+        return
+      }
+    }
     const dir = e.key === 'ArrowLeft' || e.key === 'Home' ? -1 : e.key === 'ArrowRight' || e.key === 'End' ? 1 : 0
     const mod = e.ctrlKey || e.metaKey
     if (dir) {
@@ -219,6 +237,7 @@
     d.place(Number(a.dataset.l), Number(a.dataset.i), x > r.left + r.width / 2)
   }
   function onpointerdown(e: PointerEvent) {
+    d.slashed = null
     if (e.target === tf || e.target === mf || e.button) return
     e.preventDefault()
     const from = e.shiftKey ? (d.anchor ?? { ...d.cur }) : null

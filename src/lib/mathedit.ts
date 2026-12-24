@@ -376,6 +376,37 @@ export class MathDoc {
     if (/\p{L}/u.test(c)) this.word()
   }
 
+  // On a computer, / in text starts math, as ∑ does: after a number the
+  // number becomes the top of a fraction (3/4), after a space or nothing an
+  // empty run starts. After a letter it stays a slash (and/or), and so does
+  // one followed by a space (unslash). Returns whether it took the slash.
+  slash(): boolean {
+    if (this.inMath || this.sel) return false
+    const b = this.before
+    if (b && b.t === 'tx' && /\p{L}/u.test(b.c)) return false
+    let j = this.cur.i
+    while (j > 0 && this.doc[j - 1].t === 'tx' && /[0-9.]/.test((this.doc[j - 1] as { c: string }).c)) j--
+    const digits = this.doc.slice(j, this.cur.i).map((a) => (a as { c: string }).c).join('')
+    this.doc.splice(j, digits.length)
+    this.cur = { list: this.doc, i: j }
+    this.toggle()
+    for (const c of digits) this.put(ch(c))
+    if (digits) this.fraction()
+    this.slashed = { at: j, digits }
+    return true
+  }
+  // The run of math the slash started becomes text again: the number, the
+  // slash, and the space they typed after it.
+  unslash() {
+    const s = this.slashed
+    this.slashed = null
+    if (!s) return
+    this.doc.splice(s.at, 1, ...[...`${s.digits}/ `].map((c): Atom => ({ t: 'tx', c })))
+    this.cur = { list: this.doc, i: s.at + s.digits.length + 2 }
+    this.anchor = null
+  }
+  slashed: { at: number; digits: string } | null = null
+
   // ∑: start a run of math at the caret, or step out of the one we're in.
   toggle() {
     this.collapse(1)

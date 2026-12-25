@@ -65,7 +65,7 @@ export const WIDGETS: Record<string, Widget> = {
     name: 'letters',
     place: 'block',
     tutor: () =>
-      `{{letters: root letters | מכתב כתובת}}: they tap letters inside each word. The label is what they read ("Tap the root letters"), so word it as the task, in names they already have ("letters you see in both words", before they know what a root is). A few words at most. Their answer comes back as a show line with the letters in brackets (מ[כתב]).`,
+      `{{letters: vowels you barely say | banana sofa salad}}, {{letters: root letters | מכתב כתובת}}: they tap letters inside each word. Use it when the answer is a letter they can see in the word, so they don't have to type "the second a". The label is what they read ("Tap the root letters"), so word it as the task, in names they already have ("letters you see in both words", before they know what a root is). A few words at most. Their answer comes back as a show line with the letters in brackets (b[a]nan[a], מ[כתב]).`,
   },
   split: {
     name: 'split',

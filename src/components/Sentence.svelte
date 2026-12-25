@@ -264,8 +264,9 @@
   .tight .gap.cut::after { left: 5px; }
   .loud { color: var(--accent-text); font-weight: 700; }
   /* Letters to tap: close enough to read as a word, wide enough for a thumb. */
-  .ls { display: inline-flex; gap: 2px; padding: 0 4px; border-radius: 10px; background: var(--bg-hover); }
-  .l { min-width: 34px; min-height: 48px; padding: 4px 5px; border-radius: 8px; color: var(--text-primary); font: inherit; font-size: 1.6rem; line-height: 1.5; text-align: center; cursor: pointer; }
+  .ls { display: inline-flex; gap: 2px; max-width: 100%; box-sizing: border-box; padding: 0 4px; border-radius: 10px; background: var(--bg-hover); }
+  /* A long word narrows its letters to stay on one line. */
+  .l { flex: 0 1 auto; width: 34px; min-width: 18px; min-height: 48px; padding: 4px 0; border-radius: 8px; color: var(--text-primary); font: inherit; font-size: 1.6rem; line-height: 1.5; text-align: center; cursor: pointer; }
   .l.on { background: var(--accent); color: var(--bg-surface); }
   .syls { display: inline-flex; gap: 6px; }
   .syl { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg-hover); color: var(--text-primary); font: inherit; font-size: 1.15rem; font-family: ui-monospace, Menlo, Consolas, monospace; cursor: pointer; }

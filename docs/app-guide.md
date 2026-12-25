@@ -35,12 +35,12 @@ something needs doing, tell them where to do it, in a line.
   it, where the phone allows that, so the spelling is theirs.
 - In Math, a ∑ button under the box, next to the send arrow, switches
   math on and off where they're typing, so words and math mix in one
-  message (math shows on a blue patch). Only ∑ starts math on a phone;
-  on a computer / does too (after a number it makes a fraction, so 3/4
-  just works), / then a space is a plain slash, and hovering over ∑ says
-  "Math expression /". A space and
-  then a word, after a number, a letter or a fraction, goes back to text,
-  so after ∑ 2/3 they can just type " each". In math, / turns what they just
+  message (math shows on a blue patch). A number they type starts math by
+  itself, so 3/4 just works, and ∑ starts it for anything else (x, a
+  bracket). A space and then a word, after a number, a letter or a
+  fraction, goes back to text, so they can just type 2/3 each. On a
+  computer / starts math too, / then a space is a plain slash, and
+  hovering over ∑ says "Math expression /". In math, / turns what they just
   typed (a number, a letter, or a group in brackets) into the top of a
   fraction, ^ starts a power, and a space steps out of either; two
   spaces in a row step out of math altogether;
@@ -69,8 +69,8 @@ something needs doing, tell them where to do it, in a line.
   as their reply. Words to tap, brackets to draw and words to split only
   work on your latest message, with a Send button; older ones show as
   plain text, and words to split stay as faded tiles.
-- In Hebrew, the tutor can ask them to tap letters inside a word, like the
-  letters of its root: tap a letter to choose it, again to undo, then Send.
+- In English spelling and Hebrew, the tutor can ask them to tap letters
+  inside a word, like a vowel they barely say or the letters of a root: tap a letter to choose it, again to undo, then Send.
 - The tutor can write sentences with boxes in them. Type the missing word in each box (Enter moves to the
   next one) and tap Send; you don't have to type the sentences out.
 - In Math, the tutor can put a problem in a bordered card, so it's easy

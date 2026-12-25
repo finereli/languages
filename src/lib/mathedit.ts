@@ -1,6 +1,6 @@
 // The math box's model (components/MathBox.svelte): one message of text with
 // runs of math in it, written in a single box. ∑ switches math on and off
-// at the caret. In math, / makes what was just typed the top of a fraction,
+// at the caret, and a number typed in text starts it too. In math, / makes what was just typed the top of a fraction,
 // ^ starts a power, a space or → steps out of either, and words like sqrt,
 // pi and sin become their symbols. The message goes out as text with each
 // run of math in \( ... \), the LaTeX the tutor reads and writes, and comes
@@ -10,7 +10,8 @@ export type Atom =
   | { t: 'tx'; c: string } // a character of text
   | { t: 'ch'; c: string; k: 'num' | 'var' | 'op' | 'fn' | 'sym'; tex?: string } // a character of math
   | { t: 'frac'; num: Atom[]; den: Atom[] }
-  | { t: 'sup' | 'sqrt' | 'math'; body: Atom[] }
+  | { t: 'sup' | 'sqrt'; body: Atom[] }
+  | { t: 'math'; body: Atom[]; auto?: boolean } // auto: a digit started it, not ∑
 
 type Pos = { list: Atom[]; i: number }
 
@@ -230,6 +231,9 @@ export class MathDoc {
       else {
         list.splice(i - 1, 1)
         this.cur.i--
+        // The number that started math is gone, so we're back in text.
+        const o = list.length ? null : this.owner(list)
+        if (o?.node.t === 'math' && o.node.auto) this.toggle()
       }
       return
     }
@@ -332,9 +336,10 @@ export class MathDoc {
     else this.put({ t: 'ch', k: 'fn', c: w })
   }
 
-  type(c: string) {
+  type(c: string): void {
     if (!this.inMath) {
       this.remove()
+      if (/[0-9]/.test(c) && this.starts()) return this.start(c)
       return this.put({ t: 'tx', c })
     }
     if (c === '\n') return
@@ -353,6 +358,10 @@ export class MathDoc {
         this.spaced = true
       }
       return
+    }
+    if (this.spaced && this.parts(c)) {
+      this.spaced = false
+      return this.type(c)
     }
     // A word after a space, when what came before the space finished an
     // expression (a number, a letter, a bracket, a fraction), is text
@@ -374,6 +383,44 @@ export class MathDoc {
     }
     this.put(ch(TYPED[c] ?? c))
     if (/\p{L}/u.test(c)) this.word()
+  }
+
+  // Whether a digit typed here starts math: not inside a word (B12), and not
+  // right after a run of math, which they may have just switched off.
+  private starts(): boolean {
+    const b = this.before
+    return !b || (b.t === 'tx' && !/[\p{L}\p{M}0-9]/u.test(b.c))
+  }
+  // A minus in front of the number comes along: -5.
+  private start(c: string) {
+    const [a, b] = [this.doc[this.cur.i - 2], this.before]
+    const minus = b?.t === 'tx' && b.c === '-' && (!a || (a.t === 'tx' && /\s/.test(a.c)))
+    if (minus) this.doc.splice(--this.cur.i, 1)
+    const m: Atom = { t: 'math', body: [], auto: true }
+    this.put(m)
+    this.enter(m.body)
+    if (minus) this.put(ch('−'))
+    this.put(ch(c))
+  }
+  // Two things with a space between them that math would run together: a
+  // number after a number or a fraction (2 1/2 isn't 21/2), and, when a
+  // digit started the run, whatever follows a comma or a full stop. Then
+  // the run ends, its punctuation and the space are text, and c comes next.
+  private parts(c: string): boolean {
+    const { list, i } = this.cur
+    const node = this.owner(list)?.node
+    if (node?.t !== 'math' || i < list.length) return false
+    const chars = list.map((n) => (n.t === 'ch' ? n.c : ''))
+    const open = chars.filter((x) => x === '(').length > chars.filter((x) => x === ')').length
+    let n = list.length
+    if (node.auto && !open) while (n > 1 && ',.;:?!'.includes(chars[n - 1] || ' ')) n--
+    const last = list[n - 1]
+    const number = last && (last.t === 'frac' || last.t === 'sup' || (last.t === 'ch' && last.k === 'num'))
+    if (n === list.length && !(number && /[0-9]/.test(c))) return false
+    const after = list.splice(n)
+    this.toggle()
+    this.put(...after.map((a): Atom => ({ t: 'tx', c: (a as { c: string }).c })), { t: 'tx', c: ' ' })
+    return true
   }
 
   // On a computer, / in text starts math, as ∑ does: after a number the

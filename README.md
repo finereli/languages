@@ -321,7 +321,9 @@ those ten.
   class but no `dir`, since a word with one bold letter is two runs, and
   the browser would put them in the wrong order. A letter and its nikud
   count as one letter in every widget. `{{letters: root letters | מכתב}}`
-  has them tap letters inside a word. The box has autocorrect off for
+  has them tap letters inside a word; English spelling has it too, since
+  its tutor kept asking which vowel is the schwa and a learner had to type
+  "second and third a" (December 2026). The box has autocorrect off for
   this course, since it would spell for them, and they type with their
   device's own Hebrew keyboard.
 - Math (`math`, 66 concepts in ten stages, `subjects/math/`): from
@@ -350,23 +352,31 @@ those ten.
   starts a power, a space or → steps out, two spaces in a row step out of
   math (Eli's habit; a keyboard that turns two spaces into ". " or ", "
   counts too), and sqrt, pi, sin and a few Greek names become symbols.
-  On a phone only ∑ starts math. On a computer / does too, since reaching
-  for ∑ with the mouse breaks the typing: after a number it makes the
-  number the top of a fraction (3/4 just works), after a space or nothing
-  it starts math, after a letter it stays a slash (and/or), and / then a
+  A digit typed in text starts math, so 3/4 just works, except inside a
+  word (B12) or right after a run they switched off; a minus before it
+  comes along (-5), and deleting the digit goes back to text. ∑ starts
+  anything else. On a computer / does too, since reaching for ∑ with the
+  mouse breaks the typing: after a space or nothing it starts math, after a letter it stays a slash (and/or), and / then a
   space puts back a plain slash (`slash` in `mathedit.ts`). Hovering over
   ∑ says so, on a computer only. It stops by itself: a space then a word, after
   something that ends an expression (a number, a letter, a bracket, a
   fraction), goes back to text, and after an operator it stays math, so
-  "x + y" works with spaces. Math that started by itself (a number, or
-  x^) was tried and dropped: it covered only some cases, and the rest
-  meant turning text already typed into a formula after the fact.
+  "x + y" works with spaces. Numbers that start math were tried once
+  and dropped, since they covered only some cases, and came back when Eli
+  missed them (December 2026). A space ends a run between two numbers
+  (2 1/2 used to come out as 21/2), and in a run a digit started, after a
+  comma or a full stop too, so the punctuation stays text (`parts` in
+  `mathedit.ts`).
   Two hidden fields take the keyboard (a phone only opens one for a real
   field). In text, one holds the message's text, each run of math as one
   character, so autocorrect and suggestions work and whatever they change
   comes back into the message; in math, the other has autocorrect off and
   every change in it becomes typing or backspaces. The first version had
-  no autocorrect at all, and Eli found text hard to write without it. A row of keys (brackets, × ÷ − =, π,
+  no autocorrect at all, and Eli found text hard to write without it.
+  Android opens a new field's keyboard on its letters, so moving between
+  the two sent someone typing numbers back to them. On a phone the focus
+  now stays where it is until they type a letter, so for a while either
+  field can be in either mode (`sync` in `MathBox.svelte`). A row of keys (brackets, × ÷ − =, π,
   then fraction, power, root) shows while math is on, since a phone's
   letter keyboard hides / and ^. The simple ones come first; it had ← →
   too, until Eli pointed out that a phone has tapping and a computer has

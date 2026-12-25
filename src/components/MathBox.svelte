@@ -6,7 +6,10 @@
   // suggestions work on their words; whatever it changes comes back into
   // the message. While they type math, the math field has autocorrect off,
   // and whatever changes in it becomes typing or backspaces. Eli found a
-  // box with no autocorrect at all hard to write text in. While math is on,
+  // box with no autocorrect at all hard to write text in. On a phone we
+  // move between the fields only when they type a letter (sync), since
+  // Android opens a new field's keyboard on its letters, and someone
+  // typing numbers had to go back to them each time. While math is on,
   // a row of keys sits above the box for what a phone's letter keyboard
   // hides.
   import { MathDoc } from '../lib/mathedit'
@@ -31,13 +34,14 @@
   let lastT = ''
   let lastM = SENT
   let composing = false
+  let moving = false // we're changing a field ourselves: what it reports isn't typing
 
-  function show() {
+  function show(letter = false) {
     html = d.empty ? (focused ? CARET : '') + `<span class="hint">${placeholder}</span>` : d.draw(CARET)
     on = d.inMath
     written = d.toString()
     value = written
-    sync()
+    sync(letter)
     // Keep the fields at the caret, so the phone scrolls to where we type.
     requestAnimationFrame(() => {
       const c = box?.querySelector('.caret')
@@ -55,22 +59,50 @@
     })
   }
   // The field for the mode we're in has the focus, and the text field
-  // matches the message.
-  function sync() {
-    if (!tf || !mf || composing) return
-    const had = document.activeElement === tf || document.activeElement === mf
+  // matches the message. On a phone a field keeps the focus into the other
+  // mode until they type a letter, when the keyboard is on its letters
+  // anyway. Until then, either field can hold the filler onMath reads.
+  function sync(letter = false) {
+    if (!tf || !mf) return
+    const at = document.activeElement
+    const had = at === tf || at === mf
+    const want = d.inMath ? mf : tf
+    const stay = touch && had && at !== want && !letter
     if (d.inMath) {
-      if (had && document.activeElement !== mf) mf.focus()
+      if (had && !stay) {
+        // Even in the middle of a word: autocorrect would turn sqrt into sort.
+        if (at !== mf) go(mf)
+      } else if (stay) {
+        if (!composing && tf.value !== SENT) tf.value = SENT
+        lastM = tf.value
+      }
       return
     }
     const m = d.mirror()
+    // A word being composed stays as it is, unless it began in math and the
+    // field still holds the filler: then the keyboard starts it afresh,
+    // which it does when the focus leaves and comes back.
+    if (composing) {
+      if (tf.value === m) lastT = m
+      if (tf.value === lastT) return
+      go(mf)
+      go(tf)
+    }
     if (tf.value !== m) tf.value = m
     lastT = m
+    if (stay) return
     const r = d.sel
     const from = r ? r.from : d.cur.i
     const to = r ? r.to : d.cur.i
     if (tf.selectionStart !== from || tf.selectionEnd !== to) tf.setSelectionRange(from, to, d.cur.i === from ? 'backward' : 'forward')
-    if (had && document.activeElement !== tf) tf.focus()
+    if (had && at !== tf) go(tf)
+  }
+  // Leaving a field finishes the word being composed in it.
+  function go(f: HTMLInputElement | HTMLTextAreaElement) {
+    if (f === mf) f.value = lastM = SENT
+    moving = true
+    f.focus()
+    moving = composing = false
   }
   // A new value from outside (sent and cleared, or put back after a failed
   // send) starts the box again from it.
@@ -95,7 +127,11 @@
     while (s < a.length - p && s < b.length - p && a[a.length - 1 - s] === b[b.length - 1 - s]) s++
     const gone = a.slice(p, a.length - s)
     const added = b.slice(p, b.length - s)
-    if (gone === '\ufffc' && !added && !d.sel) {
+    if (/^[0-9]$/.test(added) && (!gone || d.sel)) {
+      // A number may start math (MathDoc.type).
+      d.replace(p, p + gone.length, '')
+      d.type(added)
+    } else if (gone === '\ufffc' && !added && !d.sel) {
       // A backspace into a run of math goes into the math, as it does on a computer.
       d.moveTo(p + 1)
       d.back()
@@ -106,25 +142,34 @@
     lastT = b
     show()
   }
-  // Math: the field keeps a little filler and every change is typing.
-  function onMath(e: Event) {
-    const v = mf!.value
+  // Math: the field keeps a little filler and every change is typing. On a
+  // phone that can be either field, and for a moment either mode (sync).
+  function onMath(f: HTMLInputElement | HTMLTextAreaElement, e: Event) {
+    const a = lastM
+    const v = f.value
     let p = 0
-    while (p < lastM.length && p < v.length && lastM[p] === v[p]) p++
-    const gone = lastM.slice(p)
-    const added = v.slice(p)
-    if (gone === ' ' && /^[.,،]\s?$/.test(added)) {
+    while (p < a.length && p < v.length && a[p] === v[p]) p++
+    let s = 0
+    while (s < a.length - p && s < v.length - p && a[a.length - 1 - s] === v[v.length - 1 - s]) s++
+    const gone = a.slice(p, a.length - s)
+    const added = v.slice(p, v.length - s)
+    if (d.inMath && gone === ' ' && /^[.,،]\s?$/.test(added)) {
       // The keyboard turned two spaces into ". " or ", ": that's the second
       // space, which steps out of math.
       d.type(' ')
     } else {
-      // A space made nothing in the message, so deleting one deletes nothing.
-      for (const c of gone) if (c !== ' ') d.back()
+      // A space made nothing in math, so deleting one deletes nothing.
+      for (const c of gone) if (c !== ' ' || !d.inMath) d.back()
       for (const c of added) if (c !== '\u200b') d.type(c)
     }
     lastM = v
-    if (!(e as InputEvent).isComposing && (v.length > 24 || v.length < 2)) mf!.value = lastM = SENT
-    show()
+    if (!(e as InputEvent).isComposing && (v.length > 24 || v.length < 2)) f.value = lastM = SENT
+    show(/\p{L}/u.test(added))
+  }
+  function oninput(e: Event) {
+    if (moving) return
+    if (e.target === tf && !d.inMath) onText()
+    else onMath(e.target as HTMLTextAreaElement, e)
   }
   // In text, the field moves and selects by itself, with whatever keys the
   // computer has for it, and onselect follows; only a step into a run of
@@ -152,9 +197,10 @@
     }
     const dir = e.key === 'ArrowLeft' || e.key === 'Home' ? -1 : e.key === 'ArrowRight' || e.key === 'End' ? 1 : 0
     const mod = e.ctrlKey || e.metaKey
+    const ours = d.inMath || e.target === mf // the text field moves by itself, in text
     if (dir) {
       const arrow = e.key.startsWith('Arrow')
-      if (!d.inMath) {
+      if (!ours) {
         if (!arrow || mod || e.altKey || e.shiftKey || d.sel || (dir < 0 ? d.before : d.after)?.t !== 'math') return
         d.move(dir, 'step', false)
       } else {
@@ -162,11 +208,11 @@
         d.move(dir, by, e.shiftKey)
       }
     } else if (mod && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'a') d.selectAll()
-    else if (e.key === 'Delete' && d.inMath && d.sel) d.remove()
+    else if (e.key === 'Delete' && ours && d.sel) d.remove()
     else if (e.key === 'Backspace') {
       // In text, the field deletes letters itself (so autocorrect can undo);
       // only a run of math before the caret is ours.
-      if (!d.inMath && (d.sel || d.before?.t !== 'math')) return
+      if (!ours && (d.sel || d.before?.t !== 'math')) return
       d.back()
     } else if (e.key === 'Enter') {
       if (e.isComposing) return
@@ -178,9 +224,9 @@
         e.preventDefault()
         onenter?.()
         return
-      } else if (!d.inMath) return
+      } else if (!ours) return
       else {
-        d.toggle()
+        if (d.inMath) d.toggle()
         d.type('\n')
       }
     } else return
@@ -286,7 +332,11 @@
   }
   const onpointerup = () => (dragging = false)
   const touch = matchMedia('(hover: none) and (pointer: coarse)').matches
-  const focus = () => (d.inMath ? mf : tf)?.focus()
+  function focus() {
+    if (touch && (document.activeElement === tf || document.activeElement === mf)) return
+    const f = d.inMath ? mf : tf
+    if (f && document.activeElement !== f) go(f)
+  }
 
   // For the ∑ button, and the keys.
   function act(f: () => void) {
@@ -334,13 +384,13 @@
   <textarea
     bind:this={tf}
     rows="1"
-    oninput={onText}
+    {oninput}
     {onkeydown}
     {oncopy}
     oncut={oncopy}
     {onpaste}
     oncompositionstart={() => (composing = true)}
-    oncompositionend={() => ((composing = false), onText())}
+    oncompositionend={(e) => ((composing = false), oninput(e))}
     {onfocus}
     {onblur}
     autocomplete="off"
@@ -352,7 +402,7 @@
   <input
     bind:this={mf}
     value={SENT}
-    oninput={onMath}
+    {oninput}
     {onkeydown}
     {oncopy}
     oncut={oncopy}

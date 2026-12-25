@@ -668,11 +668,15 @@ those ten.
   SpeechApi and old courses aren't redeployed for Mundo, so now no course
   app has to be running.
   The voices learned from whole sentences, and some words come out wrong on
-  their own (*sumo*, December 2026). So for a single word we ask Azure for
-  a phrase that ends with it, *A palavra é ... sumo*, with a pause before
-  the word, and cut everything up to the pause (`lastWord` in
-  `worker/speech.ts`). If there's no pause to find, it plays the word alone
-  as before.
+  their own: the Portuguese one drops the s of *sumo* and the start of
+  *hoje* and *queijo* (December 2026). So in Portuguese and English we ask
+  Azure for a phrase that ends with the word, *A palavra é... sumo.*, and
+  cut the phrase off at the gap the dots leave (`lastWord` in
+  `worker/speech.ts`). Azure's own pause (`<break>`, or its silence
+  settings) makes the voice start afresh and drop the s again. If there's
+  no gap to find, the word plays alone as before. Azure's speech
+  recognition understood the Macedonian, Russian and Hebrew words we tried
+  alone, so those stay as they were.
 - Models run on each learner's own OpenRouter key (connect or paste in
   Settings), like Slow Reader. The tutor is Sonnet: the prompt is written
   for it, and the model choice in Settings was dropped. It's Sonnet 5.6 at

@@ -13,18 +13,20 @@ export interface SpeechEnv {
 const LEAD_MS = 300
 
 // The voices learned from whole sentences, and some words come out wrong on
-// their own (sumo). So we ask for a single word at the end of a phrase, with
-// a pause before it, and cut the phrase off (lastWord).
-const CARRIER: Record<string, string> = {
-  'pt-PT': 'A palavra é',
-  'mk-MK': 'Зборот е',
-  'ru-RU': 'Это слово',
-  'en-CA': 'The word is',
-  'he-IL': 'המילה היא',
+// their own: the Portuguese one drops the s of sumo. So we ask for a single
+// word at the end of a phrase and cut the phrase off (lastWord). The dots
+// leave a gap to cut in. A <break> there would be easier to find, but the
+// voice starts afresh after one, and drops the s again.
+// ms: how long the phrase lasts at the least, so the gap is after it and not
+// inside it. Macedonian, Russian and Hebrew came out fine alone, and leave no
+// such gap.
+const CARRIER: Record<string, { phrase: string; ms: number }> = {
+  'pt-PT': { phrase: 'A palavra é...', ms: 1000 },
+  'en-CA': { phrase: 'The word is...', ms: 600 },
 }
-const GAP_MS = 700
 const RATE = 24000
-const QUIET = 200 // of 32768: the pause is close to digital silence
+const QUIET = 0.01 // of the loudest 10 ms
+const GAP_MS = 100 // a shorter one is the closed lips of a p or a b
 
 const xml = (s: string) => s.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]!)
 
@@ -41,13 +43,13 @@ export async function say(env: SpeechEnv, lang: { speech: { voice: string; local
   const spoken = text.replace(/\u0301/g, '')
   const alone = !/\s/.test(spoken.trim()) ? CARRIER[locale] : undefined
   const cache = caches.default
-  const key = new Request(`https://tts-cache.internal/mundo/${await hash(`azure|${voice}|lead${LEAD_MS}|${alone ? `${alone}|` : ''}${spoken}`)}`)
+  const key = new Request(`https://tts-cache.internal/mundo/${await hash(`azure|${voice}|lead${LEAD_MS}|${alone ? `${alone.phrase}|` : ''}${spoken}`)}`)
   const hit = await cache.match(key)
   if (hit) return new Uint8Array(await hit.arrayBuffer())
   let audio: Uint8Array | null = null
   if (alone) {
-    const all = await ask(env, lang.speech, `${xml(alone)} <break time="${GAP_MS}ms"/>${xml(spoken)}`, 'raw-24khz-16bit-mono-pcm')
-    audio = lastWord(all)
+    const all = await ask(env, lang.speech, xml(`${alone.phrase} ${spoken}${/[.!?]$/.test(spoken) ? '' : '.'}`), 'raw-24khz-16bit-mono-pcm')
+    audio = lastWord(all, alone.ms)
     if (!audio) console.warn('say: no gap found before', spoken)
   }
   audio ??= await ask(env, lang.speech, xml(spoken), 'audio-24khz-48kbitrate-mono-mp3', LEAD_MS)
@@ -75,33 +77,33 @@ async function ask(env: SpeechEnv, { voice, locale }: { voice: string; locale: s
 
 export const audioType = (a: Uint8Array) => (a[0] === 0x52 && a[1] === 0x49 ? 'audio/wav' : 'audio/mpeg') // RIFF
 
-// What comes after the pause we asked for, as a WAV with LEAD_MS of
-// silence first. Null when there's no such pause, or nothing after it.
-export function lastWord(pcm: Uint8Array): Uint8Array<ArrayBuffer> | null {
+// What comes after the first gap in the phrase, as a WAV with LEAD_MS of
+// silence first. Null when there's no such gap, or nothing after it.
+export function lastWord(pcm: Uint8Array, phraseMs: number): Uint8Array<ArrayBuffer> | null {
   const n = pcm.length >> 1
   const at = new DataView(pcm.buffer, pcm.byteOffset, n * 2)
   const STEP = RATE / 100 // 10 ms
-  const loud: boolean[] = []
+  const level: number[] = []
   for (let i = 0; i + STEP <= n; i += STEP) {
-    let peak = 0
-    for (let j = i; j < i + STEP; j++) peak = Math.max(peak, Math.abs(at.getInt16(j * 2, true)))
-    loud.push(peak > QUIET)
+    let sum = 0
+    for (let j = i; j < i + STEP; j++) sum += at.getInt16(j * 2, true) ** 2
+    level.push(Math.sqrt(sum / STEP))
   }
-  const end = loud.lastIndexOf(true)
-  const least = (GAP_MS * 0.7) / 10
+  const quiet = Math.max(...level) * QUIET
+  const first = level.findIndex((l) => l > quiet)
+  const end = level.findLastIndex((l) => l > quiet)
   let start = -1
-  for (let i = end, quiet = 0; i >= 0; i--) {
-    quiet = loud[i] ? 0 : quiet + 1
-    if (quiet >= least) {
-      start = i + quiet
+  for (let i = first + phraseMs / 10, run = 0; first >= 0 && i <= end; i++) {
+    if (level[i] <= quiet) run++
+    else if (run >= GAP_MS / 10) {
+      start = i
       break
-    }
+    } else run = 0
   }
-  // The pause has to come after the phrase, not be the silence a clip opens with.
-  if (start < 0 || !loud.slice(0, start).includes(true)) return null
+  if (start < 0) return null
   // A soft s or f starts below what counts as loud, so keep a little before
   // it, and a little after the end.
-  const from = Math.max(0, start - 8) * STEP
+  const from = Math.max(0, start - 4) * STEP
   const to = Math.min(n, (end + 16) * STEP)
   const lead = (RATE * LEAD_MS) / 1000 - (start * STEP - from)
   const size = (lead + to - from) * 2

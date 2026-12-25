@@ -91,7 +91,7 @@ export function lastWord(pcm: Uint8Array, phraseMs: number): Uint8Array<ArrayBuf
   }
   const quiet = Math.max(...level) * QUIET
   const first = level.findIndex((l) => l > quiet)
-  const end = level.findLastIndex((l) => l > quiet)
+  const end = level.map((l) => l > quiet).lastIndexOf(true)
   let start = -1
   for (let i = first + phraseMs / 10, run = 0; first >= 0 && i <= end; i++) {
     if (level[i] <= quiet) run++

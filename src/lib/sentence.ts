@@ -5,6 +5,7 @@
 //   {{bracket: subject, predicate | My little sister broke the window.}}
 //   {{split: syllables | rabbit napkin elephant}}
 //   {{stress: e|con|o|my his|tor|i|cal}}     already split: tap one part
+//   {{letters: root letters | מכתב}}          tap letters inside the words
 // A split with stress in its labels ({{split: syllables, stress | ...}}) is
 // both in two steps: split, then pick the stressed part.
 // Their answer goes back as a {{show: ...}} line, which the tutor can also
@@ -12,9 +13,12 @@
 //   *old*                 a word they picked
 //   [My little sister](subject)    a group they bracketed, with its label
 //   rab|bit  ^el|e|phant  a word split into parts, ^ before the stressed one
+//   מ[כתב]                letters they tapped
 // The app never grades: the tutor reads the answer like anything typed.
 
-export type Tool = 'pick' | 'bracket' | 'split' | 'stress'
+import { letters, wholeLetters } from './hebrew'
+
+export type Tool = 'pick' | 'bracket' | 'split' | 'stress' | 'letters'
 export interface Task {
   tool: Tool
   labels: string[] // what to pick, the labels for groups, or what to split into
@@ -32,7 +36,7 @@ export function words(text: string): Word[] {
     .split(/\s+/)
     .filter(Boolean)
     .map((w) => {
-      const m = w.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u)!
+      const m = w.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}\p{M}]*)$/u)!
       return m[2] ? { pre: m[1], core: m[2], post: m[3] } : { pre: '', core: w, post: '' }
     })
 }
@@ -78,8 +82,16 @@ export function encodeSplit(word: string, cuts: number[], stress: number | null)
   return parts.map((p, i) => (i === stress ? `^${p}` : p)).join('|')
 }
 export function splitAt(word: string, cuts: number[]): string[] {
-  const at = [0, ...[...cuts].sort((a, b) => a - b), word.length]
-  return at.slice(1).map((end, i) => word.slice(at[i], end)).filter(Boolean)
+  const ls = letters(word) // a letter with its nikud counts as one
+  const at = [0, ...[...cuts].sort((a, b) => a - b), ls.length]
+  return at.slice(1).map((end, i) => ls.slice(at[i], end).join('')).filter(Boolean)
+}
+
+// Letters tapped inside a word, in brackets: מ[כתב], כ[ת]י[ב]ה.
+export function encodeLetters(word: string, on: Set<number>): string {
+  return letters(word)
+    .map((l, i) => `${on.has(i) && !on.has(i - 1) ? '[' : ''}${l}${on.has(i) && !on.has(i + 1) ? ']' : ''}`)
+    .join('')
 }
 
 // ---- reading a {{show: ...}} back, to draw it
@@ -87,8 +99,13 @@ export function splitAt(word: string, cuts: number[]): string[] {
 export type Shown =
   | { kind: 'word'; word: Word; picked: boolean; parts?: Array<{ text: string; stress: boolean }> }
   | { kind: 'group'; label: string; items: Shown[] }
+  | { kind: 'letters'; runs: Array<{ text: string; on: boolean }> }
 
 function shownWord(raw: string): Shown {
+  if (/\[[^\[\]]+\]/.test(raw)) {
+    const runs = wholeLetters(raw).split(/(\[[^\[\]]+\])/).filter(Boolean)
+    return { kind: 'letters', runs: runs.map((r) => (r[0] === '[' ? { text: r.slice(1, -1), on: true } : { text: r, on: false })) }
+  }
   const w = words(raw)[0] ?? { pre: '', core: raw, post: '' }
   let core = w.core
   let picked = false

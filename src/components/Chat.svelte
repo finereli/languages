@@ -5,13 +5,14 @@
   import { tick } from 'svelte'
   import { account, login } from '../lib/account.svelte'
   import { tutor } from '../lib/tutor.svelte'
-  import { closes, loadMath, mine, parts, withMath } from '../lib/markdown'
+  import { closes, esc, loadMath, mine, parts, withMath } from '../lib/markdown'
   import Passage from './Passage.svelte'
   import Sentence from './Sentence.svelte'
   import NumberLine from './NumberLine.svelte'
   import Graph from './Graph.svelte'
   import Blanks from './Blanks.svelte'
   import { same } from '../lib/widgets'
+  import { dirOf, dress } from '../lib/hebrew'
   import { picked } from '../lib/picked.svelte'
   import AutoTextarea from '$shared/ui/AutoTextarea.svelte'
   import MathBox from './MathBox.svelte'
@@ -279,7 +280,7 @@
 
 {#snippet theirs(content: string)}
   {#each mine(content) as p, k (k)}
-    {#if p.kind === 'show'}<Sentence show={p.text} />{:else if p.kind === 'numberline'}<NumberLine body={p.text} />{:else if p.kind === 'graph'}<Graph body={p.text} />{:else if p.kind === 'blanks'}<Blanks body={p.text} answer />{:else if math}<p>{@html withMath(p.text)}</p>{:else}<p>{p.text}</p>{/if}
+    {#if p.kind === 'show'}<Sentence show={p.text} />{:else if p.kind === 'numberline'}<NumberLine body={p.text} />{:else if p.kind === 'graph'}<Graph body={p.text} />{:else if p.kind === 'blanks'}<Blanks body={p.text} answer />{:else if math}<p>{@html withMath(p.text)}</p>{:else if lang?.rtl}{#each p.text.split('\n') as l, j (j)}<p class="mine" dir={dirOf(l)}>{@html dress(esc(l)) || '&nbsp;'}</p>{/each}{:else}<p>{p.text}</p>{/if}
   {/each}
 {/snippet}
 
@@ -382,6 +383,8 @@
           maxHeight={160}
           placeholder="Your answer…"
           lang={st.lang}
+          dir={lang?.rtl ? 'auto' : undefined}
+          autocorrect={lang?.rtl ? 'off' : undefined}
           autocomplete="off"
           autocapitalize="sentences"
           spellcheck="false"
@@ -508,6 +511,9 @@
   .msg :global(ul), .msg :global(ol) { margin: 0 0 0.6em; padding-inline-start: 1.3em; }
   .msg :global(blockquote) { margin: 0 0 0.6em; padding-inline-start: 10px; border-inline-start: 3px solid var(--border); color: var(--text-secondary); }
   .msg :global(pre) { margin: 0 0 0.6em; padding: 8px 10px; border-radius: 8px; background: var(--bg-hover); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; line-height: 1.4; overflow-x: auto; white-space: pre; }
+  .msg :global(.he) { font-style: normal; font-size: 1.12em; }
+  .msg :global(.marked[dir='rtl']) { font-style: normal; }
+  .msg .mine { margin: 0; }
   .msg :global(.marked) { font-style: italic; white-space: nowrap; }
   /* Marked letters are green, the colour of a word to hear: enough to find
      them, not so much they shout. Blue is for controls. */

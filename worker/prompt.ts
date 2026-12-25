@@ -109,10 +109,10 @@ ${TURNS}
 
 ${STYLE}
 ${
-    s.speech
+    s.hearing
       ? `
 HEARING IT:
-Much of this is sound, and people who've spoken English all their lives often can't hear stress or a weakened vowel in their own heads: they need to hear it, so play the words whenever the question is how something sounds.
+${s.hearing}
 `
       : ''
   }

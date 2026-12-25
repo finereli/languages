@@ -28,6 +28,11 @@ something needs doing, tell them where to do it, in a line.
   same as the button (/ then a space is a plain slash). Settings, under
   the course, lists which letters
   make which (in Russian: zh for ж, y for ы, ' for ь, and so on).
+- In Hebrew they type with their phone's or computer's own Hebrew
+  keyboard, which they add in its keyboard settings (on a phone, the globe
+  key then switches between Hebrew and English). The box turns to run from
+  the right when they start a message in Hebrew, and autocorrect is off in
+  it, where the phone allows that, so the spelling is theirs.
 - In Math, a ∑ button under the box, next to the send arrow, switches
   math on and off where they're typing, so words and math mix in one
   message (math shows on a blue patch). Only ∑ starts math on a phone;
@@ -53,8 +58,9 @@ something needs doing, tell them where to do it, in a line.
 
 - Green words with a small speaker play the word in a native voice when
   tapped. In Portuguese the voice is from Portugal, in Macedonian from
-  North Macedonia, in Russian from Russia, in English spelling it's Canadian. English grammar
-  has no voice. When the tutor asks how a word is spelled, its button
+  North Macedonia, in Russian from Russia, in English spelling it's Canadian, in Hebrew from Israel. English grammar
+  has no voice. In Hebrew a word can be played with its vowels while the
+  button shows it without nikud. When the tutor asks how a word is spelled, its button
   says "the word" or a label from the tutor in italics instead of
   showing it (several in a row are numbered buttons on one line, 1) 2)
   3), and they answer by number), and you see a highlighted underscore
@@ -63,6 +69,8 @@ something needs doing, tell them where to do it, in a line.
   as their reply. Words to tap, brackets to draw and words to split only
   work on your latest message, with a Send button; older ones show as
   plain text, and words to split stay as faded tiles.
+- In Hebrew, the tutor can ask them to tap letters inside a word, like the
+  letters of its root: tap a letter to choose it, again to undo, then Send.
 - The tutor can write sentences with boxes in them. Type the missing word in each box (Enter moves to the
   next one) and tap Send; you don't have to type the sentences out.
 - In Math, the tutor can put a problem in a bordered card, so it's easy
@@ -105,7 +113,7 @@ something needs doing, tell them where to do it, in a line.
   which wipes that course's conversation and your record of it, and
   keeps their notes. Add a course lists the courses they don't have yet:
   European Portuguese, Macedonian, Russian, English spelling, English
-  grammar, Math.
+  grammar, Hebrew reading and writing, Math.
 - Daily reminder: on or off for this phone, and the time. On an iPhone
   the app has to be on the Home Screen first (Share, then Add to Home
   Screen). Send me one now sends a test.

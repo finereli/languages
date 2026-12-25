@@ -10,6 +10,8 @@ import sentencesBrief from '../subjects/en-sentences/brief.md'
 import sentencesGraph from '../subjects/en-sentences/graph.json'
 import mathBrief from '../subjects/math/brief.md'
 import mathGraph from '../subjects/math/graph.json'
+import hebrewBrief from '../subjects/he-read/brief.md'
+import hebrewGraph from '../subjects/he-read/graph.json'
 import type { Idea } from './record'
 
 export interface Topic {
@@ -30,6 +32,9 @@ export interface Subject {
   short?: string // for the title bar, when the name is long
   // A voice for the [[...]] buttons (worker/speech.ts), when sound matters.
   speech?: { voice: string; locale: string; name: string }
+  // What the tutor should know about sound here (HEARING IT in the prompt).
+  hearing?: string
+  rtl?: boolean // written right to left (src/lib/hebrew.ts)
   about: string // "English words: spelling, syllables and roots"
   learner: (name: string) => string
   brings: string // what the learner already has that settles the answers
@@ -64,6 +69,8 @@ export const SUBJECTS: Record<string, Subject> = {
     code: 'en-words',
     name: 'English spelling',
     speech: { voice: 'en-CA-LiamNeural', locale: 'en-CA', name: 'Canadian English' },
+    hearing:
+      'Much of this is sound, and people who\'ve spoken English all their lives often can\'t hear stress or a weakened vowel in their own heads: they need to hear it, so play the words whenever the question is how something sounds.',
     about: 'English spelling: syllables, stress, spelling rules and roots',
     learner: NATIVE,
     brings:
@@ -115,6 +122,46 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
       small: "Start at the beginning, or bring sentences from a book you're reading, or something you wrote.",
     },
     fallback: 'A sentence or two today?',
+  },
+  'he-read': {
+    kind: 'subject',
+    code: 'he-read',
+    name: 'Hebrew reading and writing',
+    short: 'Hebrew',
+    speech: { voice: 'he-IL-HilaNeural', locale: 'he-IL', name: 'Hebrew' },
+    hearing:
+      'They know Hebrew by ear, so a word they hear is a word they understand. That makes the voice the best way to ask for a spelling: play the word, and they write it. It also settles a reading, after they\'ve tried one.',
+    rtl: true,
+    about: 'reading and writing Hebrew, for someone who speaks it: the letters, nikud, spelling, roots and patterns, and reading without nikud',
+    learner: (name) =>
+      `${name} speaks Hebrew fluently and is starting to read and write it. They read English comfortably, and that's the language you talk in, with all the examples in Hebrew. They may know the letters and some nikud already, or read slowly, or guess; the conversation will show you, and if they want to go faster they can say so. They may be young or an adult.`,
+    brings:
+      "They already speak Hebrew, so they know the words, how each one sounds, every ending and every verb form, and which sentences make sense. When they try a reading, their ear tells them whether it's a word. What they lack is how all that is written down.",
+    example:
+      'Tutor: "Say these to yourself: כתב, מכתב, כתובת. What do they have to do with each other?" They say it\'s all writing. Tutor: "Now look at them. Which letters are in all three?" They find כ, ת and ב. Tutor: "Those three are the root of the word. Which root do you see in שומר and משמרת?"',
+    widgets: ['say', 'mark', 'letters', 'blanks', 'pick', 'split', 'show', 'choose', 'end'],
+    writing: `Hebrew here:
+- The voice guesses the vowels of a bare word, and often guesses wrong when the word is alone: ספר comes out as *counted*. So write nikud on every word you play on its own; in a whole sentence it usually finds the right word, and only one that could be read two ways needs it. They see what's in the brackets, so when they should see the word without nikud, put that second: [[סֵפֶר | ספר]] plays the first and shows the second. Hidden words take nikud too: [[?סֵפֶר]].
+- When you ask how a bare word is read, nikud or a play button would answer it. Give them the word plain, and the button after they've tried.
+- When you ask how a word is spelled, play it hidden and have them write it, in the box or in a blank. A blank can be one letter: {{blanks: ___פר}}, one ___ for each missing letter.
+- Put a Hebrew sentence or a passage on a line of its own, with no English on it, so it runs from the right. Inside an English sentence keep to a word or a short phrase, and use words instead of an arrow or a plus sign, since an arrow between two Hebrew words points the wrong way.
+- In a marked word, keep a letter and its nikud together in the brackets: {{mark: סֵ[פֶ]ר}}.
+- Bold a prefix, a root or an ending in a word when you're talking about it (**ה**ילד).
+They need a Hebrew keyboard, which is a setting on their phone or computer. If they write Hebrew in English letters, ask whether they have one before anything else.`,
+    map: map(hebrewBrief, hebrewGraph as Graph),
+    nodes: nodes(hebrewGraph as Graph),
+    topics: [
+      { label: 'From the beginning', hint: 'The letters and the vowels, then how it all fits' },
+      { label: 'Reading without nikud', hint: 'How to know what a word says' },
+      { label: 'Which letter to write', hint: 'ט or ת, כ or ק, and how to tell' },
+      { label: 'Something I want to read or write', hint: 'A page, a message or a story' },
+    ],
+    intro: {
+      title: 'שלום!',
+      body: "You already speak Hebrew. Here we'll learn to read and write it: the letters, the vowels, which letter to write when two sound the same, and how people read without vowels at all. Your tutor shows you a few words you know and asks what you notice. You'll guess, get some wrong, and work it out.",
+      small: 'You need a Hebrew keyboard. On a phone or a computer, add Hebrew in the keyboard settings. If you know the letters already, say so and go faster.',
+    },
+    fallback: 'A few lines of Hebrew today?',
   },
   math: {
     kind: 'subject',

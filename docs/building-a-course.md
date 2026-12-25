@@ -1,7 +1,7 @@
 # Building a course
 
 What we've learned about building courses for Mundo, as of December 2026,
-from six of them and about two weeks of lessons with three learners. Most
+from seven of them and about two weeks of lessons with three learners. Most
 of it came from lessons that went wrong. Add to it when a lesson teaches us
 something new, and change what turns out to be false.
 
@@ -36,8 +36,14 @@ kind of course this is.
   and then we name it (`worker/subjects.ts`).
 
 A course can be in between. Someone who speaks a language and can't read it
-knows every word by ear and none by eye. Write down what they have and what
-they lack before anything else.
+knows every word by ear and none by eye: that's the Hebrew course
+(`subjects/he-read/`), which runs as a subject, since their ear has the
+answers. Write down what they have and what they lack before anything else.
+
+You don't need to test a learner before you build. We started the Hebrew
+course with a list of questions about one learner, and dropped it: the map
+starts from the beginning, the tutor finds out where someone is, and someone
+who knows the letters gets through them in minutes.
 
 Then ask what they want it for. The learners in the English courses came to
 understand how the language works, not to fix their spelling, so "How it
@@ -84,7 +90,8 @@ So after a draft, go through it with these questions:
 - Which three or four ideas are really examples of one idea? Is that idea
   on the map, resting on them? This is the check that finds the most.
 - What does an expert find too obvious to mention?
-- Does every idea rest only on ideas that come before it?
+- Does every idea rest only on ideas that come before it? Check the examples
+  too: a draft of the Hebrew map used words with letters it hadn't taught yet.
 - Is each one a single step? If its name needs an "and", it may be two.
 - Which examples would teach the wrong rule? If every verb they meet ends
   in *-ar*, they'll think every verb does. Give them contrast.
@@ -167,7 +174,10 @@ adding a rule for that one incident.
 - An entry in `worker/subjects.ts` or `worker/languages.ts`: who the
   learner is, one turn of the method as an example, the voice, the topics,
   the widgets, and what the app shows before the first message.
-- Typing, if they need another alphabet (`src/lib/translit.ts`).
+- Typing, if they need another alphabet (`src/lib/translit.ts`), and `rtl`
+  if it's written from right to left (`src/lib/hebrew.ts`).
+- The voice: check that it reads single words the way you mean. The Hebrew one
+  guesses the vowels of a bare word, so the tutor writes nikud for it.
 - `docs/app-guide.md`, for whatever is new for the learner to see.
 - `CLAUDE.md` and `README.md`: the decisions and their reasons.
 

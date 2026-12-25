@@ -1,0 +1,114 @@
+{
+  "stages": [
+    {
+      "name": "The letters",
+      "about": "Every letter arrives in words they say every day, so they have the sound before they see the shape. Someone who knows the letters can show it by reading one line, and then only the ideas here are worth stopping for.",
+      "concepts": [
+        {"id": "first-letters", "name": "The first letters: ג ד ז ל מ נ ר", "requires": [], "note": "Three or four at a time, in words they can work out as soon as they have them: גמל, דגל, גדר, נמר, זמר. Tell them what each new letter sounds like, then let them read. We read from right to left."},
+        {"id": "more-letters", "name": "More letters: ס צ ק ט ת י ו", "requires": ["first-letters"], "note": "סל, דלת, קיר, צל, ילד, טיל, ורד for the new ones, a few at a time. Then mix them with the first ones: תיק, קצת, צמיד. The ו and the י also stand for vowels, which they can wait to talk about."},
+        {"id": "consonants-only", "name": "We write the consonants", "requires": ["first-letters"], "note": "They'll have read דג, גמל and נמר. Ask which sounds they said that no letter shows. Then ask how they knew what to say (they know the word). Let them write a word themselves, like גלגל."},
+        {"id": "quiet-letters", "name": "א ה ח ע", "requires": ["more-letters"], "note": "אמא, עיר, הר, חול. They hear the ח clearly. Most speakers don't hear a difference between א and ע, or the ה at the end of תודה. Ask what they hear at the start of אריה and עוגה: only the vowel, so we write a letter there to show that one starts the word."},
+        {"id": "two-sound-letters", "name": "ב כ פ: two sounds each", "requires": ["quiet-letters"], "note": "בובה, כוכב, פיל, תפוח: ask them to say each slowly and find where the same letter sounds different. At the start of a word it's usually b, k and p. They'll find borrowed words that break it: פסטיבל."},
+        {"id": "shin-sin", "name": "ש: sh and s", "requires": ["quiet-letters"], "note": "שמש and שיר, then שמח and ישראל. Ask what's different. With nikud there's a dot to tell them apart; without it, they know the word."},
+        {"id": "final-letters", "name": "Letters with another shape at the end", "requires": ["two-sound-letters", "shin-sin"], "note": "Put pairs side by side: עצים and עץ, מלכים and מלך, גנים and גן, חמים and חם, כפות and כף. Ask what happened to the letter, and where. Then have them write one they haven't seen, like שולחן from שולחנות."},
+        {"id": "geresh", "name": "ג' ז' צ': sounds Hebrew borrowed", "requires": ["final-letters"], "note": "ג'ירפה, צ'יפס, ז'קט. Ask what the little mark is for. Then they can write a name that has one of these sounds, like ג'ון or צ'רלי."}
+      ]
+    },
+    {
+      "name": "Nikud",
+      "about": "The marks that show the vowels. They'll meet them in children's books, poems and dictionaries, and they're how we talk about a vowel on this map. The names matter less than reading them.",
+      "concepts": [
+        {"id": "nikud", "name": "Marks for the vowels", "requires": ["consonants-only"], "note": "סֵפֶר, סָפַר and סַפָּר: the same three letters. Let them hear the three without being told which is which, and work out what the marks do. The name comes after."},
+        {"id": "nikud-a", "name": "a: קמץ and פתח", "requires": ["nikud"], "note": "דָּג, גַּן, גָּמָל. Two marks, one sound for nearly everyone today."},
+        {"id": "nikud-e-i", "name": "e and i: צירה, סגול and חיריק", "requires": ["nikud"], "note": "יֶלֶד, סֵפֶר, סִיר, מִיץ. Then read a few words that mix these with a."},
+        {"id": "nikud-o-u", "name": "o and u: חולם, שורוק and קובוץ", "requires": ["nikud"], "note": "דֹּב, דּוֹד, שׁוּק, סֻלָּם. Ask where the vowel is each time: sometimes we write a letter for it, and sometimes only the mark. In a few words we read the mark for a as o (חָכְמָה, כָּל), and that's one to tell them."},
+        {"id": "five-vowels", "name": "Five vowels, more marks", "requires": ["nikud-a", "nikud-e-i", "nikud-o-u"], "note": "They've now met two marks for a, two for e and two for u. Ask how many vowels they hear in their own speech (five). Why there are more marks than vowels is history: the people who invented them pronounced them differently. Tell them that."},
+        {"id": "dagesh", "name": "The dot inside a letter", "requires": ["nikud", "two-sound-letters"], "note": "בַּיִת and לָבָן, כֶּלֶב and מֶלֶךְ, פִּיל and אָלֶף: ask what the dot says about the sound. In other letters, like the ד in דָּג, most speakers hear no difference, so they can read past it."},
+        {"id": "shva", "name": "The two dots under a letter: שווא", "requires": ["nikud-a", "nikud-e-i"], "note": "Have them say יַלְדָּה and מִכְתָּב, then לְאַט and מְנַהֵל. Ask what they say where the two dots are: nothing in the first two, a short e in the others. Their ear decides which."},
+        {"id": "hataf", "name": "Marks with two extra dots: חֲ אֱ", "requires": ["shva", "quiet-letters"], "note": "חֲלוֹם, אֲנִי, אֱמֶת. They read them as the plain vowel. Ask which letters they turn up under (א ה ח ע)."},
+        {"id": "extra-a", "name": "An a we say before the last letter", "requires": ["nikud-a", "quiet-letters"], "note": "תַּפּוּחַ, רוּחַ, שׁוֹמֵעַ: have them say the word first and then look at where the mark is. We write it under the last letter and say it before. Ask which letters it happens with (ח and ע). They'll use it later to choose between ח and ך."}
+      ]
+    },
+    {
+      "name": "Vowels in the letters",
+      "about": "Most of what they'll read has no nikud, and a few letters help with the vowels instead.",
+      "concepts": [
+        {"id": "vav-yod-vowels", "name": "ו and י for vowels", "requires": ["nikud-e-i", "nikud-o-u"], "note": "שיר, תיק, שוק, חול, חלום. Ask what the ו and the י are doing in each."},
+        {"id": "he-ending", "name": "ה at the end", "requires": ["quiet-letters", "nikud-a"], "note": "ילדה, תודה, גדולה, רצה: they hear a and write ה. Then שדה and קפה, which end in e. Ask what they can be sure of when they see a ה at the end of a word: it nearly always ends in a vowel (גבוה is the odd one)."},
+        {"id": "two-jobs", "name": "ו and י have two jobs", "requires": ["vav-yod-vowels"], "note": "ורד and שוק, יד and שיר. Then דוד, which can be two different words: let them find both (David and uncle). Ask how they'd know which one it is."},
+        {"id": "full-spelling", "name": "Full spelling, without nikud", "requires": ["vav-yod-vowels"], "note": "סִפּוּר and סיפור, שֻׁלְחָן and שולחן, חֹדֶשׁ and חודש: ask what we add when the marks are gone, and why. People don't all do it the same way (הכל and הכול), so a word can have two spellings in use."},
+        {"id": "double-vav-yod", "name": "וו and יי", "requires": ["two-jobs", "full-spelling"], "note": "תקווה, חווה, בניין, צייר. Ask why anyone would write the letter twice (so nobody reads it as a vowel). Then ורד and עכשיו: at the start or the end of a word we write one."}
+      ]
+    },
+    {
+      "name": "Parts we attach",
+      "about": "The same few letters turn up at the start and the end of thousands of words. We spell them the same way every time, so they learn each one once, and seeing them quickly is a large part of reading quickly.",
+      "concepts": [
+        {"id": "attached-ha", "name": "ה: the", "requires": ["he-ending"], "note": "הילד, השולחן, הים. In English we'd write a separate word."},
+        {"id": "attached-ve", "name": "ו: and", "requires": ["two-jobs"], "note": "אני ואתה, לחם וחמאה."},
+        {"id": "attached-prepositions", "name": "ב ל מ כ: in, to, from, like", "requires": ["attached-ha"], "note": "בתל אביב, לאמא, מחיפה, כמו and then כילד. One at a time, each in a sentence they'd say."},
+        {"id": "attached-she", "name": "ש: that, which, who", "requires": ["shin-sin", "attached-ha"], "note": "הילד שראיתי, אני חושב שכן. Then כש in כשהגעתי."},
+        {"id": "small-words-attach", "name": "One-letter words", "requires": ["attached-ha", "attached-ve", "attached-prepositions", "attached-she"], "note": "They've met ה, ו, ב, ל, מ, כ and ש one by one. Ask what they have in common: each is a small word of one letter, and we never leave one alone. Then stack them: ושבבית, וכשהילד. Have them take one apart that they haven't seen."},
+        {"id": "hidden-ha", "name": "בַּבַּיִת and בְּבַיִת look the same without nikud", "requires": ["small-words-attach"], "note": "בבית can be *in a house* or *in the house*, and so can לגן. Have them say both. We drop the ה after ב, ל and כ, so nobody can see it, and the reader decides from the sentence."},
+        {"id": "prefix-or-root", "name": "Is it a prefix or part of the word?", "requires": ["small-words-attach"], "note": "הכלב and הרים, מהבית and מלון, שהלך and שמלה. They try taking the first letter off, and ask whether what's left is a word that makes sense here."},
+        {"id": "plural-endings", "name": "ים and ות", "requires": ["final-letters", "vav-yod-vowels"], "note": "ילדים, ספרים, ילדות, חנויות. Then שולחנות and נשים, where the ending doesn't tell them whether it's masculine: they know that by ear."},
+        {"id": "feminine-t", "name": "Feminine words that end in ת", "requires": ["he-ending"], "note": "תלמידה and סטודנטית, מחברת, רכבת. When they hear t in an ending like this, it's always ת."},
+        {"id": "past-endings", "name": "I, you, we in the past", "requires": ["feminine-t", "vav-yod-vowels"], "note": "כתבתי, כתבת, כתבנו, כתבתם, כתבו. They can say all of them, so have them hear the ending and write it. The t is always ת, in every verb."},
+        {"id": "future-prefixes", "name": "I, you, he, we in the future", "requires": ["small-words-attach", "full-spelling"], "note": "אכתוב, תכתוב, יכתוב, נכתוב. Ask which first letter goes with which person. Then *I will write*: many people say *ani yikhtov*, and we write אני אכתוב, because the א is the part that means I."},
+        {"id": "whose-endings", "name": "Mine, yours, his: י ך ו ה", "requires": ["small-words-attach", "plural-endings"], "note": "שלי, שלך, שלו, שלה, שלנו, שלהם. Then the same endings on לי, איתו, בשבילה. Good moment for לא and לו, which sound the same: one of them has the ending that means him."},
+        {"id": "parts-stay-the-same", "name": "We always spell a part the same way", "requires": ["small-words-attach", "plural-endings", "past-endings", "whose-endings"], "note": "They've written the same endings on many words. Ask how many ways they've seen to write the ti in כתבתי, הלכתי, שמעתי. So when a sound belongs to a part like this, there's nothing to choose. Try it on a verb they haven't written."}
+      ]
+    },
+    {
+      "name": "Roots and patterns",
+      "about": "The system they use every time they speak and have probably never seen. After this, a word is something they can take apart.",
+      "concepts": [
+        {"id": "word-family", "name": "Words that belong together", "requires": ["consonants-only", "two-sound-letters"], "note": "כתב, מכתב, כתובת, כתבה, התכתבות: ask what the words have to do with each other, then what they can see in all of them. Let them bring more."},
+        {"id": "root", "name": "The root (שורש)", "requires": ["word-family", "parts-stay-the-same"], "note": "Have them tap the letters that stay in ספר, סיפור, מספר, then in למד, תלמיד, לימוד. Usually three. Then give them a root and see how many words they find: ש-מ-ר, ח-ש-ב."},
+        {"id": "pattern", "name": "The pattern (משקל)", "requires": ["root", "nikud"], "note": "צַלָּם, נַגָּר, טַבָּח, סַפָּר: different roots, and something else is the same. Ask what the words sound like and what they all are (people, by their work). Then מִטְבָּח, מִשְׂרָד, מִגְדָּל, or נַזֶּלֶת, שַׁפַּעַת, אַדֶּמֶת, and let them say what that group is."},
+        {"id": "root-and-pattern", "name": "A word is a root in a pattern", "requires": ["root", "pattern"], "note": "Put ט-ב-ח in two patterns, טַבָּח and מִטְבָּח, and ask what each half brings. Then a word nobody told them: what would you call someone whose job is כ-ת-ב (כַּתָּב, a reporter), or an illness that turns you yellow (צ-ה-ב)? Speakers do this with new words too: לסמס, לגגל."},
+        {"id": "verb-patterns", "name": "Verbs have patterns too (בניינים)", "requires": ["root-and-pattern", "past-endings"], "note": "למד and לימד, כתב and התכתב, נכנס and הכניס. Ask what changed in the meaning and what changed in the word. They have all seven by ear, so what's new is seeing the letters we add: נ, ה, הת."},
+        {"id": "missing-letters", "name": "Roots that lose a letter", "requires": ["root"], "note": "ישב and לשבת, הלך and ללכת, נפל and ליפול, נתן and לתת. They tap the root and find only two letters. Ask what's missing and find it in a relative."},
+        {"id": "hit-swap", "name": "התסרק becomes הסתרק", "requires": ["verb-patterns"], "note": "הת + ס-ר-ק: ask how they really say it. Then השתמש and הסתכל. They'll find that the ת changes places with ס and ש. After צ and ז it changes places and we also write another letter: הצטלם, הזדקן."}
+      ]
+    },
+    {
+      "name": "Which letter?",
+      "about": "Pairs of letters that sound the same to most speakers: ט and ת, כ and ק, ח and כ, א and ע, ב and ו, ס and ש. Often they can work out the letter from the word's family.",
+      "concepts": [
+        {"id": "sound-alikes", "name": "Letters that sound the same", "requires": ["quiet-letters", "shin-sin", "final-letters"], "note": "Let them hear a few words and say which letters could be in them: מטוס, קיר, חול. Have them find the pairs themselves. They used to be different sounds, and some speakers still say ח and ע differently from כ and א. That part is history, so tell them."},
+        {"id": "root-keeps-letters", "name": "A family shares its letters", "requires": ["sound-alikes", "root"], "note": "שוטר and משטרה, טבח and מטבח, קרא and קריאה. If they can spell one, they can spell the others. Have them write מקלט after קלט, or a word from a family they know."},
+        {"id": "letters-that-change", "name": "k that turns into kh, b that turns into v", "requires": ["root-keeps-letters", "verb-patterns"], "note": "כתב and לכתוב, כיבס and לכבס, against קנה and לקנות, קרא and לקרוא. Ask in which ones the first sound changes, and how we write those: כ can change and ק never does. The same goes for ב, which can change (בישל, לבשל; דוב, דובים), and ו, which can't. It also separates כ from ח: מלך has מלכה, and a ח never turns into k."},
+        {"id": "extra-a-spelling", "name": "Choosing ח or ך, ע or א, at the end", "requires": ["extra-a", "sound-alikes"], "note": "לפתוח, תפוח, שולח against ארוך, ברוך, הולך: ask what they hear just before the last sound. The extra a is there only with ח. Then שומע and יודע against קורא and מוצא: with ע we hear an a. It works after o, u, e and i; after a (לקח, לך) they can't hear it."},
+        {"id": "he-or-alef", "name": "קנה or קרא: ה or א at the end of a verb", "requires": ["past-endings", "sound-alikes"], "note": "Have them say *I bought*, *I drank*, *I read*, *I found*: קניתי, שתיתי, קראתי, מצאתי. Where we write ה they hear -iti, and where we write א they hear -ati. Then they choose for two they haven't written, like בנה and ברא. It works for short verbs like these and not for all of them: people say *mileti* and it's מילאתי."},
+        {"id": "sin-samekh", "name": "The words with ש that sound like ס", "requires": ["shin-sin", "sound-alikes"], "note": "Nobody can work this one out, so tell them: it's a small group of common words, and the rest have ס. שמח, עשר, בשר, שיער, עשה, שדה, שם (put). The family helps after that: שמחה, עשייה."},
+        {"id": "borrowed-spelling", "name": "Spelling borrowed words", "requires": ["sound-alikes"], "note": "טלפון, טלוויזיה, קפה, פיזיקה: ask which letter we use for t and for k. Then תיאטרון and מתמטיקה, and ask for the English spelling: th. They can predict אוטובוס and טקסט."},
+        {"id": "same-sound-words", "name": "Words that sound the same", "requires": ["he-or-alef", "root-keeps-letters", "whose-endings"], "note": "עם and אם, לא and לו, קרא and קרה, כל and קול. They can tell which one it is from the sentence, and often find the letter in the family: קריאה, מקרה. Collect the ones they mix up themselves."},
+        {"id": "three-ways", "name": "Three ways to know a letter", "requires": ["parts-stay-the-same", "root-keeps-letters", "letters-that-change", "borrowed-spelling", "sin-samekh"], "note": "By now they've used all three: an ending or a prefix we always write the same way (כתבתי), a relative where we can hear or see it (לכתוב), and history we remember (שמח). Give them a few words they're unsure of and ask which of the three helps. That tells them what to do about the next one."}
+      ]
+    },
+    {
+      "name": "Reading without nikud",
+      "about": "What a fluent reader does. They have all the parts by now, and this is where they use them together, on things they want to read.",
+      "concepts": [
+        {"id": "sentence-decides", "name": "Telling which word it is from the sentence", "requires": ["nikud", "full-spelling"], "note": "הוא קרא ספר, הלכתי לספר כי השיער ארוך, הוא ספר עד עשר. Same three letters each time. Ask what told them, and which word in the sentence it was. Then have them write a sentence for each reading of בוקר or חלב."},
+        {"id": "pattern-gives-vowels", "name": "Finding the vowels from the pattern", "requires": ["root-and-pattern", "sentence-decides"], "note": "Show a word they may not have seen written, like מזלג, מברג, נגן or שדרן, and ask how they knew what to say. They've matched it to a pattern. Now a word they've never heard, so that only the pattern can help."},
+        {"id": "long-words", "name": "Taking a long word apart", "requires": ["prefix-or-root", "missing-letters", "pattern-gives-vowels"], "note": "וכשהתחלנו, שבמחברות, וכשנגיע. They take off what's attached at the front, then the ending, and look for the root in what's left. A few from their own reading are better than ours."},
+        {"id": "try-and-check", "name": "Try a reading, check it, go back", "requires": ["sentence-decides"], "note": "Good readers get a word wrong and fix it when the sentence stops making sense. Give them a line where the likely first guess fails, like דוד שלי בא לבקר (most people read *David* first), and let them catch it. A wrong first guess is a normal part of reading."},
+        {"id": "names-no-capitals", "name": "Names", "requires": ["try-and-check", "borrowed-spelling"], "note": "There are no capital letters, so a name looks like any other word, and a foreign one has no root to find: רוברט, אליס, לונדון. Ask what gave it away (it doesn't fit a pattern, or the sentence wants a person or a place there). Then they read it letter by letter."},
+        {"id": "abbreviations", "name": "״ and ׳ in shortened words", "requires": ["names-no-capitals"], "note": "ד״ר, ארה״ב, וכו׳. Tell them what the marks mean, then let them guess a few in a sentence, like עמ׳ 12."}
+      ]
+    },
+    {
+      "name": "Written Hebrew",
+      "about": "People write a little differently from the way they talk, in Hebrew more than in English. They need it to read books, and it gives them a choice when they write.",
+      "concepts": [
+        {"id": "bookish-words", "name": "Words we read more than we say", "requires": ["sentence-decides"], "note": "אך, כאשר, היכן, כיצד, אנו. Put each in a sentence and let them find the everyday word (אבל, כש, איפה, איך, אנחנו). Where the writer could have picked either, ask what the choice changes."},
+        {"id": "joined-endings", "name": "ביתו and הבית שלו", "requires": ["whose-endings", "bookish-words"], "note": "ביתו, אמי, חבריה: they know these endings from שלו, שלי and שלה. Have them turn a few into everyday Hebrew, then find some in a story."},
+        {"id": "two-nouns", "name": "בית הספר", "requires": ["attached-ha"], "note": "בית ספר, עוגת שוקולד, כדור רגל: two nouns, and the second says what kind. Ask how they'd say *the school*. Many people say *habeit sefer*, and we write בית הספר, with the ה on the second word."},
+        {"id": "numbers-gender", "name": "שלושה ילדים, שלוש ילדות", "requires": ["he-ending", "plural-endings"], "note": "Many speakers use one form for both, and in writing we keep them apart. Give them two or three of each and ask what's odd: the number with the ה goes with the masculine word."},
+        {"id": "own-writing", "name": "Writing their own", "requires": ["three-ways", "full-spelling"], "note": "A message, a story, whatever they'd write anyway. They get the ideas down first, then read it again for the letters they weren't sure of, using what they have. Pick one or two points to look at, and answer what the piece says too, not only its spelling."}
+      ]
+    }
+  ]
+}

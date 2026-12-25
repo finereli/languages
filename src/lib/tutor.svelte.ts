@@ -28,6 +28,7 @@ export interface Course {
   short: string // for the title bar
   kind: 'language' | 'subject'
   translit: Translit | null
+  rtl: boolean // Hebrew: their box and messages run from the side they write in
   math: boolean // the box mixes text and math, and messages draw LaTeX
   topics: Array<{ label: string; hint: string }>
   intro: { title: string; body: string; small: string }

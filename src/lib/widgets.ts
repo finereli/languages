@@ -61,6 +61,12 @@ export const WIDGETS: Record<string, Widget> = {
     tutor: () =>
       `{{bracket: subject, predicate | My little sister broke the window.}}: they tap the first and last word of each group, then pick its label from the ones you list. With one label, every group gets it. Groups don't nest, so for a group inside a group, ask one level at a time.`,
   },
+  letters: {
+    name: 'letters',
+    place: 'block',
+    tutor: () =>
+      `{{letters: root letters | מכתב כתובת}}: they tap letters inside each word. The label is what they read ("Tap the root letters"), so word it as the task, in names they already have ("letters you see in both words", before they know what a root is). A few words at most. Their answer comes back as a show line with the letters in brackets (מ[כתב]).`,
+  },
   split: {
     name: 'split',
     place: 'block',

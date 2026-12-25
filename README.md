@@ -8,7 +8,8 @@ from the very beginning), the experiment in `docs/ideas.md`, built in
 December 2026 after the Portuguese course app (since retired) felt like it wasn't making
 Eli think. Since then it also teaches subjects that aren't languages,
 anything a learner can work out by thinking and that we can lay out as a
-graph of concepts: English spelling, English grammar and math so far.
+graph of concepts: English spelling, English grammar, math, and reading
+and writing Hebrew so far.
 
 Svelte 5 PWA on the pwa kit (shell, login, settings, updates in
 `shared/`, copied from Slow Reader with their `pwa-kit` headers), and a
@@ -291,6 +292,36 @@ those ten.
   punctuation and writing) were written by Opus for a home-schooled learner's language arts
   (The Core's grammar stage), and the learners correct them by using
   them: nobody reviewed them first.
+- Hebrew reading and writing (`he-read`, 62 concepts in eight stages,
+  `subjects/he-read/`, December 2026): for someone who speaks Hebrew
+  fluently and is starting to read and write it. It's a subject, not a
+  language: they know every word by ear, so their ear settles a reading,
+  and the voice asks for a spelling without showing it. The map starts at
+  the letters and nikud, since going over them again does no harm and
+  someone who knows them can say so and go faster (Eli dropped a plan to
+  test the learner first: finding out where they are is the tutor's job).
+  It leads to roots and patterns, which speakers use without knowing it, and
+  which let people read without vowels; then to choosing between letters
+  that sound the same, often from the word's family (we hear כתב turn
+  into לכתוב, so it's כ and not ק); then to the ways written Hebrew
+  differs from speech (אני אכתוב, said *ani yikhtov*). The tutor talks in
+  English, because explanations in Hebrew would be in the script they're
+  learning. Handwriting is out, since a chat can't see it, and the brief
+  says that speed comes from reading a little every day. Opus wrote the
+  map, and nobody has reviewed it.
+  The voice (he-IL-HilaNeural) guesses the vowels of a bare word: ספר alone
+  comes out as סָפַר, and ספר after קרא as סֵפֶר (compared by the distance
+  between recordings, not by ear). So the tutor writes nikud in the
+  brackets, and `[[סֵפֶר | ספר]]` plays the first and shows the second.
+  Right to left is in `src/lib/hebrew.ts`: a line with Hebrew and no Latin
+  letters runs from the right, and so do its widgets (`dir="auto"` goes by
+  the first letter, so it's only in the box). Hebrew inside a line has a
+  class but no `dir`, since a word with one bold letter is two runs, and
+  the browser would put them in the wrong order. A letter and its nikud
+  count as one letter in every widget. `{{letters: root letters | מכתב}}`
+  has them tap letters inside a word. The box has autocorrect off for
+  this course, since it would spell for them, and they type with their
+  device's own Hebrew keyboard.
 - Math (`math`, 66 concepts in ten stages, `subjects/math/`): from
   fractions to algebra, functions and logarithms, for learners who know
   the four operations. Earlier math comes alongside learning to read, and

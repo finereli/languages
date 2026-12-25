@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Typed } from '../lib/translit'
+  import { dirOf } from '../lib/hebrew'
   // {{blanks: I ___ this music. | It was an ___ concert.}}: sentences with a
   // box for each ___, so the learner types only the missing words. Send
   // posts the same marker with their words in stars (I *enjoy* this music.),
@@ -51,7 +52,7 @@
 
 <div class="blanks">
   {#each bits as line, li (li)}
-    <p>{#each line as b, k (k)}{#if 'text' in b}{b.text}{:else if 'said' in b}<span class="said">{b.said}</span>{:else if live}<input bind:this={boxes[b.gap]} value={words[b.gap] ?? ''} oninput={(e) => write(e.currentTarget, b.gap)} size={Math.max(4, (words[b.gap] ?? '').length + 1)} onkeydown={(e) => key(e, b.gap)} autocomplete="off" autocapitalize="off" spellcheck="false" {...{ autocorrect: 'off' }} aria-label="Blank {b.gap + 1}" />{:else}<span class="gap"></span>{/if}{/each}</p>
+    <p dir={dirOf(lines[li])}>{#each line as b, k (k)}{#if 'text' in b}{b.text}{:else if 'said' in b}<span class="said">{b.said}</span>{:else if live}<input bind:this={boxes[b.gap]} value={words[b.gap] ?? ''} oninput={(e) => write(e.currentTarget, b.gap)} size={Math.max(4, (words[b.gap] ?? '').length + 1)} onkeydown={(e) => key(e, b.gap)} autocomplete="off" autocapitalize="off" spellcheck="false" {...{ autocorrect: 'off' }} aria-label="Blank {b.gap + 1}" />{:else}<span class="gap"></span>{/if}{/each}</p>
   {/each}
   {#if live}<div class="send-row"><button class="send" disabled={!ready} onclick={submit}>Send</button></div>{/if}
 </div>

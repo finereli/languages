@@ -5,8 +5,9 @@
 // Reader's lib/markdown.ts.
 import { type Task, type Tool, task } from './sentence'
 import { BLOCKS, ECHOES, PLOTS, braced } from './widgets'
+import { dirOf, dress, hasHebrew, wholeLetters } from './hebrew'
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 // Math, for the math courses: \( inline \) and \[ display \] LaTeX, drawn by
 // KaTeX. KaTeX is loaded only for a course that has math (loadMath, from the
@@ -37,6 +38,13 @@ export const withMath = (s: string) => {
 
 const SPEAKER = '<svg class="ear" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>'
 
+// The direction of a line, as an attribute, from what the learner sees in it:
+// not a hidden word, a marker's name or a link's address.
+const way = (s: string) => {
+  const seen = s.replace(/\[\[\?[^\]]*\]\]/g, '').replace(/\{\{\s*\w+:/g, '').replace(/https?:\S+/g, '')
+  return dirOf(seen) ? ' dir="rtl"' : ''
+}
+
 function inline(s: string): string {
   // The words to hear come out first, so emphasis inside them can't break the button.
   const says: string[] = []
@@ -47,7 +55,7 @@ function inline(s: string): string {
   // A word with letters to look at, {{mark: ec[o]nomy}}, comes out first too.
   const marks: string[] = []
   s = s.replace(/\{\{\s*mark:\s*([^}\n]{1,80})\}\}/g, (_, w: string) => {
-    marks.push(w.trim())
+    marks.push(wholeLetters(w.trim()))
     return `\u0002${marks.length - 1}\u0002`
   })
   // A blank to fill in (the ___ dog) isn't emphasis: keep it out of the way.
@@ -65,7 +73,7 @@ function inline(s: string): string {
   // keep two of them from running together), for when the
   // tutor asks which letter it is: highlighting the letter would answer it.
   const mark = (m: string) => (/^_+$/.test(m) ? `<mark aria-label="blank">${[...m].join('\u200a')}</mark>` : `<mark>${m}</mark>`)
-  h = h.replace(/\u0002(\d+)\u0002/g, (_, i: string) => `<span class="marked">${esc(marks[Number(i)]).replace(/\[([^\]]+)\]/g, (_m, m: string) => mark(m))}</span>`)
+  h = h.replace(/\u0002(\d+)\u0002/g, (_, i: string) => `<span class="marked"${way(marks[Number(i)])}>${esc(marks[Number(i)]).replace(/\[([^\]]+)\]/g, (_m, m: string) => mark(m))}</span>`)
   // [[?human]] plays the word without showing it, for when the question is
   // how it's spelled.
   // A bare speaker looked lost, so the button says which word it is, in
@@ -77,13 +85,24 @@ function inline(s: string): string {
     const hidden = raw.startsWith('?')
     const [word, label] = (hidden ? raw.slice(1) : raw).split('|').map((x) => x.trim())
     const t = esc(word)
+    // Hebrew can be heard with its vowels and shown without them:
+    // [[\u05e1\u05b5\u05e4\u05b6\u05e8 | \u05e1\u05e4\u05e8]].
+    const shown = label && hasHebrew(word) && hasHebrew(label) ? label : word
     if (hidden && label && /^\d+$/.test(label))
       return `<button type="button" class="say hidden num" data-say="${t}" aria-label="word ${label}">${label})${SPEAKER}</button>`
     return hidden
       ? `<button type="button" class="say hidden" data-say="${t}">${esc(label || 'the word')}${SPEAKER}</button>`
-      : `<button type="button" class="say" data-say="${t}">${t}${SPEAKER}</button>`
+      : `<button type="button" class="say" data-say="${t}"${way(shown)}>${esc(shown)}${SPEAKER}</button>`
   })
-  return putMath(h)
+  return putMath(dress(h))
+}
+
+// A paragraph; one that mixes Hebrew lines and English lines is split where
+// the direction changes, so each reads from its own side.
+function lines(para: string[]): string[] {
+  const runs: string[][] = []
+  para.forEach((l, i) => (i && way(l) === way(para[i - 1]) ? runs.at(-1)!.push(l) : runs.push([l])))
+  return runs.map((r) => `<p${way(r[0])}>${r.map(inline).join('<br>')}</p>`)
 }
 
 export function markdown(src: string): string {
@@ -93,11 +112,11 @@ export function markdown(src: string): string {
   let list: { tag: 'ul' | 'ol'; items: string[] } | null = null
   let para: string[] = []
   const flushPara = () => {
-    if (para.length) out.push(`<p>${para.map(inline).join('<br>')}</p>`)
+    if (para.length) out.push(...lines(para))
     para = []
   }
   const flushList = () => {
-    if (list) out.push(`<${list.tag}>${list.items.map((i) => `<li>${inline(i)}</li>`).join('')}</${list.tag}>`)
+    if (list) out.push(`<${list.tag}>${list.items.map((i) => `<li${way(i)}>${inline(i)}</li>`).join('')}</${list.tag}>`)
     list = null
   }
   // A fenced block (```) is set in a fixed-width font as is: the tutor draws
@@ -136,11 +155,11 @@ export function markdown(src: string): string {
     } else if (h) {
       flushPara()
       flushList()
-      out.push(`<p class="h">${inline(h[1])}</p>`)
+      out.push(`<p class="h"${way(h[1])}>${inline(h[1])}</p>`)
     } else if (q) {
       flushPara()
       flushList()
-      out.push(`<blockquote>${inline(q[1])}</blockquote>`)
+      out.push(`<blockquote${way(q[1])}>${inline(q[1])}</blockquote>`)
     } else {
       flushList()
       para.push(line)

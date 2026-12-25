@@ -3,7 +3,8 @@
   // words and label them, split words into parts, or mark the stressed part
   // of words already split. Only the latest reply's
   // tool is live; an older one, or a {{show: ...}}, is drawn as it is.
-  import { type Group, type Shown, type Task, encodeBracket, encodePick, shown, splitAt, words } from '../lib/sentence'
+  import { type Group, type Shown, type Task, encodeBracket, encodeLetters, encodePick, shown, splitAt, words } from '../lib/sentence'
+  import { dirOf, letters } from '../lib/hebrew'
 
   let { task, show, live = false, onsend }: { task?: Task; show?: string; live?: boolean; onsend?: (text: string) => void } = $props()
 
@@ -83,10 +84,20 @@
   let stress = $state<Record<number, number | null>>({})
   const toggleStress = (w: number, p: number) => (stress = { ...stress, [w]: stress[w] === p ? null : p })
 
+  // ---- letters: tap letters inside the words (the root of a Hebrew word).
+  const letterWords = $derived(task?.tool === 'letters' ? task.text.split(/\s+/).filter(Boolean) : [])
+  let tapped = $state<Record<string, boolean>>({})
+  const tapLetter = (w: number, l: number) => (tapped = { ...tapped, [`${w}:${l}`]: !tapped[`${w}:${l}`] })
+  const lettersOn = (w: number) => new Set(letters(letterWords[w]).map((_, l) => l).filter((l) => tapped[`${w}:${l}`]))
+
+  // Hebrew sentences and words run from the right, whatever language a
+  // group's label is in.
+  const dir = $derived(dirOf((show ?? task?.text ?? '').replace(/\]\([^)]*\)/g, ']')))
+
   // ---- sending
   const stressing = $derived(task?.tool === 'stress' || (wizard && step === 'stress'))
   const ready = $derived(
-    task?.tool === 'bracket' ? groups.length > 0 && !naming : stressing ? Object.values(stress).some((p) => p != null) : true
+    task?.tool === 'bracket' ? groups.length > 0 && !naming : task?.tool === 'letters' ? Object.values(tapped).some(Boolean) : stressing ? Object.values(stress).some((p) => p != null) : true
   )
   function send() {
     if (!task || !onsend) return
@@ -95,15 +106,17 @@
         ? encodePick(ws, picked)
         : task.tool === 'bracket'
           ? encodeBracket(ws, groups)
-          : stressWords.map((ps, i) => ps.map((p, j) => (stress[i] === j ? `^${p}` : p)).join('|')).join(' ')
+          : task.tool === 'letters'
+            ? letterWords.map((w, i) => encodeLetters(w, lettersOn(i))).join(' ')
+            : stressWords.map((ps, i) => ps.map((p, j) => (stress[i] === j ? `^${p}` : p)).join('|')).join(' ')
     onsend(`{{show: ${body}}}`)
   }
 
   const hint = $derived(
     !task
       ? ''
-      : task.tool === 'pick'
-        ? `Tap the ${task.labels.join(' and ') || 'words'}`
+      : task.tool === 'pick' || task.tool === 'letters'
+        ? `Tap the ${task.labels.join(' and ') || (task.tool === 'letters' ? 'letters' : 'words')}`
         : task.tool === 'bracket'
           ? naming
             ? 'What is it?'
@@ -122,6 +135,8 @@
   {#each items as it, k (k)}
     {#if it.kind === 'group'}
       <span class="group done"><span class="words">{@render readOnly(it.items)}</span>{#if it.label}<span class="label">{it.label}</span>{/if}</span>
+    {:else if it.kind === 'letters'}
+      <span class="w parts">{#each it.runs as r, j (j)}<span class:loud={r.on}>{r.text}</span>{/each}</span>
     {:else if it.parts}
       <span class="w parts">{it.word.pre}{#each it.parts as p, j (j)}{#if j}<span class="bar">|</span>{/if}<span class:loud={p.stress}>{p.text}</span>{/each}{it.word.post}</span>
     {:else}
@@ -132,30 +147,30 @@
 
 <div class="sentence" class:live>
   {#if show}
-    <div class="line">{@render readOnly(shownItems)}</div>
+    <div class="line" {dir}>{@render readOnly(shownItems)}</div>
   {:else if task && !live}
-    {#if task.tool === 'split' || task.tool === 'stress'}
+    {#if task.tool === 'split' || task.tool === 'stress' || task.tool === 'letters'}
       <!-- Once answered, the tiles stay as they were, still. -->
-      <div class="split past">
+      <div class="split past" {dir}>
         {#each task.text.split(task.tool === 'split' ? /[\s,]+/ : /\s+/).filter(Boolean) as w, wi (wi)}
-          <span class="sw" class:tight={w.length >= 10}>
-            {#each task.tool === 'split' ? [...w] : w.split('|').filter(Boolean) as ch, li (li)}{#if li}<span class="gap"></span>{/if}<span class="letter">{ch}</span>{/each}
+          <span class="sw" class:tight={letters(w).length >= 10}>
+            {#each task.tool !== 'stress' ? letters(w) : w.split('|').filter(Boolean) as ch, li (li)}{#if li && task.tool !== 'letters'}<span class="gap"></span>{/if}<span class="letter" class:near={task.tool === 'letters'}>{ch}</span>{/each}
           </span>
         {/each}
       </div>
     {:else}
-      <div class="line">{#each ws as w, i (i)}<span class="w">{word(w)}</span>{/each}</div>
+      <div class="line" {dir}>{#each ws as w, i (i)}<span class="w">{word(w)}</span>{/each}</div>
     {/if}
   {:else if task?.tool === 'pick'}
     <p class="hint">{hint}</p>
-    <div class="line">
+    <div class="line" {dir}>
       {#each ws as w, i (i)}
         <span class="w">{w.pre}<button class="tap" class:on={picked.has(i)} aria-pressed={picked.has(i)} onclick={() => pick(i)}>{w.core}</button>{w.post}</span>
       {/each}
     </div>
   {:else if task?.tool === 'bracket'}
     <p class="hint">{hint}</p>
-    <div class="line">
+    <div class="line" {dir}>
       {#each segments as s, k (k)}
         {#if s.group}
           <span class="group" class:naming={s.group === naming}>
@@ -174,19 +189,26 @@
         <button class="chip quiet" onclick={() => (naming = null)}>Cancel</button>
       </div>
     {/if}
+  {:else if task?.tool === 'letters'}
+    <p class="hint">{hint}</p>
+    <div class="split" {dir}>
+      {#each letterWords as w, wi (wi)}
+        <span class="ls">{#each letters(w) as l, li (li)}<button class="l" class:on={tapped[`${wi}:${li}`]} aria-pressed={!!tapped[`${wi}:${li}`]} onclick={() => tapLetter(wi, li)}>{l}</button>{/each}</span>
+      {/each}
+    </div>
   {:else if stressing}
     <p class="hint">{hint}</p>
-    <div class="split">
+    <div class="split" {dir}>
       {#each stressWords as ps, wi (wi)}
         <span class="syls">{#each ps as p, pi (pi)}<button class="syl" class:on={stress[wi] === pi} aria-pressed={stress[wi] === pi} onclick={() => toggleStress(wi, pi)}>{p}</button>{/each}</span>
       {/each}
     </div>
   {:else if task?.tool === 'split'}
     <p class="hint">{hint}</p>
-    <div class="split">
+    <div class="split" {dir}>
       {#each splitWords as w, wi (wi)}
-        <span class="sw" class:tight={w.length >= 10}>
-          {#each [...w] as ch, li (li)}
+        <span class="sw" class:tight={letters(w).length >= 10}>
+          {#each letters(w) as ch, li (li)}
             {#if li}<button class="gap" class:cut={cuts[wi]?.includes(li)} aria-label="Split before {ch}" aria-pressed={cuts[wi]?.includes(li)} onclick={() => cut(wi, li)}></button>{/if}
             <span class="letter">{ch}</span>
           {/each}
@@ -229,6 +251,7 @@
   .split { display: flex; flex-wrap: wrap; gap: 10px; }
   .sw { display: inline-flex; align-items: stretch; padding: 0 10px; border-radius: 10px; background: var(--bg-hover); }
   .letter { padding: 8px 0; color: var(--text-primary); font-size: 1.35rem; font-family: ui-monospace, Menlo, Consolas, monospace; user-select: none; }
+  .letter.near { padding-inline: 4px; }
   .gap { width: 20px; min-height: 44px; padding: 0; border: none; background: none; cursor: pointer; position: relative; }
   .gap::after { content: ''; position: absolute; left: 9px; top: 25%; bottom: 25%; width: 2px; border-radius: 1px; background: color-mix(in srgb, var(--text-secondary) 40%, transparent); }
   .gap.cut::after { width: 3px; left: 8px; top: 4px; bottom: 4px; background: var(--accent); }
@@ -240,6 +263,10 @@
   .tight .gap::after { left: 6px; }
   .tight .gap.cut::after { left: 5px; }
   .loud { color: var(--accent-text); font-weight: 700; }
+  /* Letters to tap: close enough to read as a word, wide enough for a thumb. */
+  .ls { display: inline-flex; gap: 2px; padding: 0 4px; border-radius: 10px; background: var(--bg-hover); }
+  .l { min-width: 34px; min-height: 48px; padding: 4px 5px; border-radius: 8px; color: var(--text-primary); font: inherit; font-size: 1.6rem; line-height: 1.5; text-align: center; cursor: pointer; }
+  .l.on { background: var(--accent); color: var(--bg-surface); }
   .syls { display: inline-flex; gap: 6px; }
   .syl { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg-hover); color: var(--text-primary); font: inherit; font-size: 1.15rem; font-family: ui-monospace, Menlo, Consolas, monospace; cursor: pointer; }
   .syl.on { background: var(--accent); border-color: var(--accent); color: var(--bg-surface); }

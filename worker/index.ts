@@ -86,6 +86,7 @@ async function state(env: Env, sub: string) {
       kind: c.kind,
       translit: isLanguage(c) ? (c.translit ?? null) : null,
       math: !isLanguage(c) && !!c.math,
+      rtl: !isLanguage(c) && !!c.rtl,
       topics: c.topics,
       intro: c.intro,
     })),

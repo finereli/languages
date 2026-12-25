@@ -75,6 +75,15 @@ something needs doing, tell them where to do it, in a line.
   next one) and tap Send; you don't have to type the sentences out.
 - In Math, the tutor can put a problem in a bordered card, so it's easy
   to find in its message. Answer it in the box as usual.
+- In Math, the tutor can offer a quick drill, as a button in its message.
+  It opens over the lesson (the whole screen on a phone) and asks products
+  one at a time. Type the answer on the keys shown, or on a computer's
+  keyboard: the last digit sends it, so there's no Enter. Don't know skips
+  one. A missed one shows its answer (Next goes on) and comes back once at
+  the end. There's no clock on the screen, but each answer is timed. When
+  it ends, the results go to the tutor by themselves and show in the
+  learner's message. Stop ends it early and sends what they've done. It's
+  optional: they can type something instead.
 - In Math, the tutor can draw a number line or a graph. On a computer,
   point at a spot to see its value; on a phone, tap it, or slide a finger
   sideways along a curve. A tap also puts the spot in the box as a chip:

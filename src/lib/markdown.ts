@@ -184,6 +184,7 @@ export type Part =
   | { kind: 'choices'; options: string[] }
   | { kind: 'plot'; widget: Plot; body: string }
   | { kind: 'blanks'; body: string }
+  | { kind: 'drill'; body: string }
   | { kind: 'problem'; html: string }
 
 // The pictures of numbers (lib/plot.ts), from the registry.
@@ -246,6 +247,7 @@ export function parts(src: string, streaming = false): Part[] {
         if (options.length) out.push({ kind: 'choices', options })
       } else if (m[1] === 'show') out.push({ kind: 'show', text: m[2].trim() })
       else if (m[1] === 'blanks') out.push({ kind: 'blanks', body: m[2].trim() })
+      else if (m[1] === 'drill') out.push({ kind: 'drill', body: m[2].trim() })
       else if (PLOTS.includes(m[1])) out.push({ kind: 'plot', widget: m[1] as Plot, body: m[2].trim() })
       else out.push({ kind: 'tool', task: task(m[1] as Tool, m[2]) })
       last = m.index! + m[0].length
@@ -280,12 +282,12 @@ export const bookText = (s: string) => esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>
 
 // The learner's own message: plain text, and any answer they sent from a
 // sentence to tap, a number line or a graph, drawn again.
-export function mine(src: string): Array<{ kind: 'plain' | 'show' | 'blanks' | Plot; text: string }> {
-  const out: Array<{ kind: 'plain' | 'show' | 'blanks' | Plot; text: string }> = []
+export function mine(src: string): Array<{ kind: 'plain' | 'show' | 'blanks' | 'drill' | Plot; text: string }> {
+  const out: Array<{ kind: 'plain' | 'show' | 'blanks' | 'drill' | Plot; text: string }> = []
   let last = 0
   for (const m of src.matchAll(ECHO)) {
     if (src.slice(last, m.index).trim()) out.push({ kind: 'plain', text: src.slice(last, m.index).trim() })
-    out.push({ kind: m[1] as 'show' | 'blanks' | Plot, text: m[2].trim() })
+    out.push({ kind: m[1] as 'show' | 'blanks' | 'drill' | Plot, text: m[2].trim() })
     last = m.index! + m[0].length
   }
   if (src.slice(last).trim()) out.push({ kind: 'plain', text: src.slice(last).trim() })

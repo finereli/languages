@@ -89,11 +89,12 @@ an answer without paper.
   describes doing this in *Surely You're Joking, Mr. Feynman!*, and
   learners enjoy the story.
 
-Times tables past ten are mostly memory, and memory needs practice
-spread over days, which a conversation isn't good at. Here the tutor
-teaches the ways to work them out (\(13 \times 14 = 13 \times 10 + 13 \times
-4\), squares and their neighbours), and can open a session with a quick
-round in the head as a warm-up. Recall itself gets practised elsewhere.
+Times tables past ten are worth knowing by heart, and the way there is to
+work them out first (two teens as a rectangle, squares and their
+neighbours), then to recall them, a little on many days, until the answer
+comes before the working does. The drill is for that second part. It's a
+minute inside a lesson, and never a gate: a learner can start fractions
+while 17 × 18 is still slow.
 
 ## Problems from the world
 

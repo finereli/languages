@@ -7,10 +7,12 @@
 // The pattern, for every widget: the tutor writes a marker in its message;
 // the app draws it; whatever the learner does with it comes back as an
 // ordinary message the tutor can read; only the latest
-// reply's widget is live; the app never grades.
+// reply's widget is live; the app never grades. The one exception is a drill,
+// where the app marks each answer, since they need to know at once.
 //
 // A new widget: an entry here, a component that draws it (see Chat.svelte's
-// reply snippet), and its name in the courses that use it.
+// reply snippet), and its name in the courses that use it. One that needs more
+// room than a message has puts a button there and opens in a Popup.svelte.
 
 export interface Widget {
   name: string
@@ -110,6 +112,13 @@ export const WIDGETS: Record<string, Widget> = {
     place: 'around',
     tutor: () =>
       `{{problem}} and {{/problem}}, each on a line of its own, put the problem between them in a bordered card, so it stands out from the talk around it: the whole problem, the situation and the question ("Two omelets, three people. How much does each get?"), with math, lists and new lines as anywhere else. Use it for a problem they're to work out, one card at a time; keep explanations, hints and praise outside it. They answer in the box as usual.`,
+  },
+  drill: {
+    name: 'drill',
+    place: 'block',
+    echo: true,
+    tutor: () =>
+      `{{drill: 17 × 14 | 13 × 18 | 15 × 15}}: a button that opens a short drill, for getting facts they can already work out to come at once. It asks the products one at a time in a new order, the app marks and times each, and one they miss comes back at the end. You only write the questions: the app works out the answers, and shows no clock. Bring it up where it fits the lesson (a warm-up, a change of pace after hard thinking, a last thing before they stop), with a word on why. Eight or so takes a minute or two, and a mix of a few new facts with ones they nearly have goes better than all new. Wait until they get such products right without hurrying: a drill makes quick whatever they do now, mistakes included. The results come back as the same line with their answer and the seconds for each. Around two or three seconds, typing included, usually means they remembered it, and longer that they worked it out, though people differ, so compare them with themselves. Say what you see in a line (what got quicker, what the slow ones have in common) and go on from there; one that was wrong or slow may want another look at the idea behind it. The conversation gets summarized, so put the facts worth bringing back in the note when you log it.`,
   },
   end: {
     name: 'end',

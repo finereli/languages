@@ -235,7 +235,7 @@ those ten.
   conventions. The pattern for every widget: the tutor writes a marker,
   the app draws it, whatever the learner does comes back as an ordinary
   message, only the latest reply's widget is live, and the app never
-  grades. A new widget is an entry there, a component, and its name in the
+  grades (except in a drill). A new widget is an entry there, a component, and its name in the
   courses that use it: this is how Mundo fits new kinds of content (a
   number line for math, a keyboard for music). The app's own messages
   (Done for today, a {{choose}} tap) match however they're punctuated
@@ -339,11 +339,10 @@ those ten.
   since a learner who knows something gets through it in a few answers;
   and most ideas arrive inside a problem about money, cooking or physics,
   with the bit of physics or economics a problem needs explained on the
-  spot. Recall of times tables past ten is practice spread over days,
-  which a chat isn't good at, so the tutor teaches ways to work them out
+  spot. For times tables past ten, the tutor teaches ways to work them out
   (`teen-products`, `teen-squares`, `square-neighbours`, which algebra
-  picks up again in `expand-binomials`) and recall is practised
-  elsewhere. Math is written in LaTeX between
+  picks up again in `expand-binomials`), and then recall is practised in
+  short drills (below). Math is written in LaTeX between
   `\(` and `\)` (inline) or `\[` and `\]` (on its own line), never `$`,
   which is money; the `math` widget tells the tutor, and KaTeX draws it in
   both sides' bubbles (`lib/markdown.ts`, loaded only for a course with
@@ -399,6 +398,24 @@ those ten.
   nothing to tap: they answer in the box as usual. While the reply
   streams, the card fills as it comes. A contributor wrote it (PR #6), and
   it's on for math.
+- The drill (`src/lib/drill.ts`, `Drill.svelte`, December 2026): recall
+  needs practice against the clock, and a reply from a model takes too long
+  to time anything by. Eli's design keeps it in the lesson: the tutor
+  brings it up when it fits, writes `{{drill: 17 × 14 | 13 × 18}}`, the app
+  draws a button, and the results go back into the chat with the seconds
+  for each, so the tutor sees them like any answer and goes on from there.
+  It's the one place where the app grades, since they need to know at once,
+  and it works out the products itself, since a model can get one wrong.
+  Each question is timed up to its last digit, which also sends it. The
+  learner sees no clock. A question during which they left the app isn't
+  timed. A miss shows the answer and comes back once at the end. The results
+  live only in the conversation and in the notes the tutor logs: there's no
+  table of facts yet. For now it asks products of whole numbers, and only
+  Math has it.
+- Popups (`Popup.svelte`): a widget that needs more room than a message has
+  puts a button in the message and opens over the lesson, filling the
+  screen on a phone. What's inside has to fit without scrolling, on a
+  small phone and on its side too. The drill is the first.
 - Pictures of numbers for math (`src/lib/plot.ts`, `NumberLine.svelte`,
   `Graph.svelte`): `{{numberline: 0..2 by 1/4 | 1/2; A: 5/4}}` draws a
   number line with a tick every quarter and its points, and `{{graph:
@@ -717,8 +734,11 @@ those ten.
   they stay separate courses at all is open. For now the math tutor
   explains the bit of physics or economics a problem needs.
 - Geometry and trigonometry, as a course of their own.
-- Math: a photo of working on paper, read by the tutor; a drill for
-  recall (times tables past ten), spread over days; the fraction bar as
+- Drills for more than products: a fraction and its percent, verb endings
+  and genders in the languages, Hebrew letters on sight. Each needs a way to
+  answer that times the learner and not their typing (tapping one of a few
+  forms, say), and only for what they already understand.
+- Math: a photo of working on paper, read by the tutor; the fraction bar as
   a widget, if fractions need a picture to tap; jumps on the number line
   (3 + 4 as two hops) and lines a learner draws on the graph; the tutor
   choosing which keys the math row shows for a problem.

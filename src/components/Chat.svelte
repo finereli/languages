@@ -11,6 +11,7 @@
   import NumberLine from './NumberLine.svelte'
   import Graph from './Graph.svelte'
   import Blanks from './Blanks.svelte'
+  import Drill from './Drill.svelte'
   import { same } from '../lib/widgets'
   import { dirOf, dress } from '../lib/hebrew'
   import { picked } from '../lib/picked.svelte'
@@ -280,7 +281,7 @@
 
 {#snippet theirs(content: string)}
   {#each mine(content) as p, k (k)}
-    {#if p.kind === 'show'}<Sentence show={p.text} />{:else if p.kind === 'numberline'}<NumberLine body={p.text} />{:else if p.kind === 'graph'}<Graph body={p.text} />{:else if p.kind === 'blanks'}<Blanks body={p.text} answer />{:else if math}<p>{@html withMath(p.text)}</p>{:else if lang?.rtl}{#each p.text.split('\n') as l, j (j)}<p class="mine" dir={dirOf(l)}>{@html dress(esc(l)) || '&nbsp;'}</p>{/each}{:else}<p>{p.text}</p>{/if}
+    {#if p.kind === 'show'}<Sentence show={p.text} />{:else if p.kind === 'numberline'}<NumberLine body={p.text} />{:else if p.kind === 'graph'}<Graph body={p.text} />{:else if p.kind === 'blanks'}<Blanks body={p.text} answer />{:else if p.kind === 'drill'}<Drill body={p.text} answer />{:else if math}<p>{@html withMath(p.text)}</p>{:else if lang?.rtl}{#each p.text.split('\n') as l, j (j)}<p class="mine" dir={dirOf(l)}>{@html dress(esc(l)) || '&nbsp;'}</p>{/each}{:else}<p>{p.text}</p>{/if}
   {/each}
 {/snippet}
 
@@ -292,6 +293,7 @@
     {:else if p.kind === 'tool'}<Sentence task={p.task} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'show'}<Sentence show={p.text} />
     {:else if p.kind === 'blanks'}<Blanks body={p.body} live={choose} {typing} onslash={slash} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
+    {:else if p.kind === 'drill'}<Drill body={p.body} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'plot' && p.widget === 'numberline'}<NumberLine body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
     {:else if p.kind === 'plot'}<Graph body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
     {:else if choose && p.kind === 'choices'}

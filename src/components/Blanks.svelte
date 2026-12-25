@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Typed } from '../lib/translit'
   // {{blanks: I ___ this music. | It was an ___ concert.}}: sentences with a
   // box for each ___, so the learner types only the missing words. Send
   // posts the same marker with their words in stars (I *enjoy* this music.),
@@ -6,7 +7,7 @@
   // boxes take typing; an older one shows its sentences with empty gaps.
   // No autocorrect: in a spelling lesson it would answer for them. For
   // Macedonian, `typing` turns Latin letters into Cyrillic, as in the box.
-  let { body, live = false, answer = false, onsend, typing = null }: { body: string; live?: boolean; answer?: boolean; onsend?: (text: string) => void; typing?: { live: (v: string) => string; final: (v: string) => string } | null } = $props()
+  let { body, live = false, answer = false, onsend, onslash, typing = null }: { body: string; live?: boolean; answer?: boolean; onsend?: (text: string) => void; onslash?: (e: KeyboardEvent) => boolean; typing?: { live: (v: string) => string; final: (v: string) => string } | null } = $props()
 
   type Bit = { text: string } | { gap: number } | { said: string }
   const lines = $derived(
@@ -22,15 +23,25 @@
   })
   const count = $derived(bits.flat().filter((b) => 'gap' in b).length)
   let words = $state<string[]>([])
+  // Which letters are Cyrillic to be and which were typed as English.
+  const typed: Typed[] = []
+  function write(el: HTMLInputElement, i: number) {
+    const out = (typed[i] ??= new Typed()).edit(el.value, typing, el.selectionStart ?? undefined)
+    words[i] = out.text
+    if (el.value === out.text) return
+    el.value = out.text
+    el.setSelectionRange(out.caret, out.caret)
+  }
   let boxes: HTMLInputElement[] = $state([])
   const ready = $derived(count > 0 && Array.from({ length: count }, (_, i) => words[i]?.trim()).every(Boolean))
 
   function submit() {
     if (!ready || !onsend) return
-    const filled = bits.map((l) => l.map((b) => ('gap' in b ? `*${(typing ? typing.final(words[b.gap]) : words[b.gap]).trim()}*` : 'said' in b ? `*${b.said}*` : b.text)).join(''))
+    const filled = bits.map((l) => l.map((b) => ('gap' in b ? `*${(typing ? typed[b.gap].final(typing) : words[b.gap]).trim()}*` : 'said' in b ? `*${b.said}*` : b.text)).join(''))
     onsend(`{{blanks: ${filled.join(' | ')}}}`)
   }
   function key(e: KeyboardEvent, i: number) {
+    if (onslash?.(e)) return
     if (e.key !== 'Enter') return
     e.preventDefault()
     if (i + 1 < count) boxes[i + 1]?.focus()
@@ -40,7 +51,7 @@
 
 <div class="blanks">
   {#each bits as line, li (li)}
-    <p>{#each line as b, k (k)}{#if 'text' in b}{b.text}{:else if 'said' in b}<span class="said">{b.said}</span>{:else if live}<input bind:this={boxes[b.gap]} value={words[b.gap] ?? ''} oninput={(e) => (words[b.gap] = e.currentTarget.value = typing ? typing.live(e.currentTarget.value) : e.currentTarget.value)} size={Math.max(4, (words[b.gap] ?? '').length + 1)} onkeydown={(e) => key(e, b.gap)} autocomplete="off" autocapitalize="off" spellcheck="false" {...{ autocorrect: 'off' }} aria-label="Blank {b.gap + 1}" />{:else}<span class="gap"></span>{/if}{/each}</p>
+    <p>{#each line as b, k (k)}{#if 'text' in b}{b.text}{:else if 'said' in b}<span class="said">{b.said}</span>{:else if live}<input bind:this={boxes[b.gap]} value={words[b.gap] ?? ''} oninput={(e) => write(e.currentTarget, b.gap)} size={Math.max(4, (words[b.gap] ?? '').length + 1)} onkeydown={(e) => key(e, b.gap)} autocomplete="off" autocapitalize="off" spellcheck="false" {...{ autocorrect: 'off' }} aria-label="Blank {b.gap + 1}" />{:else}<span class="gap"></span>{/if}{/each}</p>
   {/each}
   {#if live}<div class="send-row"><button class="send" disabled={!ready} onclick={submit}>Send</button></div>{/if}
 </div>

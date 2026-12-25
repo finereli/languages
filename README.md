@@ -432,7 +432,12 @@ those ten.
   (`src/lib/translit.ts`, ported from the course kit's `check.ts`, with
   the course's spec: gj for ѓ, kj for ќ, dzh for џ). In a chat the learner
   writes English too, so the абв button under the box turns it off, per
-  language, on that device. The tutor tells them about the button the
+  language, on that device. It changes only what they type from then on
+  (`Typed`): it used to run over the whole box, so switching it back on
+  turned the English already there into Cyrillic. On a computer / at the
+  start of a word switches it, the way it starts math in Math, and / then
+  a space is a plain slash. Each course keeps its own unsent message
+  (`mundo.draft.<code>` in localStorage). The tutor tells them about the button the
   first time they type Macedonian, and reads Latin letters as the Cyrillic
   they stand for, and so does the judge.
 - Russian (`ru`, December 2026) is the first language written for Mundo

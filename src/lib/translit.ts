@@ -68,3 +68,62 @@ export function translit(spec: Translit) {
     final: (v: string) => v.replace(runs, (r, at: number) => run(r, true, v[at - 1] ?? '')),
   }
 }
+
+// A box where Latin letters turn into Cyrillic only while that's switched on.
+// Letters typed while it was off are English and stay as they are, so one
+// message can hold both ("why is это neuter?"). It remembers which is which
+// by comparing the text before and after each edit.
+type Conv = { live: (v: string) => string; final: (v: string) => string }
+export class Typed {
+  text = ''
+  #kept: boolean[] = [] // per character: typed while it was off
+
+  // Text that didn't come from the keyboard (a saved draft, a message that
+  // failed to send): its Latin letters are already as they should be.
+  load(text: string) {
+    this.text = text
+    this.#kept = [...Array(text.length)].map((_, i) => /[a-z'’]/i.test(text[i]))
+  }
+
+  // The box after an edit, and where the caret goes. conv is null while off.
+  edit(raw: string, conv: Conv | null, caret = raw.length): { text: string; caret: number } {
+    const old = this.text
+    const most = Math.min(old.length, raw.length)
+    // What's after the caret didn't change, so the new letters end there.
+    let end = 0
+    while (end < Math.min(most, raw.length - caret) && old[old.length - 1 - end] === raw[raw.length - 1 - end]) end++
+    let start = 0
+    while (start < most - end && old[start] === raw[start]) start++
+    const fresh = raw.length - end - start
+    this.#kept = [...this.#kept.slice(0, start), ...Array(fresh).fill(!conv), ...this.#kept.slice(old.length - end)]
+    this.text = raw
+    return conv ? this.#convert(conv.live, caret) : { text: raw, caret }
+  }
+
+  final(conv: Conv): string {
+    return this.#convert(conv.final, 0).text
+  }
+
+  #convert(f: (v: string) => string, caret: number) {
+    let text = ''
+    let to = 0
+    const kept: boolean[] = []
+    for (let i = 0; i < this.text.length; ) {
+      let j = i
+      while (j < this.text.length && this.#kept[j] === this.#kept[i]) j++
+      const from = this.text.slice(i, j)
+      // Typing in the middle: the run at the caret may still be growing.
+      const inside = caret > i && caret < j
+      const head = !inside ? '' : this.#kept[i] ? from.slice(0, caret - i) : f(from.slice(0, caret - i))
+      const out = this.#kept[i] ? from : inside ? head + f(from.slice(caret - i)) : f(from)
+      if (caret >= j) to += out.length
+      else to += head.length
+      text += out
+      for (let k = 0; k < out.length; k++) kept.push(this.#kept[i])
+      i = j
+    }
+    this.text = text
+    this.#kept = kept
+    return { text, caret: to }
+  }
+}

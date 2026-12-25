@@ -15,9 +15,14 @@
   import { picked } from '../lib/picked.svelte'
   import AutoTextarea from '$shared/ui/AutoTextarea.svelte'
   import MathBox from './MathBox.svelte'
-  import { translit } from '../lib/translit'
+  import { translit, Typed } from '../lib/translit'
 
-  let draft = $state(localStorage.getItem('mundo.draft') ?? '')
+  // Each course keeps its own unsent message, on this device.
+  let draft = $state('')
+  let draftFor = '' // the course the box belongs to
+  const draftKey = (code: string) => `mundo.draft.${code}`
+  const typed = new Typed()
+  let slashed: { el: HTMLElement; at: number } | null = null // see slash()
   let pending = $state<{ mine: string; reply: string } | null>(null)
   let error = $state<string | null>(null)
   let list = $state<HTMLElement>()
@@ -30,8 +35,26 @@
       tutor.load().then(() => tutor.loadMessages())
     }
   })
+  // Before the page is drawn, so the new course's box never sees the old text.
+  $effect.pre(() => {
+    const code = tutor.course?.code
+    if (!code || code === draftFor) return
+    // The one draft every course used to share goes to the course open now.
+    const old = localStorage.getItem('mundo.draft')
+    if (old !== null) {
+      if (old) localStorage.setItem(draftKey(code), old)
+      localStorage.removeItem('mundo.draft')
+    }
+    draftFor = code
+    draft = localStorage.getItem(draftKey(code)) ?? ''
+    typed.load(draft)
+    slashed = null
+  })
   $effect(() => {
-    localStorage.setItem('mundo.draft', draft)
+    const text = draft
+    if (!draftFor) return
+    if (text) localStorage.setItem(draftKey(draftFor), text)
+    else localStorage.removeItem(draftKey(draftFor))
   })
 
   const st = $derived(tutor.state)
@@ -67,15 +90,40 @@
   })
   $effect(() => {
     const raw = draft
-    if (!typing) return
-    const out = typing.live(raw)
-    if (out === raw) return
+    if (!lang?.translit) return
     const ta = box?.querySelector('textarea')
-    const pos = ta?.selectionStart ?? raw.length
-    const caret = pos >= raw.length ? out.length : typing.final(raw.slice(0, pos)).length
-    draft = out
-    tick().then(() => ta?.setSelectionRange(caret, caret))
+    const out = typed.edit(raw, typing, ta?.selectionStart ?? raw.length)
+    if (out.text === raw) return
+    draft = out.text
+    tick().then(() => ta?.setSelectionRange(out.caret, out.caret))
   })
+  function flip() {
+    if (!lang?.translit) return
+    // A letter still waiting to grow (s, for sh) is done waiting.
+    if (typing) draft = typed.final(typing)
+    tutor.setTyping(lang.code, !typing)
+  }
+  // On a computer / switches it, as it starts math in Math: at the start of a
+  // word only, so и/или keeps its slash, and / then a space is a plain slash.
+  function slash(e: KeyboardEvent): boolean {
+    if (touch || !lang?.translit || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.key === 'Shift') return false
+    const el = e.target as HTMLTextAreaElement | HTMLInputElement
+    const at = el.selectionStart ?? 0
+    const was = slashed?.el === el && slashed.at === at
+    slashed = null
+    if (at !== el.selectionEnd) return false
+    if (e.key === ' ' && was) {
+      e.preventDefault()
+      flip()
+      document.execCommand('insertText', false, '/ ')
+      return true
+    }
+    if (e.key !== '/' || (at && !/\s/.test(el.value[at - 1]))) return false
+    e.preventDefault()
+    flip()
+    slashed = { el, at }
+    return true
+  }
 
   // Follow the reply as it streams, unless they've scrolled up to read.
   function nearBottom() {
@@ -121,14 +169,15 @@
   })
 
   async function send(given?: string) {
-    const typed = given ?? (typing ? typing.final(draft.trim()) : draft.trim())
+    const written = given ?? (typing ? typed.final(typing) : draft).trim()
     // Spots tapped on a graph go first, as the graph's marker (lib/picked.svelte.ts).
     const spots = given === undefined ? picked.text() : ''
-    const text = [spots, typed].filter(Boolean).join('\n')
+    const text = [spots, written].filter(Boolean).join('\n')
     if (!text || sending || tutor.busy) return
     sending = true
     error = null
-    const keep = draft
+    const keep = (given === undefined ? written : draft) || written
+    const course = draftFor
     const keepSpots = picked.cur
     draft = ''
     if (spots) picked.clear()
@@ -145,14 +194,22 @@
       pending = null
       error = e instanceof Error ? e.message : String(e)
       // Never eat a message: what they wrote goes back in the box.
-      if (!draft) draft = keep || typed
-      if (spots && !picked.cur) picked.cur = keepSpots
+      // They may have moved to another course since, or to another page.
+      if (!localStorage.getItem(draftKey(course))) localStorage.setItem(draftKey(course), keep)
+      if (course === draftFor) {
+        if (!draft) {
+          typed.load(keep)
+          draft = keep
+        }
+        if (spots && !picked.cur) picked.cur = keepSpots
+      }
     } finally {
       sending = false
     }
   }
 
   function onKey(e: KeyboardEvent) {
+    if (slash(e)) return
     if (e.key !== 'Enter' || e.isComposing || touch || e.shiftKey || e.altKey) return
     e.preventDefault()
     send()
@@ -233,7 +290,7 @@
     {:else if p.kind === 'problem'}<div class="problem">{@html p.html}</div>
     {:else if p.kind === 'tool'}<Sentence task={p.task} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'show'}<Sentence show={p.text} />
-    {:else if p.kind === 'blanks'}<Blanks body={p.body} live={choose} {typing} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
+    {:else if p.kind === 'blanks'}<Blanks body={p.body} live={choose} {typing} onslash={slash} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'plot' && p.widget === 'numberline'}<NumberLine body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
     {:else if p.kind === 'plot'}<Graph body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
     {:else if choose && p.kind === 'choices'}
@@ -314,7 +371,9 @@
       {/if}
       <div class="box" bind:this={box}>
         {#if math}
-        <MathBox bind:this={mbox} bind:value={draft} bind:on={mathOn} placeholder="Your answer…" onenter={() => !touch && send()} />
+        <!-- Leaving for another course, the box writes its text once more as it
+             closes; by then the draft is the other course's. -->
+        <MathBox bind:this={mbox} bind:value={() => draft, (v) => math && (draft = v)} bind:on={mathOn} placeholder="Your answer…" onenter={() => !touch && send()} />
         {:else}
         <AutoTextarea
           bind:value={draft}
@@ -344,14 +403,18 @@
         </div>
         {#if lang?.translit}
           <!-- Latin letters to Cyrillic as you type; off for writing English. -->
-          <button class="script-btn" class:on={!!typing} onclick={() => tutor.setTyping(lang.code, !typing)} aria-pressed={!!typing} title={typing ? 'Typing Latin letters as Cyrillic' : 'Typing as is'}>
-            {typing ? 'абв' : 'abc'}
-          </button>
+          <!-- On a computer, a tip on hover: / does the same from the keyboard. -->
+          <span class="key-wrap">
+            <button class="script-btn" class:on={!!typing} onpointerdown={(e) => e.preventDefault()} onclick={flip} aria-pressed={!!typing} aria-label={typing ? 'Typing Cyrillic' : 'Typing Latin letters'}>
+              {typing ? 'абв' : 'abc'}
+            </button>
+            <span class="tip" role="tooltip">Cyrillic letters <kbd>/</kbd></span>
+          </span>
         {/if}
         {#if math}
           <!-- Math on and off at the caret, in the same box. -->
           <!-- On a computer, a tip on hover: / does the same from the keyboard. -->
-          <span class="sigma-wrap">
+          <span class="key-wrap">
             <button class="script-btn sigma" class:on={mathOn} onpointerdown={(e) => e.preventDefault()} onclick={() => mbox?.toggle()} aria-pressed={mathOn} aria-label={mathOn ? 'Typing math' : 'Typing text'}>∑</button>
             <span class="tip" role="tooltip">Math expression <kbd>/</kbd></span>
           </span>
@@ -537,12 +600,12 @@
   .script-btn.on { color: var(--accent-text); border-color: var(--accent); }
   .sigma { font: 600 18px/1 Georgia, serif; min-width: 44px; }
   .sigma.on { background: var(--accent); color: var(--bg-surface); }
-  .sigma-wrap { position: relative; margin-inline-start: auto; display: flex; }
-  .sigma-wrap .sigma { margin-inline-start: 0; }
+  .key-wrap { position: relative; margin-inline-start: auto; display: flex; }
+  .key-wrap .script-btn { margin-inline-start: 0; }
   .tip { display: none; position: absolute; bottom: calc(100% + 8px); right: 0; padding: 6px 10px; border-radius: 8px; background: var(--bg-elevated, var(--bg-surface)); color: var(--text-primary); border: 1px solid var(--border); box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); font-size: 0.8rem; line-height: 1.4; white-space: nowrap; pointer-events: none; z-index: 5; }
   .tip kbd { font: inherit; font-weight: 600; color: var(--accent); margin-inline-start: 2px; }
   @media (hover: hover) and (pointer: fine) {
-    .sigma-wrap:hover .tip { display: block; }
+    .key-wrap:hover .tip { display: block; }
   }
   .msg :global(.katex) { font-size: 1.08em; }
   .msg :global(.katex-display) { margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }

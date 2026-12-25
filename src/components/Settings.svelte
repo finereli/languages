@@ -193,7 +193,7 @@
       </section>
       {#if c.translit}
         <section>
-          <p class="hint">You can type {c.name} with Latin letters: they turn into Cyrillic as you type ({c.translit.keys}). Tap the абв button under the box to turn it off for writing English.</p>
+          <p class="hint">You can type {c.name} with Latin letters: they turn into Cyrillic as you type ({c.translit.keys}). Tap the абв button under the box to turn it off for writing English, or press / on a computer.</p>
         </section>
       {/if}
       <section>

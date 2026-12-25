@@ -17,12 +17,16 @@ something needs doing, tell them where to do it, in a line.
   every word you put in [[...]], by day, with English. Subjects have no
   word list.
 - They type in the box at the bottom and send with the arrow button (on a
-  computer, Enter sends and Shift+Enter makes a new line).
+  computer, Enter sends and Shift+Enter makes a new line). Each course
+  keeps its own unsent message.
 - The + button under the box, at the left, has Change topic (a list of
   the course's topics, or something they type) and Done for today.
 - In Macedonian and Russian, a button marked абв under the box turns
   Latin letters into Cyrillic as they type; it shows abc when it's off,
-  for writing English. Settings, under the course, lists which letters
+  for writing English. It changes only what they type from then on, so a
+  message can mix the two. On a computer / at the start of a word does the
+  same as the button (/ then a space is a plain slash). Settings, under
+  the course, lists which letters
   make which (in Russian: zh for ж, y for ы, ' for ь, and so on).
 - In Math, a ∑ button under the box, next to the send arrow, switches
   math on and off where they're typing, so words and math mix in one

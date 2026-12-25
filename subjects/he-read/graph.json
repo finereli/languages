@@ -54,7 +54,7 @@
         {"id": "plural-endings", "name": "ים and ות", "requires": ["final-letters", "vav-yod-vowels"], "note": "ילדים, ספרים, ילדות, חנויות. Then שולחנות and נשים, where the ending doesn't tell them whether it's masculine: they know that by ear."},
         {"id": "feminine-t", "name": "Feminine words that end in ת", "requires": ["he-ending"], "note": "תלמידה and סטודנטית, מחברת, רכבת. When they hear t in an ending like this, it's always ת."},
         {"id": "past-endings", "name": "I, you, we in the past", "requires": ["feminine-t", "vav-yod-vowels"], "note": "כתבתי, כתבת, כתבנו, כתבתם, כתבו. They can say all of them, so have them hear the ending and write it. The t is always ת, in every verb."},
-        {"id": "future-prefixes", "name": "I, you, he, we in the future", "requires": ["small-words-attach", "full-spelling"], "note": "אכתוב, תכתוב, יכתוב, נכתוב. Ask which first letter goes with which person. Then *I will write*: many people say *ani yikhtov*, and we write אני אכתוב, because the א is the part that means I."},
+        {"id": "future-prefixes", "name": "I, you, he, we in the future", "requires": ["small-words-attach", "full-spelling"], "note": "אכתוב, תכתוב, יכתוב, נכתוב. Ask which first letter goes with which person. Then *I will write*: many people say *ani yikhtov*, and it's a mistake: the י is the part that means he, and the א is the part that means I, so it's אני אכתוב. Let them work out why from the four they've just sorted."},
         {"id": "whose-endings", "name": "Mine, yours, his: י ך ו ה", "requires": ["small-words-attach", "plural-endings"], "note": "שלי, שלך, שלו, שלה, שלנו, שלהם. Then the same endings on לי, איתו, בשבילה. Good moment for לא and לו, which sound the same: one of them has the ending that means him."},
         {"id": "parts-stay-the-same", "name": "We always spell a part the same way", "requires": ["small-words-attach", "plural-endings", "past-endings", "whose-endings"], "note": "They've written the same endings on many words. Ask how many ways they've seen to write the ti in כתבתי, הלכתי, שמעתי. So when a sound belongs to a part like this, there's nothing to choose. Try it on a verb they haven't written."}
       ]
@@ -101,12 +101,12 @@
     },
     {
       "name": "Written Hebrew",
-      "about": "People write a little differently from the way they talk, in Hebrew more than in English. They need it to read books, and it gives them a choice when they write.",
+      "about": "Proper Hebrew, where many people's speech has drifted from it, and the words and forms they'll meet in books more than in conversation.",
       "concepts": [
         {"id": "bookish-words", "name": "Words we read more than we say", "requires": ["sentence-decides"], "note": "אך, כאשר, היכן, כיצד, אנו. Put each in a sentence and let them find the everyday word (אבל, כש, איפה, איך, אנחנו). Where the writer could have picked either, ask what the choice changes."},
         {"id": "joined-endings", "name": "ביתו and הבית שלו", "requires": ["whose-endings", "bookish-words"], "note": "ביתו, אמי, חבריה: they know these endings from שלו, שלי and שלה. Have them turn a few into everyday Hebrew, then find some in a story."},
-        {"id": "two-nouns", "name": "בית הספר", "requires": ["attached-ha"], "note": "בית ספר, עוגת שוקולד, כדור רגל: two nouns, and the second says what kind. Ask how they'd say *the school*. Many people say *habeit sefer*, and we write בית הספר, with the ה on the second word."},
-        {"id": "numbers-gender", "name": "שלושה ילדים, שלוש ילדות", "requires": ["he-ending", "plural-endings"], "note": "Many speakers use one form for both, and in writing we keep them apart. Give them two or three of each and ask what's odd: the number with the ה goes with the masculine word."},
+        {"id": "two-nouns", "name": "בית הספר", "requires": ["attached-ha"], "note": "בית ספר, עוגת שוקולד, כדור רגל: two nouns, and the second says what kind. Ask how they'd say *the school*. Many people say *habeit sefer*. The correct form is בית הספר, with the ה on the second word. Then they try *the chocolate cake*."},
+        {"id": "numbers-gender", "name": "שלושה ילדים, שלוש ילדות", "requires": ["he-ending", "plural-endings"], "note": "Many speakers mix these up, and it's worth getting right. Give them two or three correct ones of each and ask what's odd: the number with the ה goes with the masculine word. Then they choose for new ones, like 5 ספרים and 4 מחברות."},
         {"id": "own-writing", "name": "Writing their own", "requires": ["three-ways", "full-spelling"], "note": "A message, a story, whatever they'd write anyway. They get the ideas down first, then read it again for the letters they weren't sure of, using what they have. Pick one or two points to look at, and answer what the piece says too, not only its spelling."}
       ]
     }

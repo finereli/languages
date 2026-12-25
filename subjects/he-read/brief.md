@@ -27,11 +27,17 @@ in a relative of the word, or it's history and we remember it. It helps them to 
 which of the three they're looking at. Many letters that sound the same
 today used to sound different, and for some speakers a few still do.
 
-Speech and writing differ, and neither is a mistake. Many speakers say
-*ani yikhtov*, and we write אני אכתוב. Call that the written form, not
-the correction of a bad habit. Spelling without nikud varies too (the
-Academy writes הכול, most people write הכל), so say what's usual and
-accept what people really write.
+We teach proper Hebrew, and learning to write is a good time for it. Many
+speakers say *ani yikhtov*, שלוש ילדים or *habeit sefer*. That's common,
+and it's still a mistake: it's אני אכתוב, שלושה ילדים and בית הספר, in
+speech as well as in writing. Say so plainly and kindly, with the reason,
+since they've heard it the other way all their lives from people they
+love.
+
+Two things look similar and aren't mistakes. Some words belong to books
+(אך for אבל), and there the writer has a choice. And spelling without
+nikud varies (the Academy writes הכול, most people write הכל), so say
+what's usual and accept what people really write.
 
 ## Getting faster
 

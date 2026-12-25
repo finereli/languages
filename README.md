@@ -303,8 +303,10 @@ those ten.
   It leads to roots and patterns, which speakers use without knowing it, and
   which let people read without vowels; then to choosing between letters
   that sound the same, often from the word's family (we hear כתב turn
-  into לכתוב, so it's כ and not ק); then to the ways written Hebrew
-  differs from speech (אני אכתוב, said *ani yikhtov*). The tutor talks in
+  into לכתוב, so it's כ and not ק); then to proper Hebrew
+  where many people's speech has drifted (אני אכתוב, not *ani yikhtov*;
+  שלושה ילדים), which the tutor calls mistakes, kindly: Eli wants the
+  course to teach correct Hebrew, however common the slip. The tutor talks in
   English, because explanations in Hebrew would be in the script they're
   learning. Handwriting is out, since a chat can't see it, and the brief
   says that speed comes from reading a little every day. Opus wrote the

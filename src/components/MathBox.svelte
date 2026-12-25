@@ -241,7 +241,13 @@
     if (e.target === tf || e.target === mf || e.button) return
     e.preventDefault()
     const from = e.shiftKey ? (d.anchor ?? { ...d.cur }) : null
-    const a = (e.target as HTMLElement).closest<HTMLElement>('[data-l]')
+    // A finger often lands beside a small number, not on it: anywhere on a
+    // fraction's top or bottom goes to the closest character in it.
+    const t = e.target as HTMLElement
+    const half = t.closest<HTMLElement>('.frac > span')
+    const near = half && !half.contains(t.closest('[data-l]')) ? [...half.querySelectorAll<HTMLElement>('[data-l]')] : []
+    const gap = (x: HTMLElement) => Math.abs((x.getBoundingClientRect().left + x.getBoundingClientRect().right) / 2 - e.clientX)
+    const a = near.length ? near.reduce((p, q) => (gap(q) < gap(p) ? q : p)) : t.closest<HTMLElement>('[data-l]')
     if (a) placeBy(a, e.clientX)
     else d.end()
     d.anchor = from
@@ -293,12 +299,9 @@
     act(() => d.toggle())
   }
   const keep = (e: Event) => e.preventDefault()
+  // The simple ones first: on a phone the row shows seven, and the rest are a
+  // swipe away. No arrows: a phone moves by tapping, a computer has its own.
   const KEYS: Array<[string, string, () => void]> = [
-    ['←', 'Left', () => d.left()],
-    ['→', 'Right', () => d.right()],
-    ['a/b', 'Fraction', () => d.fraction()],
-    ['x²', 'Power', () => d.box('sup')],
-    ['√', 'Square root', () => d.box('sqrt')],
     ['(', '(', () => d.type('(')],
     [')', ')', () => d.type(')')],
     ['×', 'Times', () => d.type('*')],
@@ -306,6 +309,9 @@
     ['−', 'Minus', () => d.type('-')],
     ['=', 'Equals', () => d.type('=')],
     ['π', 'Pi', () => d.symbol('pi')],
+    ['a/b', 'Fraction', () => d.fraction()],
+    ['x²', 'Power', () => d.box('sup')],
+    ['√', 'Square root', () => d.box('sqrt')],
   ]
   const onfocus = () => ((focused = true), show())
   // Moving between the two fields blurs one and focuses the other: only a

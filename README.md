@@ -350,9 +350,11 @@ those ten.
   character, so autocorrect and suggestions work and whatever they change
   comes back into the message; in math, the other has autocorrect off and
   every change in it becomes typing or backspaces. The first version had
-  no autocorrect at all, and Eli found text hard to write without it. A row of keys (← →, fraction, power,
-  root, brackets, × ÷ − =, π) shows while math is on, since a phone's
-  letter keyboard hides / and ^. On a computer the box moves and selects
+  no autocorrect at all, and Eli found text hard to write without it. A row of keys (brackets, × ÷ − =, π,
+  then fraction, power, root) shows while math is on, since a phone's
+  letter keyboard hides / and ^. The simple ones come first; it had ← →
+  too, until Eli pointed out that a phone has tapping and a computer has
+  its own arrows (December 2026). On a computer the box moves and selects
   like any other: in text the hidden field does it, with the computer's own
   keys, and ours follows its selection (so the field mustn't wrap: at 2px
   wide, Home went back one letter); in math we do it (`move`, `sel` in
@@ -693,7 +695,8 @@ those ten.
 - Math: a photo of working on paper, read by the tutor; a drill for
   recall (times tables past ten), spread over days; the fraction bar as
   a widget, if fractions need a picture to tap; jumps on the number line
-  (3 + 4 as two hops) and lines a learner draws on the graph.
+  (3 + 4 as two hops) and lines a learner draws on the graph; the tutor
+  choosing which keys the math row shows for a problem.
 - The tutor acting in the app, not only describing it: starting the next
   session, changing a setting, adding a course, as tools like
   `app_guide`, each confirmed by the learner.

@@ -37,12 +37,12 @@ something needs doing, tell them where to do it, in a line.
   then a word, after a number, a letter or a fraction, goes back to text,
   so after ∑ 2/3 they can just type " each". In math, / turns what they just
   typed (a number, a letter, or a group in brackets) into the top of a
-  fraction, ^ starts a power, and a space or → steps out of either; two
+  fraction, ^ starts a power, and a space steps out of either; two
   spaces in a row step out of math altogether;
   sqrt, pi, sin, cos, tan, log and some Greek letter names become their
   symbols, and <= becomes ≤. While math is on, a row of keys above the
-  box has ← →, a fraction, a power, a square root, brackets, × ÷ − =
-  and π. Tapping in the box moves the cursor there, inside a fraction
+  box has brackets, × ÷ − = and π, then a fraction, a power and a square
+  root (on a phone, swipe the row to reach those). Tapping in the box moves the cursor there, inside a fraction
   too. Backspace at the start of a fraction or power takes it away and
   keeps what was in it. Autocorrect works while they type text, and is
   off while they type math. On a

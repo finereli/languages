@@ -69,8 +69,8 @@ Nobody has measured it yet, and two things could break it. A review
 inside new material still has to make the learner retrieve the idea: building a
 sentence that needs it counts, reading it in the tutor's sentence
 doesn't. And the graphs a model drafts have mistakes nobody has
-reviewed. Mundo records every use of every idea (the evidence below), so
-it can check both: whether ideas reviewed only inside new material last
+reviewed. The tutor logs what each learner does with each idea (the
+record below) and every message is kept, so we can check both: whether ideas reviewed only inside new material last
 as long as ideas practised on their own, and how many new ideas a
 session carries before they stop settling. In December 2026 they stopped
 settling at ten in a day: a learner built ten grammar ideas for the first
@@ -151,16 +151,17 @@ those ten.
   brief changed little (the stance one answered "which comes first?"
   where the others set another puzzle), so the briefs were cut: spelling
   from 990 words to 330, grammar from 745 to 430, math lightly, since
-  it was already mostly stance and working. The language briefs are
-  next: they're the old apps' course designs, five thousand words for
-  Portuguese, and they wait until the new pace has had a few sessions,
-  so the two changes can be told apart. To test a prompt or brief change,
-  replay a real conversation: cut it at the turns that went wrong, build
+  it was already mostly stance and working. The Portuguese and Macedonian
+  briefs followed (from 5,000 and 2,900 words to about 600 each): they
+  were the old apps' lesson plans, lesson by lesson with word lists, and
+  they pushed the tutor to cover ground. What rests on what is in the
+  graph, and the plans are in the repo's history. To test a prompt or
+  brief change, replay a real conversation: cut it at the turns that went wrong, build
   the tutor's request with each version (`subjectPrompt`, `reminder`),
   and read the replies side by side (`scripts/replay/`).
 - Courses: everything Mundo teaches is a course (`worker/courses.ts`),
   either a language (`worker/languages.ts`) or a subject
-  (`worker/subjects.ts`). Each has its own conversation, map and evidence,
+  (`worker/subjects.ts`). Each has its own conversation, map and record,
   keyed by its code in the `lang` column everywhere. A learner can keep
   several in the menu at once (`users.active`, migration 0007); each is a
   drawer entry that opens `#/c/<code>`, with when they last wrote in it
@@ -179,30 +180,14 @@ those ten.
   on the latest message. A course can have a short name for the title bar
   (Portuguese).
 - Subjects: a learner who already half knows the answers (a native speaker
-  learning grammar) needs a different tutor and a different judge. The
+  learning grammar) needs a different tutor. The
   prompt is `subjectPrompt` in `worker/prompt.ts`: the same intent, but the
   move is to put a case in front of them that they can settle with what
   they know (their ear, their eye), ask them to notice, predict or explain,
   and give the idea its name only after they've found it. Each subject has
   a brief and a staged graph in `subjects/<code>/` (`brief.md`,
   `graph.json`): the stages with a teaching note on each concept, rendered
-  into the prompt as the map. The judge (`SUBJECT_JUDGE` in
-  `worker/graph.ts`) has no forms to find: Sonnet reads each message against
-  the concept list and files built, echo or wrong per concept, with a quote
-  and a fix. Every sentence a learner writes uses grammar, so it counts only
-  what they do on purpose, and it's told that a wrong "built" is worse than
-  a missing row. In a simulated session it was still a little generous
-  (credit for a vague remark); the Monday audit has a subject version too.
-  It was Haiku until the first math lesson (December 2026), where 5 of its
-  14 rows were wrong: a right 8 × 50 filed as wrong, slips under the wrong
-  concept, a tapped button taken as an answer. Now it's Sonnet, and it
-  skips messages the learner didn't write (a tapped choice, Done for
-  today and the app's other messages). Its calls keep thinking on: Sonnet
-  5.6 refuses a call that turns it off, and after the move to 5.6 every
-  subject went untracked for two days (December 2026), with nothing but a
-  log line to show it. So `judgeIdle` now reads whatever a failed run
-  missed, every 15 minutes, in conversations quiet that long, and emails
-  Eli once a morning while it still can't.
+  into the prompt as the map.
   A subject can have a voice (English spelling has a Canadian one,
   en-CA-LiamNeural, on the same Azure key): native speakers often can't
   hear stress or a weakened vowel in their own heads, so the tutor plays
@@ -241,10 +226,9 @@ those ten.
   learn words from reading).
 - Widgets: everything the tutor can put in a message that the app draws as
   more than text has one entry in `src/lib/widgets.ts`, read by both sides:
-  its marker, its instructions for the tutor, and how the judge reads the
-  learner's answer. The worker builds the prompt's WIDGETS section (and
-  the languages' BUTTONS FOR CHOICES) and the judge's and audit's notes
-  from it, and the app builds its parser from it. Each course lists the
+  its marker and its instructions for the tutor. The worker builds the
+  prompt's WIDGETS section (and the languages' BUTTONS FOR CHOICES) from
+  it, and the app builds its parser from it. Each course lists the
   widgets it uses (`widgets` in `worker/languages.ts`,
   `worker/subjects.ts`); a subject's `writing` keeps only its own
   conventions. The pattern for every widget: the tutor writes a marker,
@@ -285,8 +269,7 @@ those ten.
   a group, `rab|bit` a split, `^` before the stressed syllable), plus anything typed
   in the box; the learner's bubble draws it again, and the tutor writes
   `{{show: ...}}` itself to show a correction. The app never grades: the
-  tutor reads the answer like anything typed, and the judge and the audit
-  are told the notation (from the widget registry above). In tests the tutor used them
+  tutor reads the answer like anything typed. In tests the tutor used them
   unprompted (*rabbit* against *robot* to split) and handled a wrong pick
   well (one word off, one missing, a test to run, the sentence again).
   Brackets don't nest yet, and there's no mode for labelling every word.
@@ -361,10 +344,7 @@ those ten.
   `mathedit.ts`). Copying takes math along as `\(` `\)`. A draft or a message that failed to send
   comes back into the box from its LaTeX. A MathLive panel over the
   keyboard was tried first, and Eli found it clunky: he wanted the math in
-  the box itself, and one line, not several. The judge files an
-  arithmetic slip inside a right method as built for the idea and wrong
-  on the arithmetic, and doesn't count a right answer that could be a
-  guess.
+  the box itself, and one line, not several.
 - A problem in a card: `{{problem}}` and `{{/problem}}`, each on a line
   of its own, put the whole problem between them (the situation and the
   question) in a bordered card, so it stands out from the explanation and
@@ -406,30 +386,24 @@ those ten.
   are plain expressions (2x + 1, x^2 - 3, (x+1)(x-2), 1/x, sqrt(x), 2^x,
   3sin(x)), which a small parser turns into functions; the app never
   runs the tutor's text as code. Both are in the widget registry (`plot:
-  true`, which tells the app's parser to draw the learner's answer again
-  and the judge that it comes back as its own marker, not a `{{show}}`
-  line) and the math course's `widgets`. A contributor wrote the
+  true`, which tells the app's parser to draw the learner's answer again) and the math course's `widgets`. A contributor wrote the
   pictures (PR #1); the hover, the tap and the chips came after, in
   December 2026.
 - Languages: `worker/languages.ts` has everything that differs between
-  them: the map, the concept graph, the parallels, the learner line, the
-  examples in the tutor's and the judge's prompts, the voice, and Latin to
-  Cyrillic typing. Each language's own material is in `languages/<code>/`:
-  its brief, its concept graph (`concepts.ts`) and, for Macedonian,
-  Bulgarian and Russian, its notes on other languages (`cross-language.ts`).
-  Portuguese's and Macedonian's came from the course apps that Mundo
-  replaced (December 2026), which used to sit in this repo; Russian was
-  written for Mundo. Bulgarian isn't in yet: it has a graph but no brief,
-  and the brief is the tutor's map. `docs/course-writing-principles.md`
-  and `docs/concept-graph-design.md` came from the same apps' kit: how
-  those courses were written, and how their graphs were designed.
-- The language map in the prompt is sections 1 and 2 of the course
-  brief (`languages/pt/brief.md`, `languages/mk/brief.md`,
-  `languages/ru/brief.md`), imported as text
-  (wrangler `rules`). Editing a brief changes the tutor at the next deploy.
-  The Macedonian brief describes Macedonian against Bulgarian, since that
-  course was adapted from the Bulgarian one, so the prompt says the
-  learner is an English speaker and Bulgarian comes in only if they know it.
+  them: the map, the learner line, the examples in the tutor's prompt,
+  the voice, and Latin to Cyrillic typing. Each language's own material is
+  in `languages/<code>/`: its brief (`brief.md`, stance only) and its
+  graph (`concepts.ts`), which together are the map in the prompt. The
+  brief is imported as text (wrangler `rules`), and editing either one
+  changes the tutor at the next deploy. The graphs for Portuguese and
+  Macedonian came from the course apps that Mundo replaced (December
+  2026); Russian was written for Mundo. The notes comparing them with
+  other languages (`cross-language.ts`) are there too, but the tutor
+  doesn't get them: it knows the languages, and finds out in the
+  conversation which ones the learner knows. Bulgarian isn't in yet: it
+  has a graph but no brief. `docs/course-writing-principles.md` and
+  `docs/concept-graph-design.md` came from the same apps' kit: how those
+  courses were written, and how their graphs were designed.
 - Macedonian is typed in Latin letters that turn into Cyrillic as you go
   (`src/lib/translit.ts`, ported from the course kit's `check.ts`, with
   the course's spec: gj for ѓ, kj for ќ, dzh for џ). In a chat the learner
@@ -441,7 +415,7 @@ those ten.
   a space is a plain slash. Each course keeps its own unsent message
   (`mundo.draft.<code>` in localStorage). The tutor tells them about the button the
   first time they type Macedonian, and reads Latin letters as the Cyrillic
-  they stand for, and so does the judge.
+  they stand for.
 - Russian (`ru`, December 2026) is the first language written for Mundo
   rather than carried over from a course app, and the first one Eli can
   judge as a native speaker, for two English speakers starting from
@@ -457,8 +431,7 @@ those ten.
   time from sentences the learner wants, the past early since it's one
   ending for every verb, then aspect, then motion. The tutor asks the
   learner's gender the first time a form needs it (я был, я была), and
-  doesn't guess from a name. The prompt's line about ignoring a map's app
-  mechanics is only for the old apps' briefs (`appMap`). Russian typing
+  doesn't guess from a name.  Russian typing
   is phonetic, the way English speakers spell Russian: zh, kh, c for ц,
   ch, sh, shch, ya, yu, yo, ' for ь and '' for ъ. Some of it depends on
   the letter before (a pattern's context in `src/lib/translit.ts`): y is
@@ -477,8 +450,7 @@ those ten.
   he couldn't hear: Azure's Svetlana lifts only a little at the end. We
   tried drawing a stronger rise with a pitch contour and dropped it, since
   the plain voice sounded fine to him, so the tutor now describes what's
-  in the clip and says it's subtle. The tracker also reads a tutor's words
-  without their stress marks now: it had cut ко́фе into ко and фе.
+  in the clip and says it's subtle.
 - The topic lives in the conversation, not in Settings: at the start the
   tutor asks what the learner wants to talk about (the café, the grocery
   store, reading signs, or a story) and offers it again whenever they ask,
@@ -518,7 +490,7 @@ those ten.
   the conversation, tangents and questions included, not a ledger of what
   was learned: Eli learns by asking why, and the tutor should be able to
   say "remember when you asked...". The record of what the learner knows
-  is the familiarity layer below, since every roll-up wears a ledger down.
+  is below, since every roll-up wears a ledger down.
   Every new summary moves the start of the whole messages, so they're all
   written to the prompt cache again (about $0.11 at full size). The cache
   lasts an hour, so the 15-minute cron compresses a conversation once it
@@ -528,63 +500,45 @@ those ten.
   block of its own in the request, so the older ones still come from the
   cache when one is added. Every reply logs a `usage` line to Workers
   Logs: `in`, how much of it was `cached` and `written`, `out` and `cost`.
-- Familiarity on the concept graph (`worker/graph.ts`, migration 0005).
-  The plan is the course's graph (for Portuguese, plus Mundo's overlay,
-  `graph/overlay.json`), plus words Haiku adds as learners meet them
-  (`graph_nodes`, shared by everyone). After each reply the judge reads
-  the learner's new messages: the form index (`worker/forms.ts`) finds the
-  cells (a word crossed with the grammar that makes the form: comer ×
-  past-er-ir for *comi*), and Haiku says for each whether they built it,
-  echoed the tutor or got it wrong, which grammar the message shows on its
-  own, and what words the graph lacks. Typos and missing accents count
-  as built (the knowledge is there), and so does a "wrong" whose fix is
-  the same word: Haiku files mistakes loosely, so the code checks it. An
-  accent that makes another word (*dá* for *da*, *e* for *é*) stays wrong.
-  A word matched only without its accents is a guess, not a match: the
-  judge is told the graph's spelling and that it may be another word, and
-  new words are added by their exact spelling, so *da* isn't taken for
-  *dá*. That bit when *da* (from the) was filed as *dá* (gives) and never
-  added. The contractions (*do, no, ao* and the rest) are in the overlay.
-  Eli wants accents written: the tutor mentions a missing one in passing,
-  and `<map>` lists the recent slips. Each judgement is a row in
-  `evidence`, and levels are worked out when read, so the rules can change
-  without losing data. How well they hold each idea comes from the model
-  spaced repetition uses (`worker/memory.ts`): a stability in days, a
-  day after the first build, multiplied by up to three by each right use
-  on a later day (more the closer they were to forgetting), halved by a
-  mistake, and the chance they'd recall it now, which falls as the days
-  pass. From that: built, solid (it holds three weeks), fading (it held a
-  week or more and has probably gone), shaky (one of the last three uses
-  was wrong). An idea opens the ideas that need it once it holds two days,
-  in practice once it's built on two separate days, and it's due when the
-  chance they'd recall it drops below 85%. Until December 2026 one right
-  use opened the next ideas, and a learner built ten in a day that didn't
-  settle (Why it should work, above). `GET /api/graph` judges anything pending and returns the
-  learner's map. After each message the tutor gets `<map>` (`mapBlock`):
-  what's next on the map, what's due (least held first, so after a gap
-  the newest ideas come first), a note to hold back new ideas when four or
-  more are built only once, what's shaky (with the fixes), what's fading,
-  what they say they know but haven't shown, and notes on what's around
-  for other languages they know, with how each relates (shared, divergent,
-  false friend, absent), since we can't tell how well they know them:
-  Brazilian Portuguese for Portuguese (`graph/parallels.json`, in the
-  course apps' cross-language shape), and Russian, Hebrew and Bulgarian
-  for Macedonian (the course's own `cross-language.ts`). The prompt calls it a machine's hint and tells
-  the tutor to trust the conversation over it, and sets the pace as an
-  intent (`PACE` in `worker/prompt.ts`): a sitting is mostly old ideas in
-  new combinations, two or three new ones at most, built out of what's due. The judge records claims
-  ("I know the past tense", level claimed) and languages. Once they've
-  reached 80% of the trackable grammar (sounds, stress and cognates can't
-  be seen in typing), `<map>` says the map ends there for now, and Eli
-  gets one email per learner (`worker/notify.ts`, pwa kit notify/;
-  `ALERT_TO` secret) so he can extend the graph. Every Monday Opus
-  rereads a sample of each learner's week with Haiku's verdicts
-  (`worker/audit.ts`, table `audits`), corrects the evidence it disagrees
-  with, and emails Eli only when agreement drops below 85%. Eli doesn't
-  review the tables by hand. Extending the grammar is
-  Opus's job, by hand into the overlay and reviewed: in a test it placed
-  new grammar better than Sonnet and knew Portugal's forms, while Haiku
-  dropped *ter de*. Words are Haiku's: it got every form right.
+- The map and the record (`worker/record.ts`, migration 0009). The tutor
+  gets the whole graph of its course, with what each idea rests on, and
+  the whole record of the learner: what they've met, when, and how it
+  went. It runs both with tools: `log_ideas` writes an entry
+  (an idea, whether they met it, had it explained, used it or missed it,
+  and a note), `change_map` changes this learner's copy of the map
+  (`map_changes`, kept on top of the course's graph, so improving the
+  graph still reaches everyone), and `idea_history` reads everything
+  logged for one idea. The code counts, since models count badly ("used 14
+  times on 3 days, never explained, last yesterday"), and stops there: it
+  doesn't say what's due, what's shaky or what comes next.
+  Until December 2026 it did all that behind the scenes. A judge read
+  every message, a model of memory worked out how well they held each
+  idea, and the tutor got the conclusions. In one Portuguese lesson those
+  said *-ar* verbs were going well (14 right, 2 wrong), on the day the
+  learner told the tutor they had no grasp of how verbs change. They'd
+  used *falo* and *falas* for days, and nobody had shown them *falar* or
+  said there was a system. The judge could only see right and wrong. The
+  tutor knows what it has explained, so it keeps the record, and that's
+  why "explained" and "used" are separate. The graph had the same hole:
+  no idea in it said that a verb has a name and an ending, and it put the
+  infinitive after the *-ar* forms (`verb-families` fixed both, in
+  Portuguese and Russian).
+  Why keep a graph, if the tutor runs it: writing a curriculum and
+  teaching are different jobs. We can spend hours on a graph and test it,
+  and the tutor has seconds per reply, so the graph is where we steer.
+  What counts as an idea differs from course to course, and the
+  graph shows it by example, so the prompt doesn't define it. Words
+  aren't on the map: the tutor knows them and picks them from the topic.
+  The record costs little to read: everything up to yesterday goes in the
+  cached part of the prompt, and only today's entries go after the
+  learner's message. The tutor logs after its reply, so nobody waits, and
+  a reply that fails logs nothing (`Notebook`). Every morning
+  `checkRecords` emails Eli if a conversation with fifteen messages or
+  more left nothing in the record. `GET /api/record` returns it as the
+  tutor reads it. The entries before 26 December 2026 came from Sonnet
+  reading the old conversations a day at a time
+  (`scripts/replay/record.mts`); Haiku's were thin, and missed the verbs.
+  The judge's old `evidence` rows are still in the database.
 - Sessions: a pause of 30 minutes draws a dated separator, and the tutor
   gets `<session minutes=...>` after the latest message. For that count a
   session lasts until it's closed (Done for today or `{{end}}`) or until
@@ -657,8 +611,7 @@ those ten.
   Settings), like Slow Reader. The tutor is Sonnet: the prompt is written
   for it, and the model choice in Settings was dropped. It's Sonnet 5.6 at
   its default effort, medium (5.5's default was high). Haiku does the
-  cheap background work (summaries, words, the languages' judge), Sonnet
-  judges the subjects, and Opus does the weekly audit.
+  cheap background work (summaries, the word list, reminders).
 - `POST /api/prompt` returns the request the tutor would get, without
   sending it.
 - A blank screen on a learner's phone is invisible from here, so the
@@ -716,25 +669,12 @@ those ten.
   each word and sound against the sentence they meant; and an unscripted
   one, a conversation with a model that hears audio itself, not a
   transcript, and can say which sound was off.
-- Fractional credit. Today a use of an idea counts in full, and the
-  ideas under it count only when the judge names them. Math Academy
-  credits each idea underneath by how much a problem exercises it, and
-  the judge could say the same: solving \(3x + 2 = 11\) uses inverse
-  operations fully and the order of operations only a little. For a
-  language the judge's yes or no is probably enough; math and physics
-  have more range.
-- The graph as scaffolding. We draw a graph because a strong model drafts
-  it once and a cheaper chat model applies it every turn, much as labs
-  train small models on a larger one's output. As the tutor's own model
-  gets better, its judgement of what a learner holds and what comes next
-  may beat both the graph and the numbers in `worker/memory.ts` (the
-  bitter lesson), and the graph would shrink to a record of the evidence.
-  Keep the evidence either way: it's what tells us whether it worked.
-- A smarter judge. Haiku's verdicts on single words vary from run to run
-  (one run passed *dá* for *da*, another caught it). The judge's calls are
-  few tokens, so Sonnet may be worth it, or a model built for
-  classification and decisions from OpenRouter's list. Try them on the
-  learners' real messages against the Monday audit's corrections.
+- What the tutor makes of the record. Read it against the conversations
+  after a few weeks of lessons: does the tutor log what matters, does it
+  change the maps, and do the changes it makes for one learner belong in
+  the course's graph? As models get better they may need less of the
+  graph (the bitter lesson). Keep the record either way: it tells us
+  whether the method works.
 - One tutor, one memory, through Pyramid. Today each course is its own
   conversation and its tutor knows nothing of the others: in December
   2026 the Portuguese tutor didn't know Eli was learning Macedonian when he
@@ -753,7 +693,7 @@ those ten.
   only two (pronoun-drop, pronoun-subject) though they share dozens of
   ideas: the verb says who, gender, clitics, "the" as a word or an ending.
   Opus writes a language-neutral layer of ideas from the briefs, each
-  course's concepts point up to it, and familiarity on an idea in one
+  course's concepts point up to it, and an idea they've used in one
   language becomes a hint in another ("they built pronoun drop in
   Macedonian: does it ring a bell?"). It's the likely reason each new
   language comes easier, which Eli keeps noticing: the ideas are paid for
@@ -763,11 +703,6 @@ those ten.
   as they connect.
 - Bulgarian, once it has a brief (sections 1 and 2 are the tutor's map).
   The Bulgarian course would be the source, as Macedonian's is.
-- More comparison languages for Portuguese: Russian for Eli (the unstressed vowels
-  reduce in a similar way) and Spanish for sound, which our learners have a
-  feel for. We don't know how well a learner knows their other languages,
-  so a parallel should be offered as a question ("does this ring a bell
-  from Russian?") until their answers show it helps.
 
 ## Commands
 
@@ -782,14 +717,6 @@ those ten.
 - `bash scripts/icons.sh <name>...` (pwa kit icons/) writes the Material
   Symbols the kit banners use to `src/lib/icons.ts`; move it to
   `shared/lib/icons.ts`, where `shared/ui/Icon.svelte` looks.
-- The graph experiments (`scripts/graph/`, `graph/overlay.json`): `node
-  --experimental-strip-types scripts/graph/index.mts > index.json` writes
-  the form index (`worker/forms.ts`: every form in the course graph plus
-  Mundo's overlay, mapped to its word × grammar cells); `tag.py` tags the
-  learners' messages with cells and lists what the graph misses;
-  `extend.py` has a model write new nodes and checks them (ids, keys,
-  hunspell pt_PT). Both need `pip install wordfreq`; extend.py needs
-  `OPENROUTER_API_TOKEN`.
 - Local cron: `npx wrangler dev --test-scheduled`, then
   `curl "localhost:8787/cdn-cgi/handler/scheduled?cron=*/15+*+*+*+*"`.
 

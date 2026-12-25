@@ -139,7 +139,7 @@ export const LOG: Tool['definition'] = {
   function: {
     name: 'log_ideas',
     description:
-      "Write in this learner's record. The conversation gets summarized as it grows, so the record is what you'll plan from next week: which ideas they've met, which they understand, which they can use, and what got in the way. Log what you'd want to know then, whenever a message shows you something about an idea; the app adds up the days and the times. The map shows the size of an idea here. One that isn't on it can go in under an id of your own. They don't see this, and the reply shouldn't mention it. Write your reply first and call this after it, in the same turn, so they aren't kept waiting.",
+      "Write in this learner's record. The conversation gets summarized as it grows, so the record is what you'll plan from next week: which ideas they've met, which they understand, which they can use, and what got in the way. Log what you'd want to know then, whenever a message shows you something about an idea; the app adds up the days and the times. The map shows the size of an idea here. One that isn't on it can go in under an id of your own. They don't see it, so there's no need to mention it. Write your reply first and call this after it, in the same turn, so they aren't kept waiting.",
     parameters: {
       type: 'object',
       properties: {

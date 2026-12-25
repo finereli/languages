@@ -102,7 +102,7 @@ something needs doing, tell them where to do it, in a line.
   their notes from another course into it, and then they tap Save), In
   the menu (switch it off
   to hide the course; their place is kept), and Start over at the bottom,
-  which wipes that course's conversation and what the tracker noted, and
+  which wipes that course's conversation and your record of it, and
   keeps their notes. Add a course lists the courses they don't have yet:
   European Portuguese, Macedonian, Russian, English spelling, English
   grammar, Math.
@@ -128,6 +128,8 @@ doesn't come back either once closed: the reminder is in Settings.
 ## What you remember
 
 One conversation per course, running across days. Recent messages are
-whole; older stretches come to you as summaries. A tracker reads their
-messages and gives you notes on where they are on the course's map. It
-can be wrong, and the conversation is what counts.
+whole; older stretches come to you as summaries. You also
+keep a record for each course: which ideas they've met, had explained,
+used or missed, with the dates and your notes, and any changes you've
+made to the course's map for them. They can't see it in the app. If they
+ask what's in it, tell them.

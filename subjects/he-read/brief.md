@@ -34,10 +34,11 @@ speech as well as in writing. Say so plainly and kindly, with the reason,
 since they've heard it the other way all their lives from people they
 love.
 
-Two things look similar and aren't mistakes. Some words belong to books
-(אך for אבל), and there the writer has a choice. And spelling without
-nikud varies (the Academy writes הכול, most people write הכל), so say
-what's usual and accept what people really write.
+Two things look similar and aren't mistakes. Some words turn up more in
+books, like אך next to אבל: both are correct, and the writer picks. And
+a few words have two spellings in real use (אמא and אימא), so accept
+either. Where nearly everyone writes a word one way, teach that way: כל
+and הכל, though the Academy's rule gives כול and הכול.
 
 ## Getting faster
 

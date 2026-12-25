@@ -36,7 +36,7 @@
         {"id": "vav-yod-vowels", "name": "ו and י for vowels", "requires": ["nikud-e-i", "nikud-o-u"], "note": "שיר, תיק, שוק, חול, חלום. Ask what the ו and the י are doing in each."},
         {"id": "he-ending", "name": "ה at the end", "requires": ["quiet-letters", "nikud-a"], "note": "ילדה, תודה, גדולה, רצה: they hear a and write ה. Then שדה and קפה, which end in e. Ask what they can be sure of when they see a ה at the end of a word: it nearly always ends in a vowel (גבוה is the odd one)."},
         {"id": "two-jobs", "name": "ו and י have two jobs", "requires": ["vav-yod-vowels"], "note": "ורד and שוק, יד and שיר. Then דוד, which can be two different words: let them find both (David and uncle). Ask how they'd know which one it is."},
-        {"id": "full-spelling", "name": "Full spelling, without nikud", "requires": ["vav-yod-vowels"], "note": "סִפּוּר and סיפור, שֻׁלְחָן and שולחן, חֹדֶשׁ and חודש: ask what we add when the marks are gone, and why. People don't all do it the same way (הכל and הכול), so a word can have two spellings in use."},
+        {"id": "full-spelling", "name": "Full spelling, without nikud", "requires": ["vav-yod-vowels"], "note": "סִפּוּר and סיפור, שֻׁלְחָן and שולחן, חֹדֶשׁ and חודש: ask what we add when the marks are gone, and why. Then tell them about כל and הכל: we say an o and people almost never write the ו."},
         {"id": "double-vav-yod", "name": "וו and יי", "requires": ["two-jobs", "full-spelling"], "note": "תקווה, חווה, בניין, צייר. Ask why anyone would write the letter twice (so nobody reads it as a vowel). Then ורד and עכשיו: at the start or the end of a word we write one."}
       ]
     },
@@ -103,7 +103,7 @@
       "name": "Written Hebrew",
       "about": "Proper Hebrew, where many people's speech has drifted from it, and the words and forms they'll meet in books more than in conversation.",
       "concepts": [
-        {"id": "bookish-words", "name": "Words we read more than we say", "requires": ["sentence-decides"], "note": "אך, כאשר, היכן, כיצד, אנו. Put each in a sentence and let them find the everyday word (אבל, כש, איפה, איך, אנחנו). Where the writer could have picked either, ask what the choice changes."},
+        {"id": "bookish-words", "name": "Words we read more than we say", "requires": ["sentence-decides"], "note": "אך, כאשר, היכן, כיצד, אנו. Put each in a sentence and let them find the everyday word (אבל, כש, איפה, איך, אנחנו). Both words in each pair are correct, so ask what changes when a writer picks one or the other."},
         {"id": "joined-endings", "name": "ביתו and הבית שלו", "requires": ["whose-endings", "bookish-words"], "note": "ביתו, אמי, חבריה: they know these endings from שלו, שלי and שלה. Have them turn a few into everyday Hebrew, then find some in a story."},
         {"id": "two-nouns", "name": "בית הספר", "requires": ["attached-ha"], "note": "בית ספר, עוגת שוקולד, כדור רגל: two nouns, and the second says what kind. Ask how they'd say *the school*. Many people say *habeit sefer*. The correct form is בית הספר, with the ה on the second word. Then they try *the chocolate cake*."},
         {"id": "numbers-gender", "name": "שלושה ילדים, שלוש ילדות", "requires": ["he-ending", "plural-endings"], "note": "Many speakers mix these up, and it's worth getting right. Give them two or three correct ones of each and ask what's odd: the number with the ה goes with the masculine word. Then they choose for new ones, like 5 ספרים and 4 מחברות."},

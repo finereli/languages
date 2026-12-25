@@ -524,8 +524,8 @@ those ten.
   infinitive after the *-ar* forms (`verb-families` fixed both, in
   Portuguese and Russian).
   Examples first, then the idea, then new examples (Eli, December 2026).
-  A map needs both the examples and the ideas behind them, and says which
-  examples lead to which idea. That lesson was missing the idea, not the
+  We put both on a map, the examples and the ideas behind them, and link
+  them. That lesson was missing the idea, not the
   order: the learner had plenty of examples and nobody said what they had
   in common. So a node that sums up others rests on them
   (`verb-families`), and some ideas have a note: the examples to meet
@@ -533,10 +533,11 @@ those ten.
   such notes from the start; the languages' are the `note` in
   `concepts.ts`, only where the tutor wouldn't think of it, since the map
   is in every prompt. Reading the maps this way turned up the same hole
-  in every course: Russian taught three cases and never said that a
-  noun's ending shows its job (`case-endings`), and math never said that
-  every operation has one that undoes it (`undoing`). When you write a
-  graph, look for examples that no idea sums up. When a learner asks how
+  in every course: the Russian map had three cases and
+  nothing about what a case is (`case-endings`), and the math one never
+  said that every operation has one that undoes it (`undoing`). What we've
+  learned about building courses is in `docs/building-a-course.md`: read
+  it before you start one or change a map, and add to it. When a learner asks how
   something works, they've had enough examples, and what can't be worked
   out (why *você* can sound cold) is just told.
   Why keep a graph, if the tutor runs it: writing a curriculum and

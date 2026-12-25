@@ -2,35 +2,35 @@
   "stages": [
     {
       "name": "Sounds and syllables",
-      "about": "What the ear already knows about a word, put into names. Everything after this rests on hearing syllables and telling short vowels from long ones.",
+      "about": "Names for what they can already hear in a word. For everything after this they need to hear syllables and tell short vowels from long ones.",
       "concepts": [
         { "id": "syllable", "name": "Syllables", "requires": [], "note": "Have them say a few words and count the beats: cat, rabbit, elephant, their own name. Then ask what every beat has in it (a vowel sound), and give the beats their name, syllables, and use it from then on." },
         { "id": "vowels-consonants", "name": "Vowels and consonants", "requires": ["syllable"], "note": "From the syllables: the letters at the middle of each syllable are vowels. Ask about y in gym, my and yes, where it does both jobs." },
-        { "id": "short-long-vowels", "name": "Short and long vowels", "requires": ["vowels-consonants"], "note": "cap and cape, kit and kite, hop and hope said out loud. Ask what the long vowel sounds like (it says its own name)." },
-        { "id": "closed-syllable", "name": "Closed syllables", "requires": ["short-long-vowels"], "note": "cat, sit, hop: a consonant closes the syllable and the vowel stays short. Ask them to predict how a made-up word like 'blim' sounds." },
-        { "id": "open-syllable", "name": "Open syllables", "requires": ["closed-syllable"], "note": "go, me, hi, and the first syllable of ro-bot and mu-sic: nothing closes the syllable, and the vowel says its name. Have them compare ro-bot with rab-bit." },
-        { "id": "dividing-syllables", "name": "Where words split into syllables", "requires": ["open-syllable"], "note": "Two consonants between vowels usually split (rab-bit, nap-kin); one consonant can go either way (ro-bot, cab-in), and the ear decides. Have them split words they know and say which way sounds right." },
+        { "id": "short-long-vowels", "name": "Short and long vowels", "requires": ["vowels-consonants"], "note": "cap and cape, kit and kite, hop and hope said out loud. Ask what the long vowel sounds like (its own name)." },
+        { "id": "closed-syllable", "name": "Closed syllables", "requires": ["short-long-vowels"], "note": "cat, sit, hop: there's a consonant at the end of the syllable, and the vowel is short. Ask them to predict how a made-up word like 'blim' sounds." },
+        { "id": "open-syllable", "name": "Open syllables", "requires": ["closed-syllable"], "note": "go, me, hi, and the first syllable of ro-bot and mu-sic: there's no consonant at the end of the syllable, and the vowel sounds like its name. Have them compare ro-bot with rab-bit." },
+        { "id": "dividing-syllables", "name": "Where words split into syllables", "requires": ["open-syllable"], "note": "Two consonants between vowels usually split (rab-bit, nap-kin); one consonant can go either way (ro-bot, cab-in), and you decide by ear. Have them split words they know and say which way sounds right." },
         { "id": "stress", "name": "Stress", "requires": ["dividing-syllables"], "note": "Play a record and to record, and ask which syllable gets the emphasis in each. Many native speakers have never noticed it, so let them hear it rather than imagine it. Give it its name, stress, and the stressed syllable, and use those from then on. Then more pairs (an attribute, to attribute; a present, to present; an object, to object) and the pattern in them." },
-        { "id": "schwa", "name": "The schwa (the uh sound)", "requires": ["stress"], "note": "Unstressed vowels fade to a quiet uh: the a in about, the o in lemon, the e in taken. Ask why that makes some words hard to spell (you can't hear which vowel it is)." }
+        { "id": "schwa", "name": "The schwa (the uh sound)", "requires": ["stress"], "note": "We say most unstressed vowels as a quiet uh: the a in about, the o in lemon, the e in taken. Ask why some words are hard to spell because of it (you can't hear which vowel it is)." }
       ]
     },
     {
       "name": "The silent e and its jobs",
-      "about": "The commonest silent letter, which turns out to be doing work.",
+      "about": "The commonest silent letter, and the reasons we write it.",
       "concepts": [
         { "id": "magic-e", "name": "Silent e makes the vowel long", "requires": ["short-long-vowels"], "note": "hop and hope, cut and cute, at and ate. Have them predict what happens to 'win' and 'not' with an e." },
-        { "id": "e-other-jobs", "name": "The silent e's other jobs", "requires": ["magic-e"], "note": "Words where the e doesn't make the vowel long: have, give, dance, little, house. Ask what it's doing in each: English words don't end in v, it keeps c soft, every syllable needs a vowel (lit-tle), it stops a word looking like a plural." }
+        { "id": "e-other-jobs", "name": "The silent e's other jobs", "requires": ["magic-e"], "note": "Words with a silent e and no long vowel: have, give, dance, little, house. Ask why we write it in each: we don't end English words in v, we need it for the soft c, every syllable has a vowel (lit-tle), and without it house would look like a plural." }
       ]
     },
     {
       "name": "One sound, several spellings",
       "about": "Where English has two or three spellings for one sound, the choice usually depends on where the sound is in the word.",
       "concepts": [
-        { "id": "soft-c-g", "name": "Soft c and g", "requires": ["vowels-consonants"], "note": "cat, cot, cut against city, cent, cycle: c says s before e, i and y. Then g: gem, giant, gym, though some common words break it (get, give, girl). Have them predict cell and cage." },
+        { "id": "soft-c-g", "name": "Soft c and g", "requires": ["vowels-consonants"], "note": "cat, cot, cut against city, cent, cycle: c sounds like s before e, i and y. Then g: gem, giant, gym, with some common exceptions (get, give, girl). Have them predict cell and cage." },
         { "id": "ck-k", "name": "ck or k", "requires": ["closed-syllable"], "note": "back, sick, duck against bank, milk, bake, week. Ask what comes just before the ck every time (one short vowel)." },
         { "id": "tch-dge", "name": "tch and dge", "requires": ["ck-k"], "note": "catch, fetch, badge, bridge against coach, bench, cage, huge. They can predict it from ck: after a single short vowel, the longer spelling." },
-        { "id": "floss-rule", "name": "Doubled f, l, s and z", "requires": ["closed-syllable"], "note": "off, bell, miss, buzz: a short word with a short vowel ending in f, l, s or z doubles it. Have them find the exceptions they know (bus, if, gas, yes)." },
-        { "id": "word-endings", "name": "Letters English words don't end in", "requires": ["e-other-jobs"], "note": "Why day, boy, blue, have, judge? English words rarely end in i, u, v or j. Have them work out what each ending is avoiding, and find exceptions (taxi, menu, ski: mostly borrowed words)." },
+        { "id": "floss-rule", "name": "Doubled f, l, s and z", "requires": ["closed-syllable"], "note": "off, bell, miss, buzz: in a short word with a short vowel, we double a final f, l, s or z. Have them find the exceptions they know (bus, if, gas, yes)." },
+        { "id": "word-endings", "name": "Letters English words don't end in", "requires": ["e-other-jobs"], "note": "Why day, boy, blue, have, judge? We rarely end an English word in i, u, v or j. Have them work out what we're avoiding with each ending, and find exceptions (taxi, menu, ski: mostly borrowed words)." },
         { "id": "vowel-teams", "name": "Vowel pairs and where they go", "requires": ["word-endings"], "note": "rain and day, boil and boy, out and cow: ai, oi and ou in the middle, ay, oy and ow at the end. They can predict it from the word-endings idea." }
       ]
     },
@@ -38,37 +38,37 @@
       "name": "Adding endings",
       "about": "The rules for joining a suffix to a word, each with a reason the learner can find.",
       "concepts": [
-        { "id": "suffix-vowel-consonant", "name": "Vowel suffixes and consonant suffixes", "requires": ["vowels-consonants"], "note": "Sort -ing, -ed, -er, -able, -ful, -ness, -ly, -ment by their first letter. This split decides most of the rules that follow, so have them find it rather than being told." },
-        { "id": "drop-e", "name": "Dropping the silent e", "requires": ["magic-e", "suffix-vowel-consonant"], "note": "hope + ing = hoping, but hope + ful = hopeful. Ask why the e can go before a vowel suffix (the suffix's vowel does its job). Then the exception they can predict from soft c: noticeable, courageous." },
-        { "id": "doubling", "name": "Doubling the last letter", "requires": ["closed-syllable", "suffix-vowel-consonant"], "note": "hop + ing = hopping, hope + ing = hoping. Ask what the second p is there for (it keeps the syllable closed, so the vowel stays short). Then predict: jump, sit, rain, box (x never doubles)." },
-        { "id": "doubling-stress", "name": "Doubling in longer words", "requires": ["doubling", "stress"], "note": "beginning but opening, forgotten but visited, preferred but preference. Have them say each and find what decides it (the stress on the last syllable before the suffix)." },
-        { "id": "y-to-i", "name": "Changing y to i", "requires": ["suffix-vowel-consonant"], "note": "carry, carried, carrying; happy, happiness; play, played. Have them find the two cases where the y stays (before -ing, which would make ii, and after a vowel)." },
-        { "id": "plurals", "name": "Plurals", "requires": ["syllable"], "note": "cats, but boxes, wishes, churches: have them count the syllables and hear the extra one that asks for -es. Then leaf and leaves, baby and babies, potato and potatoes against piano and pianos." },
+        { "id": "suffix-vowel-consonant", "name": "Vowel suffixes and consonant suffixes", "requires": ["vowels-consonants"], "note": "Sort -ing, -ed, -er, -able, -ful, -ness, -ly, -ment by their first letter. They'll need this split for most of the rules that follow, so have them find it rather than being told." },
+        { "id": "drop-e", "name": "Dropping the silent e", "requires": ["magic-e", "suffix-vowel-consonant"], "note": "hope + ing = hoping, but hope + ful = hopeful. Ask why we can drop the e before a vowel suffix (there's still a vowel after the consonant). Then the exception they can predict from soft c: noticeable, courageous." },
+        { "id": "doubling", "name": "Doubling the last letter", "requires": ["closed-syllable", "suffix-vowel-consonant"], "note": "hop + ing = hopping, hope + ing = hoping. Ask why we write the second p (with it, the syllable is closed and we read the vowel as short). Then predict: jump, sit, rain, box (we never double x)." },
+        { "id": "doubling-stress", "name": "Doubling in longer words", "requires": ["doubling", "stress"], "note": "beginning but opening, forgotten but visited, preferred but preference. Have them say each and find how we know when to double (when the last syllable before the suffix is stressed)." },
+        { "id": "y-to-i", "name": "Changing y to i", "requires": ["suffix-vowel-consonant"], "note": "carry, carried, carrying; happy, happiness; play, played. Have them find the two cases where we keep the y (before -ing, where we'd get ii, and after a vowel)." },
+        { "id": "plurals", "name": "Plurals", "requires": ["syllable"], "note": "cats, but boxes, wishes, churches: have them count the syllables and hear the extra one, which is where we write -es. Then leaf and leaves, baby and babies, potato and potatoes against piano and pianos." },
         { "id": "ed-sounds", "name": "The three sounds of -ed", "requires": ["suffix-vowel-consonant"], "note": "jumped, played, wanted: three different sounds at the end, one spelling. Ask why English doesn't write 'jumpt'. The answer (it's the same part every time) is the next stage's big idea." }
       ]
     },
     {
       "name": "Parts with meaning",
-      "about": "Words are built from parts, and English spells the parts the same way even when they sound different. This is the stage where spelling starts making sense.",
+      "about": "Words are built from parts, and we spell the parts the same way even when we say them differently. This is the stage where spelling starts making sense.",
       "concepts": [
         { "id": "morpheme", "name": "Word parts (morphemes)", "requires": ["ed-sounds"], "note": "un-help-ful, re-play-ed: split words into the smallest parts that mean something. Have them build new words from the parts of old ones." },
-        { "id": "prefixes", "name": "Prefixes", "requires": ["morpheme"], "note": "un-, re-, pre-, dis-, mis-. Then the puzzle: why misspell has two s's and unnecessary two n's. They can work out that a prefix never changes the word it joins." },
-        { "id": "suffix-word-class", "name": "Suffixes that change a word's job", "requires": ["morpheme"], "note": "kind, kindness, kindly; enjoy, enjoyment, enjoyable. Have them sort the suffixes by what kind of word they make (a thing, a describing word, a way of doing)." },
+        { "id": "prefixes", "name": "Prefixes", "requires": ["morpheme"], "note": "un-, re-, pre-, dis-, mis-. Then the puzzle: why misspell has two s's and unnecessary two n's. They can work out that we never change the word when we add a prefix." },
+        { "id": "suffix-word-class", "name": "Suffixes that change a word's job", "requires": ["morpheme"], "note": "kind, kindness, kindly; enjoy, enjoyment, enjoyable. Have them sort the suffixes by what kind of word they get (a thing, a describing word, a way of doing)." },
         { "id": "able-ible", "name": "-able or -ible", "requires": ["suffix-word-class"], "note": "readable, washable, but visible, possible. Have them try removing the suffix: what's left is usually a whole word before -able and not before -ible." },
-        { "id": "meaning-spelling", "name": "Spelling keeps families together", "requires": ["morpheme", "schwa"], "note": "sign and signal, bomb and bombard, muscle and muscular: the silent letter is heard in a relative. Then the schwa: find a relative where the vowel is stressed (definite and finite, grammar and grammatical, competition and compete)." },
+        { "id": "meaning-spelling", "name": "Spelling keeps families together", "requires": ["morpheme", "schwa"], "note": "sign and signal, bomb and bombard, muscle and muscular: we hear the silent letter in a relative. Then the schwa: find a relative where the vowel is stressed (definite and finite, grammar and grammatical, competition and compete)." },
         { "id": "spelling-voice", "name": "Saying a word the way it's spelled", "requires": ["meaning-spelling"], "note": "For the words no rule or relative explains (Wednesday, February, chocolate, business), have them say the word the way it's spelled, every letter heard (Wed-nes-day), as a private way to remember it. Ask them to make one up for a word they always get wrong." },
-        { "id": "homophones", "name": "Words that sound the same", "requires": ["morpheme"], "note": "their, there, they're; to, too, two. Have them take each apart: they're is they + are, there has here inside it (a place). Meaning decides the spelling." }
+        { "id": "homophones", "name": "Words that sound the same", "requires": ["morpheme"], "note": "their, there, they're; to, too, two. Have them take each apart: they're is they + are, there has here inside it (a place). We choose the spelling by meaning." }
       ]
     },
     {
       "name": "Latin roots",
-      "about": "Most long English words are built from Latin parts. Knowing a few dozen lets a learner take apart words they've never met.",
+      "about": "Most long English words are built from Latin parts. With a few dozen, a learner can take apart words they've never met.",
       "concepts": [
-        { "id": "root", "name": "Roots", "requires": ["prefixes", "suffix-word-class"], "note": "portable, transport, import, export, report, porter: what do they share? Let them guess what port means (carry) before you say." },
+        { "id": "root", "name": "Roots", "requires": ["prefixes", "suffix-word-class"], "note": "portable, transport, import, export, report, porter: what do they have in common? Let them guess what port means (carry) before you say." },
         { "id": "latin-roots-1", "name": "Common Latin roots", "requires": ["root"], "note": "One root at a time, each from words they know: struct (build), dict (say), scrib and script (write), spect (look), ject (throw). After each, have them build or decode a word they haven't seen." },
         { "id": "latin-roots-2", "name": "More Latin roots", "requires": ["latin-roots-1"], "note": "tract (pull), rupt (break), vert and vers (turn), duc and duct (lead), fer (carry), mit and miss (send). Have them guess an unfamiliar word like interrupt or divert from its parts." },
         { "id": "latin-prefixes", "name": "Latin prefixes", "requires": ["root"], "note": "ex- (out), in- (in), de- (down, away), sub- (under), inter- (between), trans- (across), con- and com- (with), ad- (to). Combine them with the roots they have: export, inject, subtract, transmit." },
-        { "id": "number-prefixes", "name": "Number prefixes", "requires": ["root"], "note": "uni-, bi-, tri-, quad-, cent-, mill-, semi-: bicycle, triangle, century. Have them predict a word for a hundred-year-old person, or what a millipede claims." },
+        { "id": "number-prefixes", "name": "Number prefixes", "requires": ["root"], "note": "uni-, bi-, tri-, quad-, cent-, mill-, semi-: bicycle, triangle, century. Have them predict a word for a hundred-year-old person, or how many legs a millipede is supposed to have." },
         { "id": "in-two-meanings", "name": "The two in- prefixes", "requires": ["latin-prefixes"], "note": "inject and inhale (into) against invisible and incorrect (not). Have them sort a list and find the clue (what the word means as a whole)." },
         { "id": "assimilation", "name": "Prefixes that change to fit", "requires": ["latin-prefixes", "in-two-meanings"], "note": "in + legal = illegal, in + possible = impossible, ad + tract = attract, con + lect = collect. Ask them to say 'inpossible' fast and notice what their mouth does. That's why so many words have a double letter near the front (accommodate, address, immediate)." },
         { "id": "tion-sion", "name": "-tion and -sion from roots", "requires": ["latin-roots-2"], "note": "act and action, admit and admission, divide and division. Have them predict the -ion form of permit, decide and invent from what the root ends in." }
@@ -88,10 +88,10 @@
       "about": "Why English has so many ways to spell things, and how to check a guess.",
       "concepts": [
         { "id": "english-layers", "name": "The layers of English", "requires": ["latin-roots-1", "greek-roots"], "note": "ask, question, interrogate; kingly, royal, regal; cow and beef. Have them sort the words by feel (short and plain, a bit formal, very formal) before you tell them Old English, French and Latin." },
-        { "id": "what-spelling-records", "name": "What a spelling records: sound, meaning and history", "requires": ["english-layers", "meaning-spelling"], "note": "They've met all three as separate surprises: hop and hope (the sound), jumped and sign (the same part keeps its spelling), phone and ballet (where the word came from). Side by side, ask what each spelling is telling us. Then new words that look wrong until you ask which of the three it is: two, knight, chef." },
+        { "id": "what-spelling-records", "name": "What we can learn from a spelling: sound, meaning and history", "requires": ["english-layers", "meaning-spelling"], "note": "They've met all three separately: hop and hope (the sound), jumped and sign (we spell the same part the same way), phone and ballet (where the word came from). Put them side by side and ask what we can learn from each spelling. Then try words that look odd, and ask which of the three explains them: two, knight, chef." },
         { "id": "ie-ei", "name": "i before e, and where it fails", "requires": ["vowel-teams"], "note": "Give them the old rule, i before e except after c, and have them test it on words they know: believe, receive, but weird, their, science, neighbour. Let them refine it (when it says ee) and decide how much it's worth." },
         { "id": "dictionary", "name": "Reading a dictionary entry", "requires": ["english-layers"], "note": "Have them look up a word and read everything: syllables, stress, part of speech, and the origin. Then use the origin to check a root they guessed earlier." },
-        { "id": "borrowed-words", "name": "Borrowed words with an English accent", "requires": ["english-layers", "stress"], "note": "entrepreneur, cul-de-sac, genre, ballet, chef, rendezvous: words that kept their French spelling and got an English way of saying them. Play each and have them find what stayed French (the spelling, often the stress near the end) and what changed (the vowels, the r). Go slowly with someone who learned English over another language: these are the hardest words in English for them." }
+        { "id": "borrowed-words", "name": "Borrowed words with an English accent", "requires": ["english-layers", "stress"], "note": "entrepreneur, cul-de-sac, genre, ballet, chef, rendezvous: words we still spell the French way and say in an English one. Play each and have them find what stayed French (the spelling, often the stress near the end) and what changed (the vowels, the r). Go slowly with someone who learned English over another language: these are the hardest words in English for them." }
       ]
     }
   ]

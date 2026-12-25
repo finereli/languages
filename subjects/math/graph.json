@@ -48,7 +48,7 @@
           "requires": [
             "mental-split"
           ],
-          "note": "Two people read 2 + 3 × 4 as 20 and as 14. Which matches 'two apples, then three bags of four'? Multiplication is short for repeated addition, so it binds first. Brackets when we want otherwise."
+          "note": "Two people read 2 + 3 × 4 as 20 and as 14. Which matches 'two apples, then three bags of four'? Multiplication is short for repeated addition, so we do it first. Brackets when we want otherwise."
         },
         {
           "id": "divisibility",
@@ -72,7 +72,7 @@
           "requires": [
             "factors-primes"
           ],
-          "note": "Two buses leave together, one every 6 minutes and one every 8: when do they next leave together? And the biggest square tile that fills a 12 by 18 floor? Both come straight from the primes."
+          "note": "Two buses leave together, one every 6 minutes and one every 8: when do they next leave together? And the biggest square tile that fills a 12 by 18 floor? They can find both from the primes."
         }
       ]
     },
@@ -94,7 +94,7 @@
           "requires": [
             "fraction-division"
           ],
-          "note": "In \\(\\frac{3}{4}\\), what does the 4 tell you and what does the 3? The bottom names the size of the piece (quarters), the top counts them. So \\(\\frac{5}{4}\\) is fine: five quarters."
+          "note": "In \\(\\frac{3}{4}\\), what does the 4 tell you and what does the 3? The bottom number is the size of the piece (quarters), and the top number is how many we have. So \\(\\frac{5}{4}\\) is fine: five quarters."
         },
         {
           "id": "fraction-line",
@@ -118,7 +118,7 @@
           "requires": [
             "equivalent-fractions"
           ],
-          "note": "\\(\\frac{2}{3}\\) became \\(\\frac{4}{6}\\): what did we multiply by, and why didn't the amount change? \\(\\frac{2}{2}\\) is 1. It comes back with percents, units and fractions inside fractions, so when it does, let them spot it."
+          "note": "\\(\\frac{2}{3}\\) became \\(\\frac{4}{6}\\): what did we multiply by, and why didn't the amount change? \\(\\frac{2}{2}\\) is 1. They'll use it again with percents, units and fractions inside fractions, so let them spot it there."
         },
         {
           "id": "compare-fractions",
@@ -152,7 +152,7 @@
             "fraction-of",
             "equivalent-fractions"
           ],
-          "note": "Half of three quarters of a pizza: draw it, how much is it? \\(\\frac{1}{2}\\) of \\(\\frac{3}{4}\\) is \\(\\frac{3}{8}\\). 'Of' is times, and the rule (tops times tops, bottoms times bottoms) comes out of the drawing. Then a whole number times a fraction."
+          "note": "Half of three quarters of a pizza: draw it, how much is it? \\(\\frac{1}{2}\\) of \\(\\frac{3}{4}\\) is \\(\\frac{3}{8}\\). 'Of' is times, and they can find the rule (tops times tops, bottoms times bottoms) from the drawing. Then a whole number times a fraction."
         },
         {
           "id": "divide-fractions",
@@ -278,7 +278,7 @@
             "proportion",
             "fraction-division"
           ],
-          "note": "A train goes 240 km in 3 hours. How far in 1 hour, in 5? Speed is distance per time, and the units say so: km/h. Then price per kilo, and which pack is the better buy."
+          "note": "A train goes 240 km in 3 hours. How far in 1 hour, in 5? Speed is distance per time, and we can see it in the units: km/h. Then price per kilo, and which pack is the better buy."
         },
         {
           "id": "unit-conversion",
@@ -288,7 +288,7 @@
             "multiply-fractions",
             "times-one"
           ],
-          "note": "How many metres per second is 72 km/h? Multiply by fractions worth 1 (\\(\\frac{1000\\text{ m}}{1\\text{ km}}\\)) and watch the units cancel like numbers."
+          "note": "How many metres per second is 72 km/h? Multiply by fractions worth 1 (\\(\\frac{1000\\text{ m}}{1\\text{ km}}\\)) and cancel the units like numbers."
         },
         {
           "id": "scale",
@@ -349,7 +349,7 @@
           "requires": [
             "exponents"
           ],
-          "note": "\\(2^3 \\times 2^2\\): write it out and count the twos. Then \\(\\frac{2^5}{2^2}\\) and \\((2^3)^2\\). The rules come from the counting, so they can always be rebuilt."
+          "note": "\\(2^3 \\times 2^2\\): write it out and count the twos. Then \\(\\frac{2^5}{2^2}\\) and \\((2^3)^2\\). They get the rules by counting, so they can always work them out again."
         },
         {
           "id": "zero-negative-exponents",
@@ -366,7 +366,7 @@
           "requires": [
             "exponents"
           ],
-          "note": "A square room has an area of 49 square metres: how long is a side? \\(\\sqrt{50}\\) is between which two whole numbers, and nearer which? Square roots undo squares."
+          "note": "A square room has an area of 49 square metres: how long is a side? \\(\\sqrt{50}\\) is between which two whole numbers, and nearer which? Taking a square root undoes squaring."
         },
         {
           "id": "scientific-notation",
@@ -390,7 +390,7 @@
     },
     {
       "name": "Algebra: expressions",
-      "about": "Letters for numbers. The learner meets the laws they've used in their head all along (splitting is the distributive law) and starts calculating with unknowns.",
+      "about": "Letters for numbers. The learner meets the laws they've used in their head from the start (splitting is the distributive law) and starts calculating with unknowns.",
       "concepts": [
         {
           "id": "variables",
@@ -457,7 +457,7 @@
             "reciprocal",
             "roots"
           ],
-          "note": "They've met the pairs one at a time: add and take away, times 4 and times a quarter, squares and roots. Side by side, ask what each pair does. Then a puzzle: I double a number and add 3 and get 11. What did I start with, and in which order did you undo it? Logs will be one more pair."
+          "note": "They've met the pairs one at a time: add and take away, times 4 and times a quarter, squares and roots. Put them side by side and ask what's the same about each pair. Then a puzzle: I double a number, add 3 and get 11. What did I start with, and in which order did you undo my steps? Later, logs are one more pair."
         },
         {
           "id": "linear-equations",
@@ -617,7 +617,7 @@
             "zero-negative-exponents",
             "undoing"
           ],
-          "note": "\\(10^3 = 1000\\), so the log of 1000 is 3. What's the log of 100,000, of 0.01? The log asks: what power of 10 gives this number? How many years at 10% to double? That's a log question."
+          "note": "\\(10^3 = 1000\\), so the log of 1000 is 3. What's the log of 100,000, of 0.01? A log is the answer to a question: what power of 10 is this number? How many years at 10% to double? That's a log question."
         },
         {
           "id": "log-rules",
@@ -626,7 +626,7 @@
             "logarithms",
             "exponent-rules"
           ],
-          "note": "Since powers multiply by adding exponents, logs turn multiplication into addition. Remember \\(\\log 2 \\approx 0.301\\) and \\(\\log 3 \\approx 0.477\\), and work out the log of 6, 8, 12, 5 (that's 10 ÷ 2). Feynman did big multiplications in his head this way; tell the story."
+          "note": "Since powers multiply by adding exponents, with logs we can multiply by adding. Remember \\(\\log 2 \\approx 0.301\\) and \\(\\log 3 \\approx 0.477\\), and work out the log of 6, 8, 12, 5 (that's 10 ÷ 2). Feynman did big multiplications in his head this way; tell the story."
         }
       ]
     }

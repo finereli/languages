@@ -1,0 +1,147 @@
+// Facts worth knowing by heart, and how well each one has held: a list
+// beside the record of ideas (worker/record.ts), run the same way. An idea
+// on the map is something to understand; a fact (14 × 17) is something to
+// have ready, and there are too many of them for the map.
+//
+// The app writes down every drill answer, exactly and by itself. The tutor
+// writes down what it sees in a lesson, above all a fact they misremember,
+// so it goes back into drills. The code only counts: which facts to ask
+// next is the tutor's to judge.
+import type { Course } from './courses'
+import type { Tool } from './model'
+import { answered, lines, questions } from '../src/lib/drill'
+import { daysAgo, line, localDay } from './record'
+
+const SEEN = ['recalled', 'worked_out', 'missed'] as const
+export interface Fact {
+  fact: string
+  source: 'drill' | 'lesson'
+  what: 'right' | (typeof SEEN)[number]
+  seconds: number | null
+  note: string | null
+}
+interface Row extends Fact {
+  seq: number
+  day: string
+  created_at: number
+}
+
+export const hasFacts = (c: Course) => c.widgets.includes('drill')
+
+// 17 × 14 and 14 × 17 are one fact.
+function factOf(s: unknown): string {
+  const text = line(s, 80) ?? ''
+  const [q] = questions(text)
+  if (!q) return text
+  return q.ask.split(' × ').map(Number).sort((a, b) => a - b).join(' × ')
+}
+
+// The answers in a message from a drill. Only the first try counts: when
+// one comes back at the end, they've just been shown the answer.
+export function drilled(text: string): Fact[] {
+  return answered(text)
+    .flatMap(lines)
+    .filter((l) => l.state !== 'left')
+    .map((l) => ({
+      fact: factOf(l.ask),
+      source: 'drill',
+      what: l.state === 'right' ? 'right' : 'missed',
+      seconds: l.time ? parseFloat(l.time) : null,
+      note: l.state === 'wrong' ? `said ${l.said.slice(0, 20)}` : l.state === 'unknown' ? "didn't know" : null,
+    }))
+}
+
+// ------------------------------------------------------------- the prompt
+
+const TIMES = 5 // the latest drill times shown for a fact
+const times = (n: number) => (n === 1 ? 'once' : `${n} times`)
+
+// "- 14 × 17: drills: right 3 of 4, on 3 days, 6.1, 3.0, 2.2 s; lessons:
+// missed 2 days ago (said 228); last came up yesterday"
+function counted(fact: string, rows: Row[], today: string): string {
+  const drill = rows.filter((r) => r.source === 'drill')
+  const lesson = rows.filter((r) => r.source === 'lesson')
+  const out: string[] = []
+  if (drill.length) {
+    const right = drill.filter((r) => r.what === 'right')
+    const days = new Set(drill.map((r) => r.day)).size
+    const secs = right.filter((r) => r.seconds !== null).slice(-TIMES).map((r) => r.seconds!.toFixed(1))
+    const miss = drill.filter((r) => r.what === 'missed').at(-1)
+    out.push(
+      [`drills: right ${right.length} of ${drill.length}`, `on ${days} ${days === 1 ? 'day' : 'days'}`, secs.length ? `${secs.join(', ')} s` : '', miss ? `last missed ${daysAgo(miss.day, today)}${miss.note ? ` (${miss.note})` : ''}` : '']
+        .filter(Boolean)
+        .join(', ')
+    )
+  }
+  if (lesson.length) {
+    const parts = SEEN.map((w) => {
+      const of = lesson.filter((r) => r.what === w)
+      const last = of.at(-1)
+      return last ? `${w.replace('_', ' ')} ${times(of.length)}, last ${daysAgo(last.day, today)}${last.note ? ` (${last.note})` : ''}` : ''
+    }).filter(Boolean)
+    out.push(`lessons: ${parts.join('; ')}`)
+  }
+  return `- ${fact}: ${out.join('; ')}; last came up ${daysAgo(rows.at(-1)!.day, today)}`
+}
+
+// Split at today, like the record: what's older goes in the cached part.
+export async function facts(db: D1Database, sub: string, c: Course, tz: string, now = Date.now()): Promise<{ before: string; today: string }> {
+  if (!hasFacts(c)) return { before: '', today: '' }
+  const rows = (await db.prepare('SELECT seq, fact, source, what, seconds, note, day, created_at FROM facts WHERE user_sub = ? AND lang = ? ORDER BY created_at, id').bind(sub, c.code).all<Row>()).results
+  const today = localDay(now, tz)
+  const list = (of: Row[]) => {
+    const m = new Map<string, Row[]>()
+    for (const r of of) m.set(r.fact, [...(m.get(r.fact) ?? []), r])
+    return [...m].sort((a, b) => b[1].at(-1)!.created_at - a[1].at(-1)!.created_at).map(([f, r]) => counted(f, r, today)).join('\n')
+  }
+  const count = (of: Row[]) => new Set(of.filter((r) => r.source === 'drill').map((r) => r.seq)).size
+  const old = rows.filter((r) => r.day < today)
+  const fresh = rows.filter((r) => r.day >= today)
+  const n = count(old)
+  return {
+    before: [n ? `Drills up to yesterday: ${n}.` : 'No drills before today.', old.length ? `Their facts up to yesterday, latest first (drill times are the right answers, oldest to latest):\n${list(old)}` : ''].filter(Boolean).join('\n'),
+    today: fresh.length ? `<facts of="today" drills="${count(fresh)}">\n${list(fresh)}\n</facts>` : '',
+  }
+}
+
+// --------------------------------------------------------------- the tool
+
+export const LOG_FACTS: Tool['definition'] = {
+  type: 'function',
+  function: {
+    name: 'log_facts',
+    description:
+      "Write in this learner's list of facts, when one comes up in the lesson and shows you how well it has held. The one that matters most is a fact they misremembered or got stuck on while working on something else: the list is what you choose drills from, so writing it down is how it comes back. You needn't log every product they do. Drill answers are already there, with their times, so never log those. As with the record, write your reply first and call this after it, and there's no need to mention it.",
+    parameters: {
+      type: 'object',
+      properties: {
+        entries: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              fact: { type: 'string', description: 'The question without its answer: 14 × 17.' },
+              what: { type: 'string', enum: [...SEEN], description: 'recalled: they had it ready. worked_out: right, and they had to work it out. missed: wrong, or stuck.' },
+              note: { type: 'string', description: "What a count can't say, in a few words, when there is something: what they said instead, or how they got there." },
+            },
+            required: ['fact', 'what'],
+          },
+        },
+      },
+      required: ['entries'],
+    },
+  },
+}
+
+export function parseFacts(list: unknown): Fact[] {
+  return (Array.isArray(list) ? list : [])
+    .map((e: { fact?: unknown; what?: unknown; note?: unknown }): Fact => ({ fact: factOf(e?.fact), source: 'lesson', what: e?.what as Fact['what'], seconds: null, note: line(e?.note, 200) }))
+    .filter((e) => e.fact && (SEEN as readonly string[]).includes(e.what))
+}
+
+export const saveFacts = (db: D1Database, sub: string, lang: string, seq: number, now: number, tz: string, list: Fact[]) =>
+  list.map((f) =>
+    db
+      .prepare('INSERT INTO facts (user_sub, lang, seq, fact, source, what, seconds, note, day, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(sub, lang, seq, f.fact, f.source, f.what, f.seconds, f.note, localDay(now, tz), now)
+  )

@@ -47,7 +47,7 @@ interface Change {
 
 export const localDay = (ms: number, tz: string) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms))
 const slug = (s: unknown) => (typeof s === 'string' ? s.trim().toLowerCase().replace(/\s+/g, '-').slice(0, 80) : '')
-const line = (s: unknown, max: number) => (typeof s === 'string' && s.trim() ? s.trim().replace(/\s+/g, ' ').slice(0, max) : null)
+export const line = (s: unknown, max: number) => (typeof s === 'string' && s.trim() ? s.trim().replace(/\s+/g, ' ').slice(0, max) : null)
 
 // ------------------------------------------------------------- the prompt
 
@@ -63,7 +63,7 @@ export const mapLines = (ideas: Idea[]) => {
 }
 
 const times = (n: number) => (n === 1 ? 'once' : `${n} times`)
-const daysAgo = (day: string, today: string) => {
+export const daysAgo = (day: string, today: string) => {
   const n = Math.round((Date.parse(today) - Date.parse(day)) / 86400_000)
   return n <= 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`
 }

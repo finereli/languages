@@ -11,6 +11,7 @@ import { BOOK, Reader, markerStream, story, type Mark } from './books'
 import { collect, words } from './words'
 import { pushRoutes, sendDue } from './reminders'
 import { Notebook, RECORD_TOOLS, checkRecords, record } from './record'
+import { type Fact, LOG_FACTS, drilled, facts, hasFacts, parseFacts, saveFacts } from './facts'
 import { type SpeechEnv, audioType, say } from './speech'
 import { guideTool, usedLine } from './guide'
 import { braced } from '../src/lib/widgets'
@@ -239,9 +240,9 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
     if (!u.openrouter_key) return error('Connect OpenRouter first, in Settings.', 400, 'key')
     // The tutor is Sonnet: the prompt is written and tuned for it.
     const model = MODELS[DEFAULT_MODEL]
-    const kept = await record(env.DB, sub, lang, tz)
+    const [kept, known] = await Promise.all([record(env.DB, sub, lang, tz), facts(env.DB, sub, lang, tz)])
     const notes = await env.DB.prepare('SELECT notes FROM course_notes WHERE user_sub = ? AND lang = ?').bind(sub, lang.code).first<string>('notes')
-    const system = tutorPrompt(lang, firstName(user), notes ?? '', kept.before)
+    const system = tutorPrompt(lang, firstName(user), notes ?? '', kept.before, known.before)
     const marks = (await env.DB.prepare('SELECT story, next, updated_at FROM reading WHERE user_sub = ? AND lang = ? AND book = ?').bind(sub, lang.code, BOOK.id).all<Mark>()).results
     const reader = new Reader(isLanguage(lang) && lang.book ? marks : [])
     const now = Date.now()
@@ -250,13 +251,13 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
     // text back to them.
     await env.DB.batch([insert(env.DB, sub, lang.code, 'user', text, now, tz), env.DB.prepare('UPDATE users SET tz = ? WHERE sub = ?').bind(tz, sub)])
     const mine = await env.DB.prepare("SELECT MAX(seq) AS s FROM messages WHERE user_sub = ? AND lang = ? AND role = 'user'").bind(sub, lang.code).first<number>('s')
-    const turns = await build(env.DB, sub, lang.code, system, model.id, reminder(lang, reader.state(), kept.today))
-    const request = { model: model.id, max_tokens: 8000, messages: turns, tools: [GUIDE.definition, ...RECORD_TOOLS] }
+    const turns = await build(env.DB, sub, lang.code, system, model.id, reminder(lang, reader.state(), [kept.today, known.today].filter(Boolean).join('\n')))
+    const request = { model: model.id, max_tokens: 8000, messages: turns, tools: [GUIDE.definition, ...RECORD_TOOLS, ...(hasFacts(lang) ? [LOG_FACTS] : [])] }
     if (path === '/prompt') {
       await env.DB.prepare('DELETE FROM messages WHERE user_sub = ? AND lang = ? AND seq = ?').bind(sub, lang.code, mine).run()
       return json(request)
     }
-    return reply(env, ctx, sub, lang.code, u, request, mine!, firstName(user), tz, reader)
+    return reply(env, ctx, sub, lang.code, u, request, mine!, firstName(user), tz, reader, hasFacts(lang) ? drilled(text) : [])
   }
   // The word list: everything the tutor gave them to hear, with English.
   if (path === '/words' && method === 'GET') {
@@ -265,8 +266,9 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
     if (cost) await env.DB.prepare('UPDATE users SET total_cost = total_cost + ? WHERE sub = ?').bind(cost, sub).run()
     return json({ words: await words(env.DB, sub, lang.code) })
   }
-  // The tutor's record of this learner, as it reads it (worker/record.ts).
-  if (path === '/record' && method === 'GET') return json(await record(env.DB, sub, lang, tz))
+  // The tutor's record of this learner and their facts, as it reads them
+  // (worker/record.ts, worker/facts.ts).
+  if (path === '/record' && method === 'GET') return json({ ...(await record(env.DB, sub, lang, tz)), facts: await facts(env.DB, sub, lang, tz) })
   // English for a passage, for the card's translation. Made once, kept for everyone.
   if (path === '/translate' && method === 'GET') {
     const s = story(url.searchParams.get('story') ?? '')
@@ -296,7 +298,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
 // The reply, streamed as server-sent events: {t} for each piece, then {done,
 // messages, totalCost} once it's saved, or {error}. It runs past the
 // response if the phone sleeps mid-reply, so the answer is still saved.
-function reply(env: Env, ctx: ExecutionContext, sub: string, lang: string, u: UserRow, request: Record<string, unknown>, mine: number, learner: string, tz: string, reader: Reader): Response {
+function reply(env: Env, ctx: ExecutionContext, sub: string, lang: string, u: UserRow, request: Record<string, unknown>, mine: number, learner: string, tz: string, reader: Reader, known: Fact[]): Response {
   const { readable, writable } = new TransformStream<Uint8Array>()
   const writer = writable.getWriter()
   const enc = new TextEncoder()
@@ -318,7 +320,23 @@ function reply(env: Env, ctx: ExecutionContext, sub: string, lang: string, u: Us
       )
       const { tools: _, ...ask } = request
       const notebook = new Notebook(env.DB, sub, lang)
-      const r = await stream(u.openrouter_key!, ask, out.push, [GUIDE, ...notebook.tools()])
+      const r = await stream(u.openrouter_key!, ask, out.push, [
+        GUIDE,
+        ...notebook.tools(),
+        ...(hasFacts(courseOf(lang))
+          ? [
+              {
+                definition: LOG_FACTS,
+                quiet: true,
+                run: (a: Record<string, unknown>) => {
+                  const good = parseFacts(a.entries)
+                  known.push(...good)
+                  return `${good.length} logged.`
+                },
+              },
+            ]
+          : []),
+      ])
       out.end()
       // In Workers Logs: what the cache saved on each reply (cached and
       // written are parts of in).
@@ -332,6 +350,8 @@ function reply(env: Env, ctx: ExecutionContext, sub: string, lang: string, u: Us
       await env.DB.batch([
         insert(env.DB, sub, lang, 'assistant', text, now, tz),
         ...notebook.save(mine, now, tz),
+        // Saved with the reply, so a message that fails and is sent again counts once.
+        ...saveFacts(env.DB, sub, lang, mine, now, tz, known),
         ...[...reader.changed].map((id) =>
           env.DB.prepare('INSERT OR REPLACE INTO reading (user_sub, lang, book, story, next, updated_at) VALUES (?, ?, ?, ?, ?, ?)').bind(sub, lang, BOOK.id, id, reader.marks.get(id), id === reader.current ? now + 1 : now)
         ),

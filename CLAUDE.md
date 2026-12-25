@@ -408,10 +408,19 @@ those ten.
   and it works out the products itself, since a model can get one wrong.
   Each question is timed up to its last digit, which also sends it. The
   learner sees no clock. A question during which they left the app isn't
-  timed. A miss shows the answer and comes back once at the end. The results
-  live only in the conversation and in the notes the tutor logs: there's no
-  table of facts yet. For now it asks products of whole numbers, and only
-  Math has it.
+  timed. A miss shows the answer and comes back once at the end. For now it
+  asks products of whole numbers, and only Math has it.
+- The facts (`worker/facts.ts`, migration 0010): what a learner knows by
+  heart and how well it has held. Single facts are too many and too small
+  for the map (Eli), so they have a list of their own, run like the
+  record: the code counts and the tutor judges. The app writes down every
+  drill answer with its time, but only the first try, since a miss that
+  comes back at the end has just shown its answer. The tutor adds what it
+  sees in lessons (`log_facts`), so a fact that slips there goes back
+  into drills. 14 × 17 and 17 × 14 are one fact. The prompt's KNOWING FACTS BY HEART
+  is written as intent, with reasons: it asks the tutor to explain drills
+  the first time, and when a learner pushes back, to say lightly why
+  they're worth it, offer less, and leave it if they'd still rather not.
 - Popups (`Popup.svelte`): a widget that needs more room than a message has
   puts a button in the message and opens over the lesson, filling the
   screen on a phone. What's inside has to fit without scrolling, on a

@@ -42,6 +42,9 @@ export function results(asked: Question[], tries: Map<string, Try[]>): string {
   return `{{drill: ${lines.join(' | ')}}}`
 }
 
+// The drills in a message, without their braces.
+export const answered = (text: string) => [...text.matchAll(/^\{\{\s*drill:\s*([^}]*)\}\}\s*$/gm)].map((m) => m[1])
+
 // Their bubble, from the message.
 export interface Line {
   ask: string

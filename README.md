@@ -667,6 +667,12 @@ those ten.
   app's `SpeechApi` over a service binding, but the Macedonian app predates
   SpeechApi and old courses aren't redeployed for Mundo, so now no course
   app has to be running.
+  The voices learned from whole sentences, and some words come out wrong on
+  their own (*sumo*, December 2026). So for a single word we ask Azure for
+  a phrase that ends with it, *A palavra é ... sumo*, with a pause before
+  the word, and cut everything up to the pause (`lastWord` in
+  `worker/speech.ts`). If there's no pause to find, it plays the word alone
+  as before.
 - Models run on each learner's own OpenRouter key (connect or paste in
   Settings), like Slow Reader. The tutor is Sonnet: the prompt is written
   for it, and the model choice in Settings was dropped. It's Sonnet 5.6 at

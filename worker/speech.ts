@@ -12,6 +12,20 @@ export interface SpeechEnv {
 // the start of a short word otherwise (the c of casa).
 const LEAD_MS = 300
 
+// The voices learned from whole sentences, and some words come out wrong on
+// their own (sumo). So we ask for a single word at the end of a phrase, with
+// a pause before it, and cut the phrase off (lastWord).
+const CARRIER: Record<string, string> = {
+  'pt-PT': 'A palavra é',
+  'mk-MK': 'Зборот е',
+  'ru-RU': 'Это слово',
+  'en-CA': 'The word is',
+  'he-IL': 'המילה היא',
+}
+const GAP_MS = 700
+const RATE = 24000
+const QUIET = 200 // of 32768: the pause is close to digital silence
+
 const xml = (s: string) => s.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]!)
 
 async function hash(s: string) {
@@ -25,24 +39,87 @@ export async function say(env: SpeechEnv, lang: { speech: { voice: string; local
   // A stress mark (молоко́) is for the eye: we don't know what the voice
   // makes of it, so it hears the plain word.
   const spoken = text.replace(/\u0301/g, '')
+  const alone = !/\s/.test(spoken.trim()) ? CARRIER[locale] : undefined
   const cache = caches.default
-  const key = new Request(`https://tts-cache.internal/mundo/${await hash(`azure|${voice}|lead${LEAD_MS}|${spoken}`)}`)
+  const key = new Request(`https://tts-cache.internal/mundo/${await hash(`azure|${voice}|lead${LEAD_MS}|${alone ? `${alone}|` : ''}${spoken}`)}`)
   const hit = await cache.match(key)
   if (hit) return new Uint8Array(await hit.arrayBuffer())
-  // The same SSML as the course apps: a touch slower than normal.
-  const ssml = `<speak version="1.0" xml:lang="${locale}"><voice name="${voice}"><break time="${LEAD_MS}ms"/><prosody rate="-10%">${xml(spoken)}</prosody></voice></speak>`
+  let audio: Uint8Array | null = null
+  if (alone) {
+    const all = await ask(env, lang.speech, `${xml(alone)} <break time="${GAP_MS}ms"/>${xml(spoken)}`, 'raw-24khz-16bit-mono-pcm')
+    audio = lastWord(all)
+    if (!audio) console.warn('say: no gap found before', spoken)
+  }
+  audio ??= await ask(env, lang.speech, xml(spoken), 'audio-24khz-48kbitrate-mono-mp3', LEAD_MS)
+  await cache.put(key, new Response(audio, { headers: { 'Content-Type': audioType(audio), 'Cache-Control': 'public, max-age=31536000, immutable' } }))
+  return audio
+}
+
+// The same SSML as the course apps: a touch slower than normal.
+async function ask(env: SpeechEnv, { voice, locale }: { voice: string; locale: string }, body: string, format: string, lead = 0): Promise<Uint8Array> {
+  const pause = lead ? `<break time="${lead}ms"/>` : ''
+  const ssml = `<speak version="1.0" xml:lang="${locale}"><voice name="${voice}">${pause}<prosody rate="-10%">${body}</prosody></voice></speak>`
   const res = await fetch(`https://${env.AZURE_SPEECH_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: 'POST',
     headers: {
-      'Ocp-Apim-Subscription-Key': env.AZURE_SPEECH_KEY,
+      'Ocp-Apim-Subscription-Key': env.AZURE_SPEECH_KEY!,
       'Content-Type': 'application/ssml+xml',
-      'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
+      'X-Microsoft-OutputFormat': format,
       'User-Agent': 'mundo',
     },
     body: ssml,
   })
   if (!res.ok) throw new Error(`Azure ${res.status}: ${(await res.text()).slice(0, 200)}`)
-  const audio = new Uint8Array(await res.arrayBuffer())
-  await cache.put(key, new Response(audio, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable' } }))
-  return audio
+  return new Uint8Array(await res.arrayBuffer())
+}
+
+export const audioType = (a: Uint8Array) => (a[0] === 0x52 && a[1] === 0x49 ? 'audio/wav' : 'audio/mpeg') // RIFF
+
+// What comes after the pause we asked for, as a WAV with LEAD_MS of
+// silence first. Null when there's no such pause, or nothing after it.
+export function lastWord(pcm: Uint8Array): Uint8Array<ArrayBuffer> | null {
+  const n = pcm.length >> 1
+  const at = new DataView(pcm.buffer, pcm.byteOffset, n * 2)
+  const STEP = RATE / 100 // 10 ms
+  const loud: boolean[] = []
+  for (let i = 0; i + STEP <= n; i += STEP) {
+    let peak = 0
+    for (let j = i; j < i + STEP; j++) peak = Math.max(peak, Math.abs(at.getInt16(j * 2, true)))
+    loud.push(peak > QUIET)
+  }
+  const end = loud.lastIndexOf(true)
+  const least = (GAP_MS * 0.7) / 10
+  let start = -1
+  for (let i = end, quiet = 0; i >= 0; i--) {
+    quiet = loud[i] ? 0 : quiet + 1
+    if (quiet >= least) {
+      start = i + quiet
+      break
+    }
+  }
+  // The pause has to come after the phrase, not be the silence a clip opens with.
+  if (start < 0 || !loud.slice(0, start).includes(true)) return null
+  // A soft s or f starts below what counts as loud, so keep a little before
+  // it, and a little after the end.
+  const from = Math.max(0, start - 8) * STEP
+  const to = Math.min(n, (end + 16) * STEP)
+  const lead = (RATE * LEAD_MS) / 1000 - (start * STEP - from)
+  const size = (lead + to - from) * 2
+  const wav = new Uint8Array(44 + size)
+  const h = new DataView(wav.buffer)
+  const text = (o: number, t: string) => [...t].forEach((c, i) => h.setUint8(o + i, c.charCodeAt(0)))
+  text(0, 'RIFF')
+  h.setUint32(4, 36 + size, true)
+  text(8, 'WAVEfmt ')
+  h.setUint32(16, 16, true)
+  h.setUint16(20, 1, true) // PCM
+  h.setUint16(22, 1, true) // mono
+  h.setUint32(24, RATE, true)
+  h.setUint32(28, RATE * 2, true)
+  h.setUint16(32, 2, true)
+  h.setUint16(34, 16, true)
+  text(36, 'data')
+  h.setUint32(40, size, true)
+  wav.set(pcm.subarray(from * 2, to * 2), 44 + lead * 2)
+  return wav
 }

@@ -290,7 +290,8 @@ class Tutor {
       const k = `${lang}|${text}`
       let url = this.#clips.get(k)
       if (!url) {
-        url = api(`/api/say?lang=${lang}&t=${encodeURIComponent(text)}`).then(async (r) => {
+        // v: the browser keeps a clip for a year, so a new way of making them needs a new address.
+        url = api(`/api/say?v=2&lang=${lang}&t=${encodeURIComponent(text)}`).then(async (r) => {
           if (!r.ok) throw await failure(r)
           return URL.createObjectURL(await r.blob())
         })

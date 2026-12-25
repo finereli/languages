@@ -11,7 +11,7 @@ import { BOOK, Reader, markerStream, story, type Mark } from './books'
 import { collect, words } from './words'
 import { pushRoutes, sendDue } from './reminders'
 import { Notebook, RECORD_TOOLS, checkRecords, record } from './record'
-import { type SpeechEnv, say } from './speech'
+import { type SpeechEnv, audioType, say } from './speech'
 import { guideTool, usedLine } from './guide'
 import { braced } from '../src/lib/widgets'
 import appGuide from '../docs/app-guide.md'
@@ -219,7 +219,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
     if (!sayLang.speech) return error('Nothing to say here', 400)
     const audio = await say(env, { speech: sayLang.speech }, t).catch((e) => (console.error('say', String(e)), null))
     if (!audio) return error("The voice didn't answer. Try again in a moment.", 502)
-    return new Response(audio, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, max-age=31536000, immutable' } })
+    return new Response(audio, { headers: { 'Content-Type': audioType(audio), 'Cache-Control': 'private, max-age=31536000, immutable' } })
   }
 
   const u = await userRow(env, sub)

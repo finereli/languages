@@ -2,7 +2,7 @@
 // thinking, laid out as a graph of concepts. Each brings a brief (what the
 // learner already has, and how the method looks in this subject), the graph
 // in stages with a teaching note on each concept, and the examples the
-// tutor's and the judge's prompts need. The brief and the graph are the map:
+// tutor's prompt needs. The brief and the graph are the map:
 // subjects/<code>/brief.md and graph.json.
 import wordsBrief from '../subjects/en-words/brief.md'
 import wordsGraph from '../subjects/en-words/graph.json'
@@ -10,7 +10,7 @@ import sentencesBrief from '../subjects/en-sentences/brief.md'
 import sentencesGraph from '../subjects/en-sentences/graph.json'
 import mathBrief from '../subjects/math/brief.md'
 import mathGraph from '../subjects/math/graph.json'
-import type { Node } from './forms'
+import type { Idea } from './record'
 
 export interface Topic {
   label: string
@@ -38,10 +38,9 @@ export interface Subject {
   math?: boolean // the learner's box mixes text and math (src/components/MathBox.svelte)
   writing: string // this course's conventions: when to use which widget, how to set words out
   map: string
-  nodes: Node[]
+  nodes: Idea[]
   topics: Topic[]
   intro: Intro
-  judge: { built: string; echo: string; wrong: string; incidental: string }
   fallback: string // the reminder's title when there's nothing better
 }
 
@@ -51,10 +50,10 @@ interface Graph {
 
 // The map in the prompt: the brief, then the stages with each concept's note.
 function map(brief: string, g: Graph) {
-  const stages = g.stages.map((s, i) => `### Stage ${i + 1}: ${s.name}\n${s.about}\n${s.concepts.map((c) => `- ${c.name}: ${c.note}`).join('\n')}`)
+  const stages = g.stages.map((s, i) => `### Stage ${i + 1}: ${s.name}\n${s.about}\n${s.concepts.map((c) => `- ${c.id}: ${c.name}${c.requires.length ? ` (needs ${c.requires.join(', ')})` : ''}. ${c.note}`).join('\n')}`)
   return `${brief.trim()}\n\n## The map, in order\n\n${stages.join('\n\n')}`
 }
-const nodes = (g: Graph): Node[] => g.stages.flatMap((s) => s.concepts.map((c) => ({ id: c.id, kind: 'concept', name: c.name, requires: c.requires })))
+const nodes = (g: Graph): Idea[] => g.stages.flatMap((s) => s.concepts.map((c) => ({ id: c.id, kind: 'concept', name: c.name, requires: c.requires })))
 
 const NATIVE = (name: string) =>
   `${name} speaks English as their first language and reads well. They may be young or an adult; the conversation will tell you, and their notes may say.`
@@ -87,12 +86,6 @@ In your own writing, split a word into syllables with hyphens (*rab-bit*), put a
       body: "You already read and write English. Here we'll work out why it's spelled the way it is: syllables, the rules most words follow, and the old roots inside long words. Your tutor shows you a few words and asks what you notice. You'll guess, get some wrong, and work it out.",
       small: "Start at the beginning, or bring long words from a book you're reading.",
     },
-    judge: {
-      built: 'they split "rabbit" into rab-bit and said why, predicted "hopping" from hop + ing, or worked out what "portable" means from its parts',
-      echo: '"oh, so the e makes the vowel long" right after the tutor said so, or a yes to "so it doubles, right?"',
-      wrong: 'they wrote "hopeing", or said the root of "spectator" means speak',
-      incidental: 'Spelling a word right in a message about something else isn\'t evidence. What counts is what they do when the question is about the word.',
-    },
     fallback: 'A few words today?',
   },
   'en-sentences': {
@@ -120,13 +113,6 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
       title: 'Hello!',
       body: "You already speak English. Here we'll work out how it's built: what each word is doing in a sentence, why some sentences sound wrong, and how to build the sentence you want. Your tutor shows you a sentence and asks what you notice. You'll guess, get some wrong, and work it out.",
       small: "Start at the beginning, or bring sentences from a book you're reading, or something you wrote.",
-    },
-    judge: {
-      built: 'they found the subject of a sentence they hadn\'t seen, named "quickly" as an adverb and said what it tells us, or joined two sentences with "which" and put the commas in',
-      echo: 'saying "so it\'s the direct object" right after the tutor said it, or a yes to "is that the subject?"',
-      wrong: 'they called "running" a verb in "Running is fun", or fixed a comma splice by adding another comma',
-      incidental:
-        "Every sentence they write uses grammar. A correct sentence written while talking about something else isn't evidence, and neither is a slip in a casual message. What counts is what they do when the question is about the sentence.",
     },
     fallback: 'A sentence or two today?',
   },
@@ -156,13 +142,6 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
       title: 'Hello!',
       body: "Here we'll work math out rather than memorize it: fractions, percent, powers, algebra, and how to do much of it in your head. Your tutor gives you a problem and asks how you'd go about it. You'll guess, get some wrong, and work it out.",
       small: 'To write math, tap ∑ next to the box: / makes a fraction from what you just typed, ^ a power, and a space steps out of either.',
-    },
-    judge: {
-      built: 'they worked out that 2 omelets for 3 people is \\(\\frac{2}{3}\\) each, found how many halves fit in 3 by counting, or explained why the pieces have to be the same size before you add',
-      echo: 'saying "so it\'s two thirds" right after the tutor cut the omelets into thirds and counted the pieces, or a yes to "so we flip it and multiply?"',
-      wrong: 'they added \\(\\frac{1}{2} + \\frac{1}{3}\\) and got \\(\\frac{2}{5}\\), or said \\(2^3\\) is 6',
-      incidental:
-        "A slip of arithmetic inside a right method (7 × 8 = 54 in the middle of a fraction problem) doesn't make the idea wrong: the idea is built, and the slip is wrong on the arithmetic it was. A bare right answer counts only when it couldn't easily be a guess: picking one of two options shows nothing, and neither does an answer the tutor's question all but gave. Numbers in a message about something else aren't evidence.",
     },
     fallback: 'A problem or two today?',
   },

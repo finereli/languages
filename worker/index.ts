@@ -10,8 +10,7 @@ import { build, compress, compressIdle, forget, insert, messages, validZone } fr
 import { BOOK, Reader, markerStream, story, type Mark } from './books'
 import { collect, words } from './words'
 import { pushRoutes, sendDue } from './reminders'
-import { alertIfNear, judge, judgeIdle, map, mapBlock } from './graph'
-import { AUDIT_CRON, auditAll } from './audit'
+import { Notebook, RECORD_TOOLS, checkRecords, record } from './record'
 import { type SpeechEnv, say } from './speech'
 import { guideTool, usedLine } from './guide'
 import { braced } from '../src/lib/widgets'
@@ -25,7 +24,7 @@ export interface Env extends SpeechEnv {
   VAPID_PUBLIC_KEY: string
   VAPID_PRIVATE_KEY: string
   VAPID_SUBJECT: string
-  ALERT_EMAIL?: SendEmail // Eli's email when a learner nears the end of the map (worker/notify.ts)
+  ALERT_EMAIL?: SendEmail // Eli's email when a tutor isn't keeping its record (worker/notify.ts)
   ALERT_TO?: string
   ALERT_FROM?: string
 }
@@ -143,10 +142,10 @@ export default {
       return error(e.message, e.code === 'key' ? 400 : e.code === 'credits' ? 402 : 502, e.code)
     }
   },
-  // The daily reminders, compressing quiet conversations, and tracking what a
-  // failed run missed (wrangler.jsonc crons).
-  async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext) {
-    ctx.waitUntil(event.cron === AUDIT_CRON ? auditAll(env.DB, env) : Promise.all([sendDue(env.DB, env), compressIdle(env.DB), judgeIdle(env.DB, env)]))
+  // The daily reminders, compressing quiet conversations, and checking that
+  // the tutors keep their records (wrangler.jsonc crons).
+  async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
+    ctx.waitUntil(Promise.all([sendDue(env.DB, env), compressIdle(env.DB), checkRecords(env.DB, env)]))
   },
 } satisfies ExportedHandler<Env>
 
@@ -239,9 +238,9 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
     if (!u.openrouter_key) return error('Connect OpenRouter first, in Settings.', 400, 'key')
     // The tutor is Sonnet: the prompt is written and tuned for it.
     const model = MODELS[DEFAULT_MODEL]
-    const mapNotes = await map(env.DB, sub, lang.code).then((m) => mapBlock(m, lang.code)).catch((e) => (console.error('map', String(e)), ''))
+    const kept = await record(env.DB, sub, lang, tz)
     const notes = await env.DB.prepare('SELECT notes FROM course_notes WHERE user_sub = ? AND lang = ?').bind(sub, lang.code).first<string>('notes')
-    const system = tutorPrompt(lang, firstName(user), notes ?? '')
+    const system = tutorPrompt(lang, firstName(user), notes ?? '', kept.before)
     const marks = (await env.DB.prepare('SELECT story, next, updated_at FROM reading WHERE user_sub = ? AND lang = ? AND book = ?').bind(sub, lang.code, BOOK.id).all<Mark>()).results
     const reader = new Reader(isLanguage(lang) && lang.book ? marks : [])
     const now = Date.now()
@@ -250,8 +249,8 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
     // text back to them.
     await env.DB.batch([insert(env.DB, sub, lang.code, 'user', text, now, tz), env.DB.prepare('UPDATE users SET tz = ? WHERE sub = ?').bind(tz, sub)])
     const mine = await env.DB.prepare("SELECT MAX(seq) AS s FROM messages WHERE user_sub = ? AND lang = ? AND role = 'user'").bind(sub, lang.code).first<number>('s')
-    const turns = await build(env.DB, sub, lang.code, system, model.id, reminder(lang, reader.state(), mapNotes))
-    const request = { model: model.id, max_tokens: 8000, messages: turns, tools: [GUIDE.definition] }
+    const turns = await build(env.DB, sub, lang.code, system, model.id, reminder(lang, reader.state(), kept.today))
+    const request = { model: model.id, max_tokens: 8000, messages: turns, tools: [GUIDE.definition, ...RECORD_TOOLS] }
     if (path === '/prompt') {
       await env.DB.prepare('DELETE FROM messages WHERE user_sub = ? AND lang = ? AND seq = ?').bind(sub, lang.code, mine).run()
       return json(request)
@@ -265,21 +264,8 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
     if (cost) await env.DB.prepare('UPDATE users SET total_cost = total_cost + ? WHERE sub = ?').bind(cost, sub).run()
     return json({ words: await words(env.DB, sub, lang.code) })
   }
-  // Where the learner is on the concept graph (worker/graph.ts), after
-  // reading anything not judged yet.
-  if (path === '/graph' && method === 'GET') {
-    let cost = 0
-    for (let i = 0; i < 10; i++) {
-      const before = await env.DB.prepare('SELECT judged_seq FROM graph_progress WHERE user_sub = ? AND lang = ?').bind(sub, lang.code).first<number>('judged_seq')
-      cost += await judge(env.DB, sub, lang.code, u.openrouter_key)
-      const after = await env.DB.prepare('SELECT judged_seq FROM graph_progress WHERE user_sub = ? AND lang = ?').bind(sub, lang.code).first<number>('judged_seq')
-      if (after === before) break
-    }
-    if (cost) await env.DB.prepare('UPDATE users SET total_cost = total_cost + ? WHERE sub = ?').bind(cost, sub).run()
-    const m = await map(env.DB, sub, lang.code)
-    await alertIfNear(env.DB, env, sub, lang.code, m).catch((e) => console.error('alert', String(e)))
-    return json(m)
-  }
+  // The tutor's record of this learner, as it reads it (worker/record.ts).
+  if (path === '/record' && method === 'GET') return json(await record(env.DB, sub, lang, tz))
   // English for a passage, for the card's translation. Made once, kept for everyone.
   if (path === '/translate' && method === 'GET') {
     const s = story(url.searchParams.get('story') ?? '')
@@ -330,11 +316,12 @@ function reply(env: Env, ctx: ExecutionContext, sub: string, lang: string, u: Us
         }
       )
       const { tools: _, ...ask } = request
-      const r = await stream(u.openrouter_key!, ask, out.push, [GUIDE])
+      const notebook = new Notebook(env.DB, sub, lang)
+      const r = await stream(u.openrouter_key!, ask, out.push, [GUIDE, ...notebook.tools()])
       out.end()
       // In Workers Logs: what the cache saved on each reply (cached and
       // written are parts of in).
-      console.log(JSON.stringify({ event: 'usage', who: sub.slice(0, 6), course: lang, model: request.model, ...r.usage }))
+      console.log(JSON.stringify({ event: 'usage', who: sub.slice(0, 6), course: lang, model: request.model, logged: notebook.entries.length, ...r.usage }))
       text = braced(text.replace(/\n{3,}/g, '\n\n').trim())
       // The history keeps only what the tutor said, so a note records that it
       // read the guide; otherwise it rechecks next turn. The app hides it.
@@ -343,6 +330,7 @@ function reply(env: Env, ctx: ExecutionContext, sub: string, lang: string, u: Us
       const now = Date.now()
       await env.DB.batch([
         insert(env.DB, sub, lang, 'assistant', text, now, tz),
+        ...notebook.save(mine, now, tz),
         ...[...reader.changed].map((id) =>
           env.DB.prepare('INSERT OR REPLACE INTO reading (user_sub, lang, book, story, next, updated_at) VALUES (?, ?, ?, ?, ?, ?)').bind(sub, lang, BOOK.id, id, reader.marks.get(id), id === reader.current ? now + 1 : now)
         ),
@@ -355,9 +343,7 @@ function reply(env: Env, ctx: ExecutionContext, sub: string, lang: string, u: Us
       open = false
       const cost =
         (await compress(env.DB, sub, courseOf(lang), u.openrouter_key!, learner).catch((e) => (console.error('compress', String(e)), 0))) +
-        (isLanguage(courseOf(lang)) ? await collect(env.DB, sub, lang, u.openrouter_key).catch((e) => (console.error('words', String(e)), 0)) : 0) +
-        (await judge(env.DB, sub, lang, u.openrouter_key).catch((e) => (console.error('judge', String(e)), 0)))
-      await alertIfNear(env.DB, env, sub, lang, await map(env.DB, sub, lang)).catch((e) => console.error('alert', String(e)))
+        (isLanguage(courseOf(lang)) ? await collect(env.DB, sub, lang, u.openrouter_key).catch((e) => (console.error('words', String(e)), 0)) : 0)
       if (cost) await env.DB.prepare('UPDATE users SET total_cost = total_cost + ? WHERE sub = ?').bind(cost, sub).run()
     } catch (e) {
       await env.DB.prepare('DELETE FROM messages WHERE user_sub = ? AND lang = ? AND seq = ?').bind(sub, lang, mine).run()

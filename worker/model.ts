@@ -93,8 +93,10 @@ export interface Usage {
 // and what runs when it's called. The result goes back as text and the
 // reply carries on in the same stream (worker/guide.ts, the pwa kit's
 // guide item, has the app guide).
-export type { AgentTool as Tool } from './guide'
-import type { AgentTool as Tool } from './guide'
+// A quiet tool only takes something down (worker/record.ts), so when the
+// model calls it after its reply, the reply is finished.
+export type Tool = AgentTool & { quiet?: boolean }
+import type { AgentTool } from './guide'
 type ToolDelta = { index?: number; id?: string; function?: { name?: string; arguments?: string } }
 
 // A streamed reply: each piece goes to onPiece; resolves with the whole text
@@ -117,7 +119,8 @@ export async function stream(key: string, request: Record<string, unknown>, onPi
     usage.cached += r.usage.cached
     usage.written += r.usage.written
     if (!r.calls.length) break
-    used.push(...r.calls.map((c) => c.name))
+    const quiet = (name: string) => !!tools.find((t) => t.definition.function.name === name)?.quiet
+    used.push(...r.calls.map((c) => c.name).filter((n) => !quiet(n)))
     const results = await Promise.all(
       r.calls.map(async (c) => {
         const tool = tools.find((t) => t.definition.function.name === c.name)
@@ -129,6 +132,7 @@ export async function stream(key: string, request: Record<string, unknown>, onPi
         return { role: 'tool', tool_call_id: c.id, content }
       })
     )
+    if (text.trim() && r.calls.every((c) => quiet(c.name))) break
     messages = [
       ...messages,
       { role: 'assistant', content: r.text || null, tool_calls: r.calls.map((c) => ({ id: c.id, type: 'function', function: { name: c.name, arguments: c.arguments || '{}' } })) },

@@ -60,7 +60,7 @@ export const concepts: Concept[] = [
   { id: "од-from", kind: "function-word", name: "од - 'from'", words: ["од"], requires: ["cyrillic-typing"], frequency: 5, complexity: 1 },
 
   // === Module 2: Wanting, having, speaking, working, да ===
-  { id: "verb-м-first-person", kind: "pattern", name: "The I-form always ends in -м (сакам, имам, учам)", requires: ["сум-present", "pronoun-subject"], frequency: 5, complexity: 1 },
+  { id: "verb-м-first-person", kind: "pattern", name: "The I-form always ends in -м (сакам, имам, учам), and it's the verb's name; other endings say who", requires: ["сум-present", "pronoun-subject"], frequency: 5, complexity: 1 },
   { id: "verb-а-group", kind: "grammar", name: "А-group verb conjugation (сакам pattern, they-form -аат)", requires: ["verb-м-first-person", "pronoun-subject"], frequency: 5, complexity: 3 },
   { id: "verb-и-group", kind: "grammar", name: "И-group verb conjugation (учам pattern: учиш, учи)", requires: ["verb-а-group"], frequency: 5, complexity: 3 },
   { id: "definite-neuter", kind: "grammar", name: "Neuter definite article -то (кафето)", requires: ["cyrillic-typing"], frequency: 5, complexity: 2 },

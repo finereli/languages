@@ -67,7 +67,8 @@ export const concepts: Concept[] = [
   { id: "adj-agreement", kind: "grammar", name: "Adjectives agree: новый, новая, новое, новые", requires: ["noun-gender"], frequency: 5, complexity: 2 },
 
   // === Stage 3: verbs in the present ===
-  { id: "verb-1st-conj", kind: "grammar", name: "The знать family: знаю, знаешь, знает, знаем, знаете, знают", requires: ["pronoun-subject"], frequency: 5, complexity: 3 },
+  { id: "verb-families", kind: "grammar", name: "A verb's name ends in -ть (знать, говорить), and other endings say who", requires: ["pronoun-subject"], frequency: 5, complexity: 2 },
+  { id: "verb-1st-conj", kind: "grammar", name: "The знать family: знаю, знаешь, знает, знаем, знаете, знают", requires: ["verb-families"], frequency: 5, complexity: 3 },
   { id: "verb-2nd-conj", kind: "grammar", name: "The говорить family: говорю, говоришь, говорит... говорят", requires: ["verb-1st-conj"], frequency: 5, complexity: 3 },
   { id: "verb-irregular", kind: "grammar", name: "Verbs of their own: хочу, хочешь, хотим; ем, ешь, едим", requires: ["verb-1st-conj"], frequency: 5, complexity: 3 },
   { id: "verb-infinitive", kind: "grammar", name: "An infinitive after хочу, могу, люблю (хочу спать)", requires: ["verb-irregular"], frequency: 5, complexity: 2 },

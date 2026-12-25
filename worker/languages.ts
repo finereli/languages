@@ -1,25 +1,14 @@
-// The languages Mundo teaches. Each brings its map (sections 1 and 2 of the
-// course brief we wrote for its app), its concept graph and the parallels
-// with other languages (from the same course), a line about the learner,
-// the examples the tutor and the judge are given, and its voice.
+// The languages Mundo teaches. Each brings its map (a brief that's stance
+// only, and the graph of ideas), a line about the learner, the examples the
+// tutor is given, and its voice.
 import portugueseBrief from '../languages/pt/brief.md'
 import macedonianBrief from '../languages/mk/brief.md'
 import russianBrief from '../languages/ru/brief.md'
 import { concepts as ptConcepts } from '../languages/pt/concepts'
 import { concepts as mkConcepts } from '../languages/mk/concepts'
-import { crossLanguage as mkCross } from '../languages/mk/cross-language'
 import { concepts as ruConcepts } from '../languages/ru/concepts'
-import { crossLanguage as ruCross } from '../languages/ru/cross-language'
-import ptOverlay from '../graph/overlay.json'
-import ptParallels from '../graph/parallels.json'
-import { type Node, type Overlay, withOverlay } from './forms'
+import { type Idea, mapLines } from './record'
 import type { Intro, Topic } from './subjects'
-
-export interface Parallel {
-  relation: string // shared, false-friend, divergent, absent
-  note: string
-}
-export type Parallels = Record<string, { name: string; concepts: Record<string, Parallel> }>
 
 // Latin letters typed into Cyrillic as you go (src/lib/translit.ts, which
 // has the same type and explains the contexts).
@@ -39,14 +28,7 @@ export interface Language {
   speech: { voice: string; locale: string }
   learner: (name: string) => string
   map: string
-  // The map is an old course app's brief, written for its lesson writers,
-  // with app mechanics and respellings the tutor should ignore.
-  appMap?: boolean
-  nodes: Node[] // the course graph, with Mundo's overlay
-  untracked: RegExp // grammar typing can't show (sounds, stress, letters)
-  parallels: Parallels
-  // Folds what a phone keyboard drops, for matching typed words to forms.
-  fold: (s: string) => string
+  nodes: Idea[] // the course's graph
   // The prompt's examples, in this language.
   hear: string // a phrase in [[...]]
   sound: string // why sound matters here
@@ -54,10 +36,6 @@ export interface Language {
   placement: string // a first message that shows they aren't starting from zero
   signs: string // the signs topic, with a few signs
   book: boolean // the 1877 book (worker/books.ts) is in this language
-  // The judge's and the audit's.
-  standard: string
-  extend: string // where a new word's forms go, for the judge's helper
-  judge: { cells: string; wrong: string; typos: string; skip: string; grammar: string; other: string; unaccented?: string }
   fallback: string // the reminder's title when there's nothing better
   translit?: Translit
   typing?: string // what the tutor tells them about typing it, early on
@@ -66,33 +44,12 @@ export interface Language {
   intro: Intro
 }
 
-// The brief's sections 1 (what's different) and 2 (the lesson plan); its
-// section 3 is house rules for the app's writers.
-function sections(brief: string, from: string, to: string) {
-  const a = brief.indexOf(from)
-  const b = brief.indexOf(to, a + 1)
-  return brief.slice(a, b < 0 ? undefined : b).trim()
+// The map in the prompt: the brief (its sections 1 and 2), then the ideas in
+// the graph with what each rests on. Words are left off: the tutor knows
+// them, and picks them from the topic.
+function map(brief: string, nodes: Idea[]) {
+  return `${brief.slice(brief.indexOf('## 1.')).trim()}\n\n## The ideas, and what each rests on\n\n${mapLines(nodes)}`
 }
-
-// Strips accents, for a Latin alphabet: a phone keyboard drops them.
-const foldLatin = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC')
-// Macedonian: only the graves (нѐ, ѝ) and stress marks fold. Never
-// NFD-decompose a whole word: ќ and ѓ would come apart into к and г.
-// Russian: ё is often written е, and a stress mark (молоко́) is the
-// tutor's, never the learner's. Never NFD-decompose: й would come apart.
-const foldRu = (s: string) => s.replace(/ё/g, 'е').replace(/Ё/g, 'Е').replace(/\u0301/g, '')
-const foldMk = (s: string) => s.replace(/[ѐ]/g, 'е').replace(/[ѝ]/g, 'и').replace(/[\u0300\u0301]/g, '')
-
-// The course apps' cross-language notes ({concept: {ru: {...}, he: {...}}})
-// turned around to Mundo's shape ({ru: {name, concepts}}).
-function byLanguage(cross: Record<string, Record<string, Parallel | undefined>>, names: Record<string, string>): Parallels {
-  const out: Parallels = {}
-  for (const [code, name] of Object.entries(names)) out[code] = { name, concepts: {} }
-  for (const [id, langs] of Object.entries(cross)) for (const [code, p] of Object.entries(langs)) if (p && out[code]) out[code].concepts[id] = p
-  return out
-}
-
-const { note: _, ...ptParallelsOnly } = ptParallels as Record<string, unknown>
 
 export const LANGUAGES: Record<string, Language> = {
   pt: {
@@ -104,12 +61,8 @@ export const LANGUAGES: Record<string, Language> = {
     speech: { voice: 'pt-PT-RaquelNeural', locale: 'pt-PT' },
     learner: (name) =>
       `${name} speaks English and is living near Coimbra, in central Portugal, for a few months with their family. They want to follow what people say, get by in shops and cafés, talk to the neighbours, and read. Teach the Portuguese of Portugal, never Brazil's: Brazilian forms creep in easily (você in direct address, estou falando, ônibus, celular), so check yourself.`,
-    map: sections(portugueseBrief, '## 1.', '## 3.'),
-    appMap: true,
-    nodes: withOverlay(ptConcepts as unknown as Node[], ptOverlay as unknown as Overlay),
-    untracked: /^(sound-|stress-|cognate-)/,
-    parallels: ptParallelsOnly as unknown as Parallels,
-    fold: foldLatin,
+    map: map(portugueseBrief, ptConcepts as unknown as Idea[]),
+    nodes: ptConcepts as unknown as Idea[],
     hear: '[[boa tarde]]',
     sound: 'European Portuguese spelling and sound part ways more than in most languages: unstressed vowels shrink even in careful speech, so a learner who can read a word may not recognize it said.',
     spelling: 'point out a missing accent in passing, in a few words (*terrível*, with the accent on the *í*): the accent is part of the word, and sloppy spelling sets in early if nobody minds it. Some accents make a different word (*e* and, *é* is), and those are worth a moment more. Other typos, let go, so the attention stays on the language',
@@ -117,19 +70,6 @@ export const LANGUAGES: Record<string, Language> = {
     signs:
       'Reading signs, on the road and around town, so they understand what they pass while driving or walking: SAÍDA, PORTAGEM, OBRAS, DESVIO, PROIBIDO ESTACIONAR, PUXE and EMPURRE, FECHADO PARA ALMOÇO. Signs are short and real, so a beginner can read one early, and each one they can read is a small win out in the street. Show a sign as a quote line: > PROIBIDO ESTACIONAR',
     book: true,
-    standard:
-      "Portugal's, not Brazil's: a Brazilian form they wrote as Portuguese is wrong (você said to the person they're talking to, estou falando, me chamo), though você about someone else, or as a word they're asking about, isn't",
-    extend:
-      'Gender is "m" or "f". No articles in forms. A noun\'s plural goes under "plural-s"; an adjective\'s feminine under "adj-gender"; a verb\'s present under its conjugation\'s present (verb-ar-present, verb-er-present, verb-ir-present), its past under past-ar or past-er-ir, its imperfect under imperfect. Portugal\'s spelling (1990 agreement) and conjugations, tu forms included.',
-    judge: {
-      cells: 'comer × past-er-ir for "comi", queria-polite × word for the polite "queria"',
-      wrong: 'quero for queres, um for uma, the infinitive for the conjugated verb',
-      typos: 'agua, iogurt, cafe',
-      skip: '"queria" as a polite request is queria-polite, not querer × imperfect, unless they mean the past',
-      grammar: 'pronoun-drop when they write "quero" without eu, gostar-de when they write "gosto de", adj-gender when an adjective agrees',
-      unaccented: '"da" is of the, "dá" gives; "e" is and, "é" is is',
-      other: '"iogurt" is lemma "iogurte", built, fix "iogurte". A Spanish or Brazilian form they wrote as Portuguese ("una", "você" in direct address) is wrong, with Portugal\'s form as the fix.',
-    },
     fallback: 'A little Portuguese today?',
     widgets: ['choose', 'blanks', 'end'],
     topics: [
@@ -152,12 +92,8 @@ export const LANGUAGES: Record<string, Language> = {
     speech: { voice: 'mk-MK-MarijaNeural', locale: 'mk-MK' },
     learner: (name) =>
       `${name} speaks English and is learning Macedonian, to read it, follow it and talk to people in it. Teach the standard language of North Macedonia, in Cyrillic. Bulgarian and Serbian forms creep in easily (съм for сум, я for ја, the Bulgarian article), so check yourself.`,
-    appMap: true,
-    map: `This map was written for a Macedonian course adapted from a Bulgarian one, so it often describes Macedonian against Bulgarian. The learner is an English speaker: bring Bulgarian in only if they know it.\n\n${sections(macedonianBrief, '## 1.', '## 3.')}`,
-    nodes: mkConcepts as unknown as Node[],
-    untracked: /^(cyrillic-|stress-|cognate-|final-devoicing)|-letters?$/,
-    parallels: byLanguage(mkCross as unknown as Record<string, Record<string, Parallel>>, { ru: 'Russian', he: 'Hebrew', bg: 'Bulgarian' }),
-    fold: foldMk,
+    map: map(macedonianBrief, mkConcepts as unknown as Idea[]),
+    nodes: mkConcepts as unknown as Idea[],
     hear: '[[добар ден]]',
     sound:
       'Macedonian is spelled the way it sounds, one letter to one sound, so once they can read the letters, reading and hearing help each other. What needs the ear is the stress (on the third syllable from the end in native words, wherever the word grows) and the soft ќ and ѓ, which English lacks.',
@@ -167,18 +103,6 @@ export const LANGUAGES: Record<string, Language> = {
     signs:
       'Reading signs and shop fronts, which is the best practice there is for the alphabet: ИЗЛЕЗ, ВЛЕЗ, ОТВОРЕНО, ЗАТВОРЕНО, АПТЕКА, ПЕКАРА, ЦЕНТАР. Signs are short and real, so a beginner can read one early, and each one they work out letter by letter is a small win. Show a sign as a quote line: > ОТВОРЕНО',
     book: false,
-    standard:
-      "the standard language of North Macedonia: a Bulgarian or Serbian form they wrote as Macedonian is wrong (съм for сум, я for ја), and so is Cyrillic from another alphabet (й for ј). Latin letters standing for the Cyrillic (kafe for кафе) are not wrong",
-    extend:
-      'Gender is "м", "ж" or "ср". A noun\'s plural goes under "noun-plural-basic"; its definite form under definite-masc, definite-fem or definite-neuter, by its gender; an adjective\'s other genders and plural under "adj-agreement", its definite forms under "adj-definite". Cyrillic only, in the standard spelling.',
-    judge: {
-      cells: 'кафе × definite-neuter for "кафето", сум-present × word for "сум"',
-      wrong: 'сум for си, кафе for кафето when they mean the coffee, the Bulgarian съм for сум',
-      typos: 'кафе typed as kafe, нѐ typed as не when it plainly means us',
-      skip: '"не" as "not" is the negation, not нѐ (us), unless they mean us',
-      grammar: 'pronoun-drop when they write "сакам" without јас, треба-да when they write "треба да", adj-agreement when an adjective agrees',
-      other: '"kafeto" is lemma "кафе", built, fix "кафето" (Latin letters are fine; the lemma is always in Cyrillic). A Bulgarian, Serbian or Russian form they wrote as Macedonian ("съм", "я") is wrong, with the Macedonian form as the fix.',
-    },
     fallback: 'A little Macedonian today?',
     widgets: ['choose', 'blanks', 'end'],
     topics: [
@@ -217,11 +141,8 @@ export const LANGUAGES: Record<string, Language> = {
     speech: { voice: 'ru-RU-SvetlanaNeural', locale: 'ru-RU' },
     learner: (name) =>
       `${name} speaks English and is learning Russian from nothing, to talk with people, follow what they say and read. Teach the Russian people speak in Russia today, in Cyrillic: what a Russian would say to a friend or in a shop, not the stiff phrases of old textbooks. A native speaker reads these conversations, so write only sentences a Russian would actually say. Russian makes speakers choose a gender for themselves (я был, я была; я рад, я рада): the first time it matters, ask which they want, and don't guess from their name.`,
-    map: sections(russianBrief, '## 1.', '## 3.'),
-    nodes: ruConcepts as unknown as Node[],
-    untracked: /^(cyrillic-|sound-|cognate-)/,
-    parallels: byLanguage(ruCross as unknown as Record<string, Record<string, Parallel>>, { he: 'Hebrew', mk: 'Macedonian', bg: 'Bulgarian', pt: 'European Portuguese' }),
-    fold: foldRu,
+    map: map(russianBrief, ruConcepts as unknown as Idea[]),
+    nodes: ruConcepts as unknown as Idea[],
     hear: '[[привет]]',
     sound:
       'Russian stress is never written, it moves as a word changes (рука, руку), and it changes how the vowels sound: an unstressed о sounds like а (молоко). So a word they have only read is a word they cannot read aloud yet: mark the stress until they know it.',
@@ -231,19 +152,6 @@ export const LANGUAGES: Record<string, Language> = {
     signs:
       'Reading signs and shop fronts, which is the best practice there is for the letters: ВХОД, ВЫХОД, ОТКРЫТО, ЗАКРЫТО, АПТЕКА, МЕТРО, КАССА, ПРОДУКТЫ, ОСТОРОЖНО. Signs are short and real, so a beginner can read one early, and each one they work out letter by letter is a small win. Show a sign as a quote line: > ВЫХОД',
     book: false,
-    standard:
-      'Russian as spoken in Russia today, in the standard spelling: a Ukrainian, Bulgarian or Macedonian form they wrote as Russian is wrong, and so is a letter from another Cyrillic alphabet (і for и, ј for й). Latin letters standing for the Cyrillic (privet for привет) are not wrong, and neither is е written for ё',
-    extend:
-      'Gender is "м", "ж" or "ср". A noun\'s accusative singular goes under "acc-case" ("acc-animate" for a masculine person or animal), its prepositional under "prep-location", its genitive under "genitive", its instrumental under "instr-с", its dative under "dative-noun", its plural under "noun-plural", its genitive plural under "gen-plural". A verb\'s "base" is its infinitive; its present under verb-1st-conj, verb-2nd-conj or verb-irregular; its past under past-tense; a perfective verb\'s future under future-perfective; requests under imperative. The two verbs of an aspect pair are separate nodes. An adjective\'s "base" is its masculine; its feminine, neuter and plural under "adj-agreement", its other case forms under "adj-cases". Cyrillic only, in the standard spelling with ё.',
-    judge: {
-      cells: 'вода × acc-case for "воду", знать × verb-1st-conj for "знаю"',
-      wrong: 'вода for воду after хочу, знает for знаю after я, Москва for Москве after в, a Ukrainian or Bulgarian form',
-      typos: 'еще for ещё, малако for молоко, privet typed in Latin letters',
-      skip: '"нет" meaning no is the word нет, not нет-genitive, unless it means there isn\'t any; "его" meaning his is a possessive, not pronoun-genitive or pronoun-accusative; "дома" meaning at home is the word дома, not дом × genitive',
-      grammar: 'no-be-present when they write "Я студент" with no verb, acc-case when they write "хочу воду", past-tense when they write "я была"',
-      unaccented: '"все" is everyone, "всё" everything',
-      other: '"vodu" is lemma "вода", built, fix "воду" (Latin letters are fine; the lemma is always in Cyrillic). A Ukrainian, Bulgarian or Macedonian form they wrote as Russian is wrong, with the Russian form as the fix.',
-    },
     fallback: 'A little Russian today?',
     widgets: ['choose', 'blanks', 'end'],
     topics: [

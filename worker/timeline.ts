@@ -187,8 +187,8 @@ export async function build(db: D1Database, sub: string, lang: string, system: s
 // The story of the conversation, as Slow Reader keeps it, not a ledger of
 // what was learned: the learner's tangents and questions are how they learn,
 // and the tutor builds on them ("remember when you asked why..."). What they
-// know for sure belongs in a record edited in place (memory, later), since
-// every roll-up would wear it down.
+// know is in the record (worker/record.ts), since every roll-up would wear
+// it down.
 // What to keep word for word: the language, or the cases they worked on.
 const VERBATIM = (c: Course) => (c.kind === 'language' ? `every ${c.name} word and phrase` : 'the words and sentences they worked on')
 const SUMMARY_SYSTEM = (lang: Course, learner: string) =>
@@ -260,7 +260,7 @@ export async function compressIdle(db: D1Database, now = Date.now()): Promise<vo
     await db
       .prepare(
         `SELECT p.user_sub, p.lang, u.openrouter_key, (SELECT m.created_at FROM messages m WHERE m.user_sub = p.user_sub AND m.lang = p.lang ORDER BY m.seq DESC LIMIT 1) AS last
-         FROM graph_progress p JOIN users u ON u.sub = p.user_sub WHERE u.openrouter_key IS NOT NULL`
+         FROM (SELECT DISTINCT user_sub, lang FROM messages) p JOIN users u ON u.sub = p.user_sub WHERE u.openrouter_key IS NOT NULL`
       )
       .all<{ user_sub: string; lang: string; openrouter_key: string; last: number | null }>()
   ).results
@@ -273,5 +273,5 @@ export async function compressIdle(db: D1Database, now = Date.now()): Promise<vo
 }
 
 export async function forget(db: D1Database, sub: string, lang: string) {
-  await db.batch(['messages', 'summaries', 'reading', 'words', 'evidence', 'graph_progress'].map((t) => db.prepare(`DELETE FROM ${t} WHERE user_sub = ? AND lang = ?`).bind(sub, lang)))
+  await db.batch(['messages', 'summaries', 'reading', 'words', 'record', 'map_changes', 'evidence', 'graph_progress'].map((t) => db.prepare(`DELETE FROM ${t} WHERE user_sub = ? AND lang = ?`).bind(sub, lang)))
 }

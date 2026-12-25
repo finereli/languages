@@ -449,7 +449,11 @@
   .view :global(.sqrt > .rad) { line-height: 1; }
   .view :global(.sqrt > .und) { border-top: 1.5px solid currentColor; padding: 0 0.1em; }
   .view :global(.ph) { display: inline-block; min-width: 0.7em; height: 1em; vertical-align: -0.1em; border: 1px dashed var(--accent-light); border-radius: 3px; }
-  .view :global(.caret) { display: inline-block; width: 0; height: 1.15em; vertical-align: -0.2em; border-left: 2px solid var(--accent); margin-right: -2px; visibility: hidden; }
+  /* The caret takes no room, and its bar is drawn over the line. A 2px border
+     with a -2px margin wasn't zero on phones that round the border down to
+     whole pixels: the 15 in 9/15 was a hair too wide, and broke in two. */
+  .view :global(.caret) { position: relative; display: inline-block; width: 0; height: 1.15em; vertical-align: -0.2em; visibility: hidden; }
+  .view :global(.caret::before) { content: ''; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--accent); }
   .focused .view :global([data-sel]) { background: color-mix(in srgb, var(--accent) 35%, transparent); }
   .focused .view :global(.caret) { visibility: visible; animation: caret 1.06s steps(1) infinite; }
   @keyframes caret { 50% { opacity: 0; } }

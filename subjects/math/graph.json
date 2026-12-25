@@ -43,6 +43,30 @@
           "note": "25 × 16: halve one, double the other, until it's easy (50 × 8, 100 × 4). Why doesn't the answer change? Then 5 × 48, 35 × 4."
         },
         {
+          "id": "teen-products",
+          "name": "Multiplying two teens",
+          "requires": [
+            "mental-split"
+          ],
+          "note": "17 × 14 as a rectangle, each side cut at 10: four pieces. Three of them have a side of 10: how many tens is that altogether? 21, which is 17 + 4, and then 7 × 4 on top. Let them find that shortcut from a case or two, then try 13 × 18. The same rectangle comes back in algebra."
+        },
+        {
+          "id": "teen-squares",
+          "name": "Squares as landmarks",
+          "requires": [
+            "teen-products"
+          ],
+          "note": "12 × 12, then 15 × 15. The squares from 11 × 11 to 19 × 19 are the few worth knowing by heart, since the others can be reached from them. If they know 15 × 15 is 225, what do they add to get 16 × 16? A row of 15, then a column of 16. Then 17 × 17 from there."
+        },
+        {
+          "id": "square-neighbours",
+          "name": "Neighbours of a square",
+          "requires": [
+            "teen-squares"
+          ],
+          "note": "15 × 15, then 14 × 16. 12 × 12, then 11 × 13. What do they notice? Have them predict 17 × 19 from 18 × 18. With counters they can see why: take the bottom row off a square, stand it up as a new column, and one counter is left over. Then a step further out: how far is 13 × 17 from 15 × 15?"
+        },
+        {
           "id": "order-of-operations",
           "name": "Order of operations",
           "requires": [
@@ -430,9 +454,11 @@
           "id": "expand-binomials",
           "name": "Multiplying two brackets",
           "requires": [
-            "distributive"
+            "distributive",
+            "teen-products",
+            "square-neighbours"
           ],
-          "note": "(x + 3)(x + 2) as a rectangle cut into four pieces. Then \\((a + b)^2\\), and \\((a + b)(a - b)\\), which is why \\(48 \\times 52 = 50^2 - 4\\) works in the head."
+          "note": "(x + 3)(x + 2) as a rectangle cut into four pieces, the way they did 17 × 14. Then \\((a + b)^2\\), and \\((a + b)(a - b)\\), which is why \\(48 \\times 52 = 50^2 - 4\\) works in the head, and why 14 × 16 is one less than 15 × 15."
         }
       ]
     },

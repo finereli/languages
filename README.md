@@ -326,7 +326,7 @@ those ten.
   "second and third a" (December 2026). The box has autocorrect off for
   this course, since it would spell for them, and they type with their
   device's own Hebrew keyboard.
-- Math (`math`, 66 concepts in ten stages, `subjects/math/`): from
+- Math (`math`, 69 concepts in ten stages, `subjects/math/`): from
   fractions to algebra, functions and logarithms, for learners who know
   the four operations. Earlier math comes alongside learning to read, and
   a chat doesn't suit it. Geometry and trigonometry rest on other ideas
@@ -341,7 +341,9 @@ those ten.
   with the bit of physics or economics a problem needs explained on the
   spot. Recall of times tables past ten is practice spread over days,
   which a chat isn't good at, so the tutor teaches ways to work them out
-  and recall is practised elsewhere. Math is written in LaTeX between
+  (`teen-products`, `teen-squares`, `square-neighbours`, which algebra
+  picks up again in `expand-binomials`) and recall is practised
+  elsewhere. Math is written in LaTeX between
   `\(` and `\)` (inline) or `\[` and `\]` (on its own line), never `$`,
   which is money; the `math` widget tells the tutor, and KaTeX draws it in
   both sides' bubbles (`lib/markdown.ts`, loaded only for a course with

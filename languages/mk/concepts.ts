@@ -8,6 +8,9 @@ export interface BaseConcept {
   requires: string[];
   frequency: number;
   complexity: number;
+  // How they meet it: examples first, then the idea, then new cases. Only
+  // where the tutor wouldn't think of it, since the map is in every prompt.
+  note?: string;
 }
 
 export interface GrammarConcept extends BaseConcept {
@@ -39,15 +42,15 @@ export const concepts: Concept[] = [
   { id: "ѕ-џ-letters", kind: "pattern", name: "The letters ѕ (dz) and џ (j)", requires: ["cyrillic-reading"], frequency: 3, complexity: 1 },
 
   // === Module 1: Cognates, to-be, negation, questions (stress-antepenult is introduced in m3l3) ===
-  { id: "cognate-ција", kind: "pattern", name: "-tion → -ција cognate pattern", requires: ["cyrillic-typing"], frequency: 4, complexity: 1 },
+  { id: "cognate-ција", kind: "pattern", name: "-tion → -ција cognate pattern", requires: ["cyrillic-typing"], frequency: 4, complexity: 1, note: "информација, ситуација: after two, let them build one from English." },
   { id: "cognate-ист", kind: "pattern", name: "-ist → -ист cognate pattern", requires: ["cyrillic-typing"], frequency: 3, complexity: 1 },
   { id: "cognate-ор", kind: "pattern", name: "-or → -ор cognate pattern", requires: ["cyrillic-typing"], frequency: 3, complexity: 1 },
-  { id: "stress-antepenult", kind: "grammar", name: "Antepenultimate stress rule (third syllable from the end)", requires: ["cyrillic-reading"], frequency: 5, complexity: 2 },
+  { id: "stress-antepenult", kind: "grammar", name: "Antepenultimate stress rule (third syllable from the end)", requires: ["cyrillic-reading"], frequency: 5, complexity: 2, note: "работа, планина, телефон: play them and count from the end. Then телефонот: ask what happened to the stress when the word grew." },
   { id: "сум-present", kind: "grammar", name: "сум - present tense (сум, си, е, сме, сте, се)", requires: ["cyrillic-typing"], frequency: 5, complexity: 3 },
   { id: "pronoun-subject", kind: "grammar", name: "Subject pronouns (јас, ти, тој, таа, тоа, ние, вие, тие)", requires: ["cyrillic-typing"], frequency: 5, complexity: 2 },
   { id: "feminine-ка", kind: "grammar", name: "Feminine profession suffix -ка (студентка)", requires: ["pronoun-subject"], frequency: 3, complexity: 1 },
   { id: "plural-и", kind: "grammar", name: "Basic plural with -и (person words)", requires: ["pronoun-subject"], frequency: 4, complexity: 2 },
-  { id: "pronoun-drop", kind: "grammar", name: "Pronoun dropping (verb tells you who)", requires: ["сум-present"], frequency: 5, complexity: 2 },
+  { id: "pronoun-drop", kind: "grammar", name: "Pronoun dropping (verb tells you who)", requires: ["сум-present"], frequency: 5, complexity: 2, note: "Once they have сум and си, ask what јас adds." },
   { id: "сум-position", kind: "grammar", name: "сум position: after the pronoun (Јас сум студент) or after the description (Студент сум)", requires: ["сум-present"], frequency: 5, complexity: 2 },
   { id: "neg-question", kind: "pattern", name: "Negative question не + verb + ли", requires: ["не-negation", "ли-question"], frequency: 4, complexity: 2 },
 
@@ -60,40 +63,42 @@ export const concepts: Concept[] = [
   { id: "од-from", kind: "function-word", name: "од - 'from'", words: ["од"], requires: ["cyrillic-typing"], frequency: 5, complexity: 1 },
 
   // === Module 2: Wanting, having, speaking, working, да ===
-  { id: "verb-м-first-person", kind: "pattern", name: "The I-form always ends in -м (сакам, имам, учам), and it's the verb's name; other endings say who", requires: ["сум-present", "pronoun-subject"], frequency: 5, complexity: 1 },
-  { id: "verb-а-group", kind: "grammar", name: "А-group verb conjugation (сакам pattern, they-form -аат)", requires: ["verb-м-first-person", "pronoun-subject"], frequency: 5, complexity: 3 },
-  { id: "verb-и-group", kind: "grammar", name: "И-group verb conjugation (учам pattern: учиш, учи)", requires: ["verb-а-group"], frequency: 5, complexity: 3 },
-  { id: "definite-neuter", kind: "grammar", name: "Neuter definite article -то (кафето)", requires: ["cyrillic-typing"], frequency: 5, complexity: 2 },
-  { id: "definite-fem", kind: "grammar", name: "Feminine definite article -та (водата)", requires: ["definite-neuter"], frequency: 5, complexity: 2 },
+  { id: "verb-м-first-person", kind: "pattern", name: "The I-form always ends in -м (сакам, имам, учам)", requires: ["сум-present", "pronoun-subject"], frequency: 5, complexity: 1, note: "сакам, имам, учам come as words. After two or three, ask what they share." },
+  { id: "verb-families", kind: "grammar", name: "There's no infinitive: a verb is listed by its he form (сака, учи, може), whose vowel shows its group, and other endings say who", requires: ["verb-м-first-person"], frequency: 5, complexity: 2, note: "They'll have сакам, сакаш, имам, учам as separate words. Put two forms of one verb side by side and ask what stays and what changes. Then сака and учи: the last vowel is the group, and it's what a dictionary shows. Then a verb they haven't met: гледа, so how would you say I watch, you watch?" },
+  { id: "verb-а-group", kind: "grammar", name: "А-group verb conjugation (сакам pattern, they-form -аат)", requires: ["verb-families", "pronoun-subject"], frequency: 5, complexity: 3, note: "One ending across several verbs (сакаш, имаш, гледаш), then the next, always to say something." },
+  { id: "verb-и-group", kind: "grammar", name: "И-group verb conjugation (учам pattern: учиш, учи)", requires: ["verb-а-group"], frequency: 5, complexity: 3, note: "учам looks like сакам, but it's учиш, учи. From one of those they can work out the rest, all but учат." },
+  { id: "definite-neuter", kind: "grammar", name: "Neuter definite article -то (кафето)", requires: ["cyrillic-typing"], frequency: 5, complexity: 2, note: "кафето, as a word that means *the coffee*. An early example of definite-article." },
+  { id: "definite-fem", kind: "grammar", name: "Feminine definite article -та (водата)", requires: ["definite-neuter"], frequency: 5, complexity: 2, note: "водата next to кафето: what's the same about them?" },
   { id: "definite-masc", kind: "grammar", name: "Masculine definite article -от (телефонот), one form only", requires: ["definite-fem"], frequency: 5, complexity: 2 },
-  { id: "немам-fused", kind: "grammar", name: "Fused negation немам (not 'не имам')", requires: ["verb-а-group"], frequency: 4, complexity: 2 },
+  { id: "definite-article", kind: "grammar", name: "'The' is an ending on the noun, and the noun picks which one (телефонот, водата, кафето)", requires: ["definite-masc"], frequency: 5, complexity: 2, note: "They met the three one at a time. With all three side by side, ask what picks the ending. Then nouns they haven't met: град, книга, млеко." },
+  { id: "немам-fused", kind: "grammar", name: "Fused negation немам (not 'не имам')", requires: ["verb-а-group"], frequency: 4, complexity: 2, note: "не and имам in one word. One of a kind, so just tell them." },
   { id: "има-existential", kind: "grammar", name: "Existential има/нема ('there is/isn't')", requires: ["немам-fused"], frequency: 4, complexity: 2 },
 
   // Function words - Module 2
-  { id: "да-subjunctive", kind: "function-word", name: "да + conjugated verb ('to' / subjunctive)", words: ["да"], requires: ["verb-а-group"], frequency: 5, complexity: 3 },
+  { id: "да-subjunctive", kind: "function-word", name: "да + conjugated verb ('to' / subjunctive)", words: ["да"], requires: ["verb-а-group"], frequency: 5, complexity: 3, note: "сакам да одам, можам да одам: both verbs say who, because there's no *to go* to use. After two or three, say so. Then сакам да одиш, *I want you to go*, which they can work out." },
   { id: "но-but", kind: "function-word", name: "но - 'but' conjunction (colloquial ама)", words: ["но", "ама"], requires: ["и-conjunction"], frequency: 5, complexity: 1 },
 
   // === Module 3: Can, must, noun gender, adjectives ===
-  { id: "verb-е-group", kind: "grammar", name: "Е-group verb conjugation (можам pattern: можеш, може)", requires: ["verb-и-group"], frequency: 4, complexity: 3 },
+  { id: "verb-е-group", kind: "grammar", name: "Е-group verb conjugation (можам pattern: можеш, може)", requires: ["verb-и-group"], frequency: 4, complexity: 3, note: "The third and last: можеш, може. Let them predict it from the other two." },
   { id: "можам-conjugation", kind: "grammar", name: "можам/можеш/може - can", requires: ["verb-е-group"], frequency: 5, complexity: 2 },
   { id: "може-ли-polite", kind: "grammar", name: "Може ли - polite request form", requires: ["можам-conjugation", "ли-question"], frequency: 5, complexity: 1 },
-  { id: "треба-да", kind: "grammar", name: "треба да - frozen 'must/should' + conjugated verb", requires: ["да-subjunctive"], frequency: 4, complexity: 2 },
-  { id: "noun-gender", kind: "grammar", name: "Noun gender system (м/ж/ср from endings)", requires: ["definite-masc"], frequency: 5, complexity: 3 },
-  { id: "adj-agreement", kind: "grammar", name: "Adjective gender agreement (-/а/о/и)", requires: ["noun-gender"], frequency: 5, complexity: 3 },
-  { id: "adj-definite", kind: "grammar", name: "Definite article rides the adjective (новиот, новата)", requires: ["adj-agreement", "definite-masc"], frequency: 5, complexity: 3 },
+  { id: "треба-да", kind: "grammar", name: "треба да - frozen 'must/should' + conjugated verb", requires: ["да-subjunctive"], frequency: 4, complexity: 2, note: "треба да одам, треба да одиш: треба stays the same, so where does it say who?" },
+  { id: "noun-gender", kind: "grammar", name: "Noun gender system (м/ж/ср from endings)", requires: ["definite-article"], frequency: 5, complexity: 3, note: "They've been choosing between -от, -та and -то by the noun's last letter. Now it has a name, and more words follow it (нов, нова, ново)." },
+  { id: "adj-agreement", kind: "grammar", name: "Adjective gender agreement (-/а/о/и)", requires: ["noun-gender"], frequency: 5, complexity: 3, note: "нов телефон, нова кола, ново место. From definite-article they can predict that something will change." },
+  { id: "adj-definite", kind: "grammar", name: "Definite article rides the adjective (новиот, новата)", requires: ["adj-agreement", "definite-masc"], frequency: 5, complexity: 3, note: "телефонот, but новиот телефон: where did *the* go? Then let them do нова кола." },
 
   // === Module 4: Introductions, reflexives, object pronouns, doubling, possessives ===
   { id: "final-devoicing", kind: "pattern", name: "Final devoicing (град said 'grat', леб 'lep')", requires: ["cyrillic-reading"], frequency: 4, complexity: 2 },
   { id: "reflexive-се", kind: "grammar", name: "Reflexive се before the verb (се викам, се чувствувам)", requires: ["verb-а-group"], frequency: 4, complexity: 2 },
-  { id: "clitic-proclitic", kind: "grammar", name: "Short pronouns go before the verb, even sentence-initially (Те гледам)", requires: ["verb-а-group"], frequency: 5, complexity: 2 },
+  { id: "clitic-proclitic", kind: "grammar", name: "Short pronouns go before the verb, even sentence-initially (Те гледам)", requires: ["verb-а-group"], frequency: 5, complexity: 2, note: "се викам, те гледам, ме разбира: after two or three, ask where the small word goes. One rule covers се, ме, го and ми, even at the start of a sentence." },
   { id: "object-pronoun-sg", kind: "grammar", name: "Object pronouns singular (ме, те, го, ја)", requires: ["clitic-proclitic", "verb-а-group"], frequency: 5, complexity: 3 },
   { id: "object-pronoun-pl", kind: "grammar", name: "Object pronouns plural (нѐ, ве, ги)", requires: ["object-pronoun-sg"], frequency: 4, complexity: 2 },
   { id: "clitic-placement", kind: "grammar", name: "Clitic placement with не (Не те разбирам)", requires: ["object-pronoun-sg", "не-negation"], frequency: 5, complexity: 2 },
-  { id: "clitic-doubling", kind: "grammar", name: "Clitic doubling with definite objects (Го чекам Марко)", requires: ["object-pronoun-sg", "definite-masc"], frequency: 5, complexity: 3 },
-  { id: "dative-ми", kind: "grammar", name: "Dative ми/ти (to me/to you) + possessive after the definite noun", requires: ["clitic-proclitic"], frequency: 5, complexity: 3 },
+  { id: "clitic-doubling", kind: "grammar", name: "Clitic doubling with definite objects (Го чекам Марко)", requires: ["object-pronoun-sg", "definite-masc"], frequency: 5, complexity: 3, note: "Го чекам Марко looks like a mistake to an English speaker. Then ја гледам книгата, but гледам книга: what decides it?" },
+  { id: "dative-ми", kind: "grammar", name: "Dative ми/ти (to me/to you) + possessive after the definite noun", requires: ["clitic-proclitic"], frequency: 5, complexity: 3, note: "ми треба кафе, and колата ми: let them meet ми as *to me* and as *my* before you say it's one word." },
   { id: "dative-му-ѝ", kind: "grammar", name: "Dative му/ѝ (his/her possessive)", requires: ["dative-ми"], frequency: 4, complexity: 2 },
   { id: "на-possession", kind: "grammar", name: "на-possession (колата на Марија)", requires: ["definite-masc"], frequency: 4, complexity: 2 },
-  { id: "family-article-drop", kind: "grammar", name: "Family article drop (мајка ми, not мајката ми)", requires: ["dative-ми"], frequency: 3, complexity: 2 },
+  { id: "family-article-drop", kind: "grammar", name: "Family article drop (мајка ми, not мајката ми)", requires: ["dative-ми"], frequency: 3, complexity: 2, note: "колата ми, but мајка ми. Let them predict it wrong first." },
 
   // Function words - Module 4
   { id: "како-how", kind: "function-word", name: "како - 'how'", words: ["како"], requires: ["cyrillic-typing"], frequency: 5, complexity: 1 },
@@ -103,12 +108,12 @@ export const concepts: Concept[] = [
   { id: "со-with", kind: "function-word", name: "со - 'with'", words: ["со"], requires: ["cyrillic-typing"], frequency: 5, complexity: 1 },
 
   // === Module 5: Future and past tense ===
-  { id: "future-ќе", kind: "grammar", name: "Future tense with ќе + present", requires: ["verb-а-group"], frequency: 5, complexity: 2 },
-  { id: "future-neg", kind: "grammar", name: "Negative future нема да + present", requires: ["future-ќе", "немам-fused"], frequency: 4, complexity: 2 },
+  { id: "future-ќе", kind: "grammar", name: "Future tense with ќе + present", requires: ["verb-а-group"], frequency: 5, complexity: 2, note: "ќе одам, ќе одиш: after two, ask what changed in the verb (nothing). So every verb they know now has a future." },
+  { id: "future-neg", kind: "grammar", name: "Negative future нема да + present", requires: ["future-ќе", "немам-fused"], frequency: 4, complexity: 2, note: "They'll predict не ќе. Then нема да одам, built from нема, which they have." },
   { id: "past-бев", kind: "grammar", name: "Past tense of сум (бев, беше, бевме...)", requires: ["сум-present"], frequency: 4, complexity: 3 },
-  { id: "past-в", kind: "grammar", name: "Past tense -в pattern (I-form: имав, сакав)", requires: ["verb-а-group"], frequency: 4, complexity: 3 },
-  { id: "past-и-е-group", kind: "grammar", name: "Past tense of и/е-group verbs (-ев: работев, учев, можев)", requires: ["past-в", "verb-и-group"], frequency: 4, complexity: 3 },
-  { id: "past-вме", kind: "grammar", name: "Past tense -вме/-вте/-а (we/you-all/they forms)", requires: ["past-в"], frequency: 4, complexity: 2 },
+  { id: "past-в", kind: "grammar", name: "Past tense -в pattern (I-form: имав, сакав)", requires: ["verb-а-group"], frequency: 4, complexity: 3, note: "имав, сакав, гледав, from what they did or had. -м is now and -в is then. Next, a verb they've only met in the present." },
+  { id: "past-и-е-group", kind: "grammar", name: "Past tense of и/е-group verbs (-ев: работев, учев, можев)", requires: ["past-в", "verb-и-group"], frequency: 4, complexity: 3, note: "работев, учев: from past-в they can predict the -в, and the new part is the е before it." },
+  { id: "past-вме", kind: "grammar", name: "Past tense -вме/-вте/-а (we/you-all/they forms)", requires: ["past-в"], frequency: 4, complexity: 2, note: "бевме, бевте, беа had these endings already. Let them carry them over to имав." },
 
   // === Module 6: Question words, connectors, numbers ===
   { id: "што-what", kind: "function-word", name: "што - 'what'", words: ["што"], requires: ["ли-question"], frequency: 5, complexity: 1 },
@@ -127,11 +132,11 @@ export const concepts: Concept[] = [
   { id: "за-for", kind: "function-word", name: "за - 'for/about'", words: ["за"], requires: ["cyrillic-typing"], frequency: 5, complexity: 1 },
   { id: "до-next-to", kind: "function-word", name: "до - 'next to/until'", words: ["до"], requires: ["cyrillic-typing"], frequency: 4, complexity: 1 },
   { id: "strong-pronouns", kind: "grammar", name: "Long pronoun forms after prepositions (мене, тебе, него, неа)", requires: ["за-for", "object-pronoun-sg"], frequency: 4, complexity: 2 },
-  { id: "article-ов-он", kind: "grammar", name: "The -ов/-он articles (this one here / that one there), supporting only", requires: ["definite-masc", "ова-this"], frequency: 2, complexity: 1 },
+  { id: "article-ов-он", kind: "grammar", name: "The -ов/-он articles (this one here / that one there), supporting only", requires: ["definite-masc", "ова-this"], frequency: 2, complexity: 1, note: "ова, тоа and the articles share their letters: -ов here, -он over there. Something to enjoy finding, not to drill." },
 
   // === Module 7: Polite form, liking, reading ===
   { id: "вие-polite", kind: "grammar", name: "Polite Вие = вие-form for one person", requires: ["сум-present", "verb-а-group"], frequency: 5, complexity: 2 },
-  { id: "допаѓа-ми", kind: "grammar", name: "Dative liking: ми се допаѓа / ми се допаѓаат (clitics first)", requires: ["dative-ми", "clitic-proclitic"], frequency: 4, complexity: 3 },
+  { id: "допаѓа-ми", kind: "grammar", name: "Dative liking: ми се допаѓа / ми се допаѓаат (clitics first)", requires: ["dative-ми", "clitic-proclitic"], frequency: 4, complexity: 3, note: "The city pleases me: ми се допаѓа градот. Then more than one, and ask what the verb follows." },
 
   // === Word concepts ===
   // Forms grouped by the grammar concept that unlocks them.

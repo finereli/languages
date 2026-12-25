@@ -113,6 +113,14 @@
           "note": "Cut every piece of \\(\\frac{2}{3}\\) in half: how many pieces now, and what size? So \\(\\frac{2}{3} = \\frac{4}{6}\\). Simplifying is the same move backwards, with the common factors."
         },
         {
+          "id": "times-one",
+          "name": "Multiplying by 1 in disguise",
+          "requires": [
+            "equivalent-fractions"
+          ],
+          "note": "\\(\\frac{2}{3}\\) became \\(\\frac{4}{6}\\): what did we multiply by, and why didn't the amount change? \\(\\frac{2}{2}\\) is 1. It comes back with percents, units and fractions inside fractions, so when it does, let them spot it."
+        },
+        {
           "id": "compare-fractions",
           "name": "Comparing fractions",
           "requires": [
@@ -167,7 +175,8 @@
           "name": "Fractions of fractions",
           "requires": [
             "divide-fractions",
-            "reciprocal"
+            "reciprocal",
+            "times-one"
           ],
           "note": "\\(\\frac{\\frac{1}{2}}{\\frac{3}{4}}\\) looks frightening. It's a division: a half shared by three quarters. How many three-quarters fit in a half? Then fractions with fractions inside, from recipes (half of two thirds of a cup, for a third of the people)."
         },
@@ -276,7 +285,8 @@
           "name": "Converting units",
           "requires": [
             "rate",
-            "multiply-fractions"
+            "multiply-fractions",
+            "times-one"
           ],
           "note": "How many metres per second is 72 km/h? Multiply by fractions worth 1 (\\(\\frac{1000\\text{ m}}{1\\text{ km}}\\)) and watch the units cancel like numbers."
         },
@@ -439,11 +449,23 @@
           "note": "A balance with 3 bags of equal weight and 2 kg on one side, 14 kg on the other. What's in a bag? Whatever you take off one side, take off the other."
         },
         {
+          "id": "undoing",
+          "name": "Every operation has one that undoes it",
+          "requires": [
+            "equation-balance",
+            "negative-add",
+            "reciprocal",
+            "roots"
+          ],
+          "note": "They've met the pairs one at a time: add and take away, times 4 and times a quarter, squares and roots. Side by side, ask what each pair does. Then a puzzle: I double a number and add 3 and get 11. What did I start with, and in which order did you undo it? Logs will be one more pair."
+        },
+        {
           "id": "linear-equations",
           "name": "Solving equations",
           "requires": [
             "equation-balance",
-            "negative-add"
+            "negative-add",
+            "undoing"
           ],
           "note": "3x + 2 = 14, then 5 − 2x = 11, then x on both sides. Before solving, estimate; after, put the answer back in to check."
         },
@@ -592,7 +614,8 @@
           "name": "Logarithms",
           "requires": [
             "exponential-functions",
-            "zero-negative-exponents"
+            "zero-negative-exponents",
+            "undoing"
           ],
           "note": "\\(10^3 = 1000\\), so the log of 1000 is 3. What's the log of 100,000, of 0.01? The log asks: what power of 10 gives this number? How many years at 10% to double? That's a log question."
         },

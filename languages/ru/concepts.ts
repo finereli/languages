@@ -12,6 +12,9 @@ export interface BaseConcept {
   requires: string[];
   frequency: number;
   complexity: number;
+  // How they meet it: examples first, then the idea, then new cases. Only
+  // where the tutor wouldn't think of it, since the map is in every prompt.
+  note?: string;
 }
 
 export interface GrammarConcept extends BaseConcept {
@@ -39,16 +42,16 @@ export const concepts: Concept[] = [
   // leaves them out (untracked in worker/languages.ts).
   { id: "cyrillic-reading", kind: "pattern", name: "Reading Cyrillic, with the voice", requires: [], frequency: 5, complexity: 2 },
   { id: "cyrillic-typing", kind: "pattern", name: "Typing Latin letters that turn into Cyrillic", requires: [], frequency: 5, complexity: 1 },
-  { id: "sound-stress", kind: "pattern", name: "Stress is unwritten and moves (рука, руку)", requires: [], frequency: 5, complexity: 3 },
-  { id: "sound-akanye", kind: "pattern", name: "Unstressed о sounds like а (молоко)", requires: ["sound-stress"], frequency: 5, complexity: 2 },
+  { id: "sound-stress", kind: "pattern", name: "Stress is unwritten and moves (рука, руку)", requires: [], frequency: 5, complexity: 3, note: "рука́, ру́ку; вода́, во́ду: play them and ask what moved besides the ending." },
+  { id: "sound-akanye", kind: "pattern", name: "Unstressed о sounds like а (молоко)", requires: ["sound-stress"], frequency: 5, complexity: 2, note: "молоко, хорошо, вода: play them and ask what they hear for each о. The idea is that only the stressed vowel keeps its full sound, and sound-ikanye is the same idea again." },
   { id: "sound-ikanye", kind: "pattern", name: "Unstressed е and я come out close to и (сестра, язык)", requires: ["sound-akanye"], frequency: 4, complexity: 2 },
-  { id: "sound-soft", kind: "pattern", name: "Soft consonants and ь (мат, мать)", requires: [], frequency: 4, complexity: 3 },
+  { id: "sound-soft", kind: "pattern", name: "Soft consonants and ь (мат, мать)", requires: [], frequency: 4, complexity: 3, note: "мат, мать; брат, брать: pairs to hear before any explanation." },
   { id: "sound-ы", kind: "pattern", name: "The vowel ы (мы, ты, вы)", requires: [], frequency: 4, complexity: 2 },
   { id: "sound-devoicing", kind: "pattern", name: "A final consonant goes voiceless (хлеб said хлеп)", requires: [], frequency: 3, complexity: 1 },
   { id: "sound-question", kind: "pattern", name: "Yes/no questions in the same words, asked by the voice and the question mark (Это такси?)", requires: [], frequency: 5, complexity: 1 },
   { id: "cognate-international", kind: "pattern", name: "Words they nearly know (такси, метро, студент, проблема)", requires: [], frequency: 4, complexity: 1 },
 
-  { id: "no-be-present", kind: "grammar", name: "No am/is/are in the present (Я студент)", requires: [], frequency: 5, complexity: 1 },
+  { id: "no-be-present", kind: "grammar", name: "No am/is/are in the present (Я студент)", requires: [], frequency: 5, complexity: 1, note: "Я студент, это метро, кафе там: after two or three, ask what's missing." },
   { id: "pronoun-subject", kind: "function-word", name: "Subject pronouns (я, ты, он, она, оно, мы, вы, они)", words: ["я", "ты", "он", "она", "оно", "мы", "вы", "они"], requires: [], frequency: 5, complexity: 1 },
   { id: "это-this", kind: "function-word", name: "это - this is, it's (Это метро)", words: ["это"], requires: ["no-be-present"], frequency: 5, complexity: 1 },
   { id: "не-negation", kind: "function-word", name: "не - not, before what it denies", words: ["не"], requires: ["no-be-present"], frequency: 5, complexity: 1 },
@@ -62,59 +65,60 @@ export const concepts: Concept[] = [
   { id: "как-how", kind: "function-word", name: "как - how (Как дела?)", words: ["как"], requires: [], frequency: 5, complexity: 1 },
 
   // === Stage 2: gender ===
-  { id: "noun-gender", kind: "grammar", name: "Gender from the ending: consonant (он), а/я (она), о/е (оно)", requires: ["pronoun-subject"], frequency: 5, complexity: 2 },
-  { id: "possessive-gender", kind: "function-word", name: "мой, моя, моё (and твой, наш, ваш) agree with the thing", words: ["мой", "моя", "моё", "мои", "твой", "твоя", "твоё", "твои", "наш", "наша", "наше", "наши", "ваш", "ваша", "ваше", "ваши"], requires: ["noun-gender"], frequency: 5, complexity: 2 },
-  { id: "adj-agreement", kind: "grammar", name: "Adjectives agree: новый, новая, новое, новые", requires: ["noun-gender"], frequency: 5, complexity: 2 },
+  { id: "noun-gender", kind: "grammar", name: "Gender from the ending: consonant (он), а/я (она), о/е (оно)", requires: ["pronoun-subject"], frequency: 5, complexity: 2, note: "дом, вода, метро: he, she, it. The last letter tells them, so let them place a word they haven't met." },
+  { id: "possessive-gender", kind: "function-word", name: "мой, моя, моё (and твой, наш, ваш) agree with the thing", words: ["мой", "моя", "моё", "мои", "твой", "твоя", "твоё", "твои", "наш", "наша", "наше", "наши", "ваш", "ваша", "ваше", "ваши"], requires: ["noun-gender"], frequency: 5, complexity: 2, note: "мой дом, моя мама: ask what decides it. It's the word that's owned, not the owner." },
+  { id: "adj-agreement", kind: "grammar", name: "Adjectives agree: новый, новая, новое, новые", requires: ["noun-gender"], frequency: 5, complexity: 2, note: "From мой and моя they can predict that новый will change too. The same idea, on more words." },
 
   // === Stage 3: verbs in the present ===
-  { id: "verb-families", kind: "grammar", name: "A verb's name ends in -ть (знать, говорить), and other endings say who", requires: ["pronoun-subject"], frequency: 5, complexity: 2 },
-  { id: "verb-1st-conj", kind: "grammar", name: "The знать family: знаю, знаешь, знает, знаем, знаете, знают", requires: ["verb-families"], frequency: 5, complexity: 3 },
-  { id: "verb-2nd-conj", kind: "grammar", name: "The говорить family: говорю, говоришь, говорит... говорят", requires: ["verb-1st-conj"], frequency: 5, complexity: 3 },
+  { id: "verb-families", kind: "grammar", name: "A verb's name ends in -ть (знать, говорить), and other endings say who", requires: ["pronoun-subject"], frequency: 5, complexity: 2, note: "They'll have знаю, хочу, говорю as separate words. Show the names, знать and говорить, next to forms they use, and ask what stays and what changes. Then a name they haven't met: играть, so how would you say I play, you play? From here on, give a new verb by its name." },
+  { id: "verb-1st-conj", kind: "grammar", name: "The знать family: знаю, знаешь, знает, знаем, знаете, знают", requires: ["verb-families"], frequency: 5, complexity: 3, note: "One ending across several verbs (знаю, играю, работаю), then the next, always to say something." },
+  { id: "verb-2nd-conj", kind: "grammar", name: "The говорить family: говорю, говоришь, говорит... говорят", requires: ["verb-1st-conj"], frequency: 5, complexity: 3, note: "говоришь next to знаешь: и where the first family has е. From one form they can work out most of the others." },
   { id: "verb-irregular", kind: "grammar", name: "Verbs of their own: хочу, хочешь, хотим; ем, ешь, едим", requires: ["verb-1st-conj"], frequency: 5, complexity: 3 },
-  { id: "verb-infinitive", kind: "grammar", name: "An infinitive after хочу, могу, люблю (хочу спать)", requires: ["verb-irregular"], frequency: 5, complexity: 2 },
+  { id: "verb-infinitive", kind: "grammar", name: "An infinitive after хочу, могу, люблю (хочу спать)", requires: ["verb-irregular"], frequency: 5, complexity: 2, note: "хочу спать, хочу есть: they have the verb's name already, so ask what happened to English *to*." },
   { id: "ты-вы", kind: "grammar", name: "ты for friends, вы for strangers and more than one", requires: ["verb-1st-conj"], frequency: 5, complexity: 2 },
-  { id: "меня-зовут", kind: "grammar", name: "Меня зовут... (me they-call), built from its parts", requires: ["verb-1st-conj"], frequency: 4, complexity: 2 },
+  { id: "меня-зовут", kind: "grammar", name: "Меня зовут... (me they-call), built from its parts", requires: ["verb-1st-conj"], frequency: 4, complexity: 2, note: "Said whole in the first session. Once they know -ут, take it apart: they call me." },
 
   // === Stage 4: the first cases ===
-  { id: "acc-case", kind: "grammar", name: "Accusative, what you act on: вода → воду (things that end in a consonant or о don't change)", requires: ["noun-gender", "verb-infinitive"], frequency: 5, complexity: 3 },
+  { id: "acc-case", kind: "grammar", name: "Accusative, what you act on: вода → воду (things that end in a consonant or о don't change)", requires: ["noun-gender", "verb-infinitive"], frequency: 5, complexity: 3, note: "хочу воду, люблю Москву. An early example of case-endings." },
   { id: "можно-request", kind: "function-word", name: "Можно...? - may I, can I have (Можно кофе?)", words: ["можно"], requires: ["acc-case"], frequency: 5, complexity: 1 },
-  { id: "prep-location", kind: "grammar", name: "Where: в / на + -е (в Москве, на работе)", requires: ["noun-gender", "где-where"], frequency: 5, complexity: 3, words: ["в", "на"] },
-  { id: "instr-с", kind: "grammar", name: "With: с + -ом / -ой (кофе с молоком, со мной)", requires: ["prep-location"], frequency: 4, complexity: 3, words: ["с", "со", "мной", "тобой", "ним", "ней", "нами", "вами", "ними"] },
+  { id: "prep-location", kind: "grammar", name: "Where: в / на + -е (в Москве, на работе)", requires: ["noun-gender", "где-where"], frequency: 5, complexity: 3, words: ["в", "на"], note: "в Москве, на работе. The second example, so after it say the idea." },
+  { id: "case-endings", kind: "grammar", name: "A noun's ending shows its job in the sentence, and each set of endings is called a case", requires: ["acc-case", "prep-location"], frequency: 5, complexity: 3, note: "They've met хочу воду and в Москве as two small changes. Put one noun side by side (Москва, люблю Москву, в Москве) and ask what the ending tells us. English does it with *he* and *him*. After this, each new ending is one more job, not one more exception." },
+  { id: "instr-с", kind: "grammar", name: "With: с + -ом / -ой (кофе с молоком, со мной)", requires: ["case-endings"], frequency: 4, complexity: 3, words: ["с", "со", "мной", "тобой", "ним", "ней", "нами", "вами", "ними"], note: "кофе с молоком, чай с лимоном, then с мамой. The first ending after case-endings, so ask what job it does." },
 
   // === Stage 5: having, not having, liking, needing ===
-  { id: "у-меня-есть", kind: "grammar", name: "у меня (есть) - I have (at me there is)", requires: ["no-be-present"], frequency: 5, complexity: 2, words: ["у", "есть"] },
+  { id: "у-меня-есть", kind: "grammar", name: "у меня (есть) - I have (at me there is)", requires: ["no-be-present"], frequency: 5, complexity: 2, words: ["у", "есть"], note: "у меня есть брат: at me there is a brother. Then у тебя, and let them build the question." },
   { id: "pronoun-genitive", kind: "function-word", name: "меня, тебя, его, её, нас, вас, их (after у, нет)", words: ["меня", "тебя", "его", "её", "нас", "вас", "их", "него", "неё", "них"], requires: ["у-меня-есть"], frequency: 5, complexity: 2 },
-  { id: "genitive", kind: "grammar", name: "Genitive: none of, of (нет воды, чашка кофе, у мамы)", requires: ["у-меня-есть", "acc-case"], frequency: 5, complexity: 3 },
+  { id: "genitive", kind: "grammar", name: "Genitive: none of, of (нет воды, чашка кофе, у мамы)", requires: ["у-меня-есть", "case-endings"], frequency: 5, complexity: 3, note: "нет воды, чашка чая, у мамы: three jobs, one ending. Let them meet two before you say that a case can have several jobs." },
   { id: "нет-genitive", kind: "function-word", name: "нет + genitive - there isn't any (у меня нет времени)", words: ["нет"], requires: ["genitive"], frequency: 5, complexity: 2 },
   { id: "dative-pronoun", kind: "function-word", name: "мне, тебе, ему, ей, нам, вам, им - to me, to you...", words: ["мне", "тебе", "ему", "ей", "нам", "вам", "им"], requires: ["у-меня-есть"], frequency: 5, complexity: 2 },
-  { id: "мне-нравится", kind: "grammar", name: "Мне нравится - I like (it pleases me); нравятся for more than one", requires: ["dative-pronoun", "reflexive-ся"], frequency: 5, complexity: 3 },
-  { id: "мне-надо", kind: "grammar", name: "Мне надо / нужно / можно / нельзя + infinitive", requires: ["dative-pronoun", "verb-infinitive"], frequency: 5, complexity: 2, words: ["надо", "нужно", "нельзя"] },
-  { id: "reflexive-ся", kind: "grammar", name: "Verbs with -ся (учусь, нравится, называется)", requires: ["verb-2nd-conj"], frequency: 4, complexity: 2 },
+  { id: "мне-нравится", kind: "grammar", name: "Мне нравится - I like (it pleases me); нравятся for more than one", requires: ["dative-pronoun", "reflexive-ся"], frequency: 5, complexity: 3, note: "The city pleases me: мне нравится город. Then more than one, and ask what the verb follows." },
+  { id: "мне-надо", kind: "grammar", name: "Мне надо / нужно / можно / нельзя + infinitive", requires: ["dative-pronoun", "verb-infinitive"], frequency: 5, complexity: 2, words: ["надо", "нужно", "нельзя"], note: "мне нравится, мне надо, мне холодно: after two or three, the idea is that the person who feels or needs is *to me*. Then let them say they're bored: скучно." },
+  { id: "reflexive-ся", kind: "grammar", name: "Verbs with -ся (учусь, нравится, называется)", requires: ["verb-2nd-conj"], frequency: 4, complexity: 2, note: "учусь, нравится, называется. -ся once meant *oneself*, and in most verbs now it's just part of the word." },
 
   // === Stage 6: the past, then aspect ===
-  { id: "past-tense", kind: "grammar", name: "Past: -л, -ла, -ло, -ли, by gender, the same for every person", requires: ["verb-1st-conj"], frequency: 5, complexity: 2 },
+  { id: "past-tense", kind: "grammar", name: "Past: -л, -ла, -ло, -ли, by gender, the same for every person", requires: ["verb-1st-conj"], frequency: 5, complexity: 2, note: "я знал, ты знал, он знал, then она знала: they'll expect endings for who, so let them find what the ending does say." },
   { id: "past-быть", kind: "grammar", name: "был, была, было, были", requires: ["past-tense"], frequency: 5, complexity: 1 },
-  { id: "aspect-past", kind: "grammar", name: "Aspect in the past: читал (the reading) vs прочитал (done)", requires: ["past-tense"], frequency: 5, complexity: 5 },
+  { id: "aspect-past", kind: "grammar", name: "Aspect in the past: читал (the reading) vs прочитал (done)", requires: ["past-tense"], frequency: 5, complexity: 5, note: "читал and прочитал, делал and сделал: let them use one pair in sentences that need each, then ask what the second one adds (it got done). English leaves this to the rest of the sentence. Then a pair they haven't met." },
 
   // === Stage 7: the future, and asking people to do things ===
   { id: "future-буду", kind: "grammar", name: "буду + infinitive - the future of doing (буду работать)", requires: ["past-быть", "verb-infinitive"], frequency: 4, complexity: 2 },
-  { id: "future-perfective", kind: "grammar", name: "Perfective present = future, done (сделаю, куплю)", requires: ["aspect-past"], frequency: 5, complexity: 4 },
+  { id: "future-perfective", kind: "grammar", name: "Perfective present = future, done (сделаю, куплю)", requires: ["aspect-past"], frequency: 5, complexity: 4, note: "сделаю has the endings of a present. If something is done, can it be happening now? They can work out that it's the future." },
   { id: "imperative", kind: "grammar", name: "Asking someone to do something: скажи(те), читай(те)", requires: ["verb-2nd-conj"], frequency: 4, complexity: 3 },
   { id: "давай-lets", kind: "function-word", name: "давай(те) - let's (давай поговорим)", words: ["давай", "давайте"], requires: ["imperative"], frequency: 5, complexity: 2 },
 
   // === Stage 8: going places ===
-  { id: "motion-идти-ехать", kind: "grammar", name: "Going on foot (иду) or by transport (еду)", requires: ["verb-1st-conj"], frequency: 5, complexity: 3 },
-  { id: "куда-direction", kind: "grammar", name: "Where to: куда, в/на + accusative (в Москву), домой", requires: ["motion-идти-ехать", "acc-case"], frequency: 5, complexity: 3, words: ["куда", "домой"] },
-  { id: "motion-ходить", kind: "grammar", name: "There and back, or as a habit: хожу, езжу", requires: ["motion-идти-ехать", "past-tense"], frequency: 4, complexity: 4 },
+  { id: "motion-идти-ехать", kind: "grammar", name: "Going on foot (иду) or by transport (еду)", requires: ["verb-1st-conj"], frequency: 5, complexity: 3, note: "English says *going* for both. Ask how they get to the shop, and to work." },
+  { id: "куда-direction", kind: "grammar", name: "Where to: куда, в/на + accusative (в Москву), домой", requires: ["motion-идти-ехать", "acc-case"], frequency: 5, complexity: 3, words: ["куда", "домой"], note: "я в Москве, я еду в Москву: the same в, and two endings they already have. Ask what the ending decides." },
+  { id: "motion-ходить", kind: "grammar", name: "There and back, or as a habit: хожу, езжу", requires: ["motion-идти-ехать", "past-tense"], frequency: 4, complexity: 4, note: "иду в школу, хожу в школу: English has the pair too (*I'm going*, *I go*)." },
 
   // === Stage 9: filling it out ===
   { id: "pronoun-accusative", kind: "function-word", name: "меня, тебя, его, её... as objects (Я тебя люблю)", words: ["меня", "тебя", "его", "её", "нас", "вас", "их"], requires: ["acc-case", "pronoun-genitive"], frequency: 5, complexity: 2 },
-  { id: "acc-animate", kind: "grammar", name: "People and animals as objects: вижу брата", requires: ["acc-case", "genitive"], frequency: 4, complexity: 3 },
-  { id: "dative-noun", kind: "grammar", name: "To or for someone: маме, другу", requires: ["dative-pronoun", "acc-case"], frequency: 4, complexity: 3 },
+  { id: "acc-animate", kind: "grammar", name: "People and animals as objects: вижу брата", requires: ["acc-case", "genitive"], frequency: 4, complexity: 3, note: "вижу дом, but вижу брата. Then кот and стол, and let them say what decides it." },
+  { id: "dative-noun", kind: "grammar", name: "To or for someone: маме, другу", requires: ["dative-pronoun", "case-endings"], frequency: 4, complexity: 3 },
   { id: "prep-about", kind: "grammar", name: "About: о + prepositional (о маме, обо мне)", requires: ["prep-location"], frequency: 3, complexity: 2, words: ["о", "об", "обо"] },
   { id: "noun-plural", kind: "grammar", name: "Plurals: -ы / -и, -а (магазины, книги, города)", requires: ["noun-gender"], frequency: 5, complexity: 3 },
   { id: "numbers", kind: "grammar", name: "Numbers one to ten, and сколько", requires: ["noun-gender"], frequency: 5, complexity: 2, words: ["один", "одна", "одно", "два", "две", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять", "сколько"] },
-  { id: "gen-plural", kind: "grammar", name: "Counting: 1 + plain, 2-4 + genitive singular, 5+ genitive plural", requires: ["numbers", "genitive", "noun-plural"], frequency: 4, complexity: 5 },
+  { id: "gen-plural", kind: "grammar", name: "Counting: 1 + plain, 2-4 + genitive singular, 5+ genitive plural", requires: ["numbers", "genitive", "noun-plural"], frequency: 4, complexity: 5, note: "один час, два часа, пять часов: ask what changes and when. Then prices." },
   { id: "adj-cases", kind: "grammar", name: "Adjectives in the other cases (в новом доме, хорошую книгу)", requires: ["adj-agreement", "genitive", "prep-location"], frequency: 4, complexity: 4 },
   { id: "что-that", kind: "function-word", name: "что - that, joining clauses (Я думаю, что...)", words: ["что"], requires: ["что-what", "verb-1st-conj"], frequency: 5, complexity: 2 },
   { id: "потому-что", kind: "function-word", name: "почему / потому что - why / because", words: ["почему", "потому что"], requires: ["что-that"], frequency: 5, complexity: 2 },

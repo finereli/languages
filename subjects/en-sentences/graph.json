@@ -72,7 +72,8 @@
         { "id": "relative-clause", "name": "Clauses that describe nouns: who, which, that", "requires": ["dependent-clause", "adjective"], "note": "The girl who lives next door; the book that I lent you. Which word does each clause describe? Have them join pairs: I have a dog. The dog snores." },
         { "id": "restrictive", "name": "Commas that change the meaning", "requires": ["relative-clause"], "note": "My brother who lives in Paris is visiting; my brother, who lives in Paris, is visiting. How many brothers does each speaker have? Have them work out what the commas mean, and why that and which tend to split this way." },
         { "id": "noun-clause", "name": "Clauses that act as nouns", "requires": ["dependent-clause", "noun"], "note": "What she said surprised me. I know that he left. Have them find the subject of the first (the whole clause) and replace it with it to check." },
-        { "id": "compound-complex", "name": "Long sentences with several clauses", "requires": ["complex-sentence", "compound-sentence", "relative-clause"], "note": "Take a long sentence from their reading and have them find every clause and say which ones lean on which. A good place to bracket in the chat." }
+        { "id": "group-one-job", "name": "A group of words can do one word's job", "requires": ["pronoun", "prepositional-phrase", "relative-clause", "noun-clause"], "note": "They've seen it four times: she for my little sister, with the bone telling which dog, who lives next door doing the same, what she said as a subject. Side by side, ask what these have in common. Then a group they haven't met, and which single word could stand in for it." },
+        { "id": "compound-complex", "name": "Long sentences with several clauses", "requires": ["complex-sentence", "compound-sentence", "relative-clause", "group-one-job"], "note": "Take a long sentence from their reading and have them find every clause and say which ones lean on which. A good place to bracket in the chat." }
       ]
     },
     {
@@ -80,10 +81,10 @@
       "about": "Verbs with -ing, -ed and to can act as nouns, adjectives and adverbs. They're where the word-jobs idea pays off.",
       "concepts": [
         { "id": "participle", "name": "Verb forms as adjectives (participles)", "requires": ["adjective", "perfect"], "note": "the broken window, the running water, a bored student and a boring teacher. What job do broken and running do here? Have them work out the difference between bored and boring." },
-        { "id": "participial-phrase", "name": "Participle phrases", "requires": ["participle", "clause"], "note": "Running down the hill, she tripped. Who was running? Have them build their own by joining two sentences: She ran down the hill. She tripped." },
+        { "id": "participial-phrase", "name": "Participle phrases", "requires": ["participle", "clause", "group-one-job"], "note": "Running down the hill, she tripped. Who was running? Have them build their own by joining two sentences: She ran down the hill. She tripped." },
         { "id": "dangling-modifier", "name": "Dangling modifiers", "requires": ["participial-phrase"], "note": "Running down the hill, the house came into view. Who was running? Have them find the funny picture in sentences like this and fix them." },
         { "id": "gerund", "name": "-ing words as nouns (gerunds)", "requires": ["participle", "noun"], "note": "Running is fun. I love swimming. Have them run the noun test on running, and contrast it with She is running." },
-        { "id": "infinitive", "name": "to + verb (infinitives)", "requires": ["gerund", "adverb"], "note": "To win is everything; I have work to do; she came to help. Have them find the job of each to-phrase (a noun's, an adjective's, an adverb's) with the tests they already have." },
+        { "id": "infinitive", "name": "to + verb (infinitives)", "requires": ["gerund", "adverb", "group-one-job"], "note": "To win is everything; I have work to do; she came to help. Have them find the job of each to-phrase (a noun's, an adjective's, an adverb's) with the tests they already have." },
         { "id": "appositive", "name": "Appositives", "requires": ["noun", "restrictive"], "note": "My friend, a pilot, flies on Tuesdays. Have them join pairs (My friend is a pilot. My friend flies on Tuesdays.) and notice the commas around the inserted noun." }
       ]
     },

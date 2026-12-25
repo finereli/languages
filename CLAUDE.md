@@ -285,13 +285,13 @@ those ten.
   instead, since building it is most of the practice there.
   Other pictures go in ``` blocks, which the app sets in a fixed-width font,
   and a run of three underscores is a blank (*the ___ dog*), not italics.
-  English spelling (`en-words`, 45 concepts: syllables, stress, spelling
+  English spelling (`en-words`, 46 concepts: syllables, stress, spelling
   patterns, the rules for endings, word parts, Latin and Greek roots,
-  borrowed words) and English grammar (`en-sentences`, 66 concepts: from subject and verb to clauses,
+  borrowed words) and English grammar (`en-sentences`, 67 concepts: from subject and verb to clauses,
   punctuation and writing) were written by Opus for a home-schooled learner's language arts
   (The Core's grammar stage), and the learners correct them by using
   them: nobody reviewed them first.
-- Math (`math`, 64 concepts in ten stages, `subjects/math/`): from
+- Math (`math`, 66 concepts in ten stages, `subjects/math/`): from
   fractions to algebra, functions and logarithms, for learners who know
   the four operations. Earlier math comes alongside learning to read, and
   a chat doesn't suit it. Geometry and trigonometry rest on other ideas
@@ -523,6 +523,22 @@ those ten.
   no idea in it said that a verb has a name and an ending, and it put the
   infinitive after the *-ar* forms (`verb-families` fixed both, in
   Portuguese and Russian).
+  Examples first, then the idea, then new examples (Eli, December 2026).
+  A map needs both the examples and the ideas behind them, and says which
+  examples lead to which idea. That lesson was missing the idea, not the
+  order: the learner had plenty of examples and nobody said what they had
+  in common. So a node that sums up others rests on them
+  (`verb-families`), and some ideas have a note: the examples to meet
+  first, then the idea, then a case they haven't seen. The subjects had
+  such notes from the start; the languages' are the `note` in
+  `concepts.ts`, only where the tutor wouldn't think of it, since the map
+  is in every prompt. Reading the maps this way turned up the same hole
+  in every course: Russian taught three cases and never said that a
+  noun's ending shows its job (`case-endings`), and math never said that
+  every operation has one that undoes it (`undoing`). When you write a
+  graph, look for examples that no idea sums up. When a learner asks how
+  something works, they've had enough examples, and what can't be worked
+  out (why *você* can sound cold) is just told.
   Why keep a graph, if the tutor runs it: writing a curriculum and
   teaching are different jobs. We can spend hours on a graph and test it,
   and the tutor has seconds per reply, so the graph is where we steer.

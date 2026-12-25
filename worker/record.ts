@@ -23,6 +23,7 @@ export interface Idea {
   name: string
   requires: string[]
   kind?: string // "word" in the languages' graphs: the tutor knows words, so they're left off the map
+  note?: string // how they meet it: examples, then the idea, then new cases
 }
 
 const WHAT = ['met', 'explained', 'used', 'missed'] as const
@@ -51,13 +52,13 @@ const line = (s: unknown, max: number) => (typeof s === 'string' && s.trim() ? s
 // ------------------------------------------------------------- the prompt
 
 const ideaLine = (id: string, name: string, needs: string[]) => `- ${id}: ${name}${needs.length ? ` (needs ${needs.join(', ')})` : ''}`
-// A language's map, for the prompt. A subject's has a note on each idea
-// (worker/subjects.ts).
+// A course's map, for the prompt. A note can follow an idea: the examples
+// that lead to it, and the cases to try it on.
 export const mapLines = (ideas: Idea[]) => {
   const on = new Set(ideas.filter((i) => i.kind !== 'word').map((i) => i.id))
   return ideas
     .filter((i) => on.has(i.id))
-    .map((i) => ideaLine(i.id, i.name, i.requires.filter((r) => on.has(r))))
+    .map((i) => `${ideaLine(i.id, i.name, i.requires.filter((r) => on.has(r)))}${i.note ? `. ${i.note}` : ''}`)
     .join('\n')
 }
 

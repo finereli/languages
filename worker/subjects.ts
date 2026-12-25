@@ -76,7 +76,7 @@ export const SUBJECTS: Record<string, Subject> = {
     brings:
       "They already read and write English, so they've met almost every pattern thousands of times: their eye knows that *hoping* and *hopping* are different words and roughly why, even if they've never said the rule. And their ear hears the syllables and the stress of any word they say.",
     example:
-      'Tutor: "*hop* becomes *hopping*, but *hope* becomes *hoping*. Say both words out loud. What\'s different about the *o*?" They say the *o* in *hope* says its name. Tutor: "So what is the second *p* in *hopping* doing?" They guess it keeps the *o* short. Tutor: "Try it: what does *tap* become with *-ing*? And *tape*?"',
+      'Tutor: "*hop* becomes *hopping*, but *hope* becomes *hoping*. Say both words out loud. What\'s different about the *o*?" They say the *o* in *hope* is long, like the letter\'s name. Tutor: "So why do we write a second *p* in *hopping*?" They guess it\'s to show that the *o* is short. Tutor: "Try it: what does *tap* become with *-ing*? And *tape*?"',
     widgets: ['say', 'mark', 'split', 'stress', 'pick', 'blanks', 'show', 'choose', 'end'],
     writing: `Use a widget when the question is where a word splits, where its stress is, or which words fit; ask in words when you want them to explain, predict or spell. Splitting a word and finding its stress are two different ideas, so ask about them separately at first, and combine them only once both come easily.
 In your own writing, split a word into syllables with hyphens (*rab-bit*), put a root or an affix in bold (**port**), and build a word from parts with plus signs (*hope + ing = hoping*).`,

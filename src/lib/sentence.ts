@@ -113,6 +113,11 @@ function shownWord(raw: string): Shown {
   const star = `${w.pre}${w.core}${w.post}`.match(/^([^*\p{L}\p{N}]*)\*(.+)\*([^*\p{L}\p{N}]*)$/u)
   let pre = w.pre
   let post = w.post
+  // words() takes a ^ on the first part for punctuation before the word.
+  if (pre.endsWith('^')) {
+    pre = pre.slice(0, -1)
+    core = `^${core}`
+  }
   if (star) {
     pre = star[1]
     core = star[2]
